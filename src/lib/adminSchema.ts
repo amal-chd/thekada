@@ -1,6 +1,6 @@
 export const COMPANY_PROFILE = {
   legalName: 'The Kada Digital Ventures Pvt Ltd',
-  primaryAdminEmail: 'amalchandtp@gmail.com',
+  primaryAdminEmail: 'info@thekada.in',
   defaultOrganizationId: 'thekada-global',
   headquartersCountry: 'IN',
   operatingRegion: 'asia-south1',

@@ -191,7 +191,7 @@ export const AGENCY_FAQ: FAQItem[] = [
 ]
 
 export const CONTACT = {
-  email: 'amalchandtp@gmail.com',
+  email: 'info@thekada.in',
   phone: '+91 94964 91654',
   whatsapp: '919496491654',
 }

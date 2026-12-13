@@ -84,7 +84,7 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
       },
       { 
         heading: '10. Contacting Our Data Protection Officer', 
-        body: 'If you have any questions, compliance verification requests, or complaints regarding this Privacy Policy or our data protection practices, please contact our Data Protection Officer (DPO) directly at privacy@thekada.in or write to: The Kada Digital Ventures Pvt Ltd, Attn: Data Protection Officer, Kannur, Kerala 670001, India.' 
+        body: 'If you have any questions, compliance verification requests, or complaints regarding this Privacy Policy or our data protection practices, please contact our Data Protection Officer (DPO) directly at info@thekada.in or write to: The Kada Digital Ventures Pvt Ltd, Attn: Data Protection Officer, Kannur, Kerala 670001, India.' 
       },
     ],
   },
@@ -164,7 +164,7 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
       { heading: '3. No Free Trials', body: 'Our products do not offer free trials. You are only charged when you choose a plan and pay for it.' },
       { heading: '4. Custom Development', body: 'Custom engagements are governed by the statement of work. Deposits secure project scheduling and are typically non-refundable once work begins; milestone payments are due for work completed.' },
       { heading: '5. Refund Processing Time', body: 'Approved refunds are initiated within 24 hours. Time to reach your account depends on the payment method: UPI (instant to 2 hours), cards (5–7 business days), net banking (3–5 business days).' },
-      { heading: '6. Refund Disputes', body: 'If a refund is delayed or you disagree with a decision, escalate to refunds@thekada.in. Our team commits to resolution within 7 business days.' },
+      { heading: '6. Refund Disputes', body: 'If a refund is delayed or you disagree with a decision, escalate to info@thekada.in. Our team commits to resolution within 7 business days.' },
       { heading: '7. Fraudulent Requests', body: 'We take fraud seriously. Repeated fraudulent refund requests may result in account suspension and referral to law enforcement under applicable law.' },
     ],
   },
@@ -256,7 +256,7 @@ export default function Legal() {
                   <strong style={{ color: 'var(--ink)', fontSize: '0.95rem' }}>The Kada Digital Ventures Pvt Ltd</strong><br />
                   Attn: Data Protection Officer (DPO)<br />
                   Kannur, Kerala 670001, India<br />
-                  Email: privacy@thekada.in | dpo@thekada.in
+                  Email: info@thekada.in
                 </div>
               </SpotlightCard>
             </div>

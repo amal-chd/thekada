@@ -23,10 +23,10 @@ export const PARTNER_SOURCE = 'kadaverse-partners'
 export const CAREERS_SOURCE = 'kadaverse-careers'
 
 /** Primary notification email for all inbound form submissions. */
-export const NOTIFICATION_EMAIL = 'amalchandtp@gmail.com'
+export const NOTIFICATION_EMAIL = 'info@thekada.in'
 
 /**
- * Sends an email notification to amalchandtp@gmail.com with all
+ * Sends an email notification to info@thekada.in with all
  * submitted details across contact forms, works, distributors, and careers.
  */
 export async function sendEmailNotification(payload: {
@@ -134,7 +134,7 @@ async function submitRequest(prefix: string, base: {
 }, extra: Record<string, unknown>): Promise<SubmitResult> {
   const id = referenceId(prefix)
 
-  // Asynchronously dispatch email notification to amalchandtp@gmail.com
+  // Asynchronously dispatch email notification to info@thekada.in
   void sendEmailNotification({
     referenceId: id,
     source: base.source,

@@ -50,7 +50,7 @@ interface BrandConfiguration {
 const WHATSAPP_NUMBER = "919496491654";
 const SALES_PHONE = "+91 94964 91654";
 const SUPPORT_PHONE = "+91 77360 04362";
-const SUPPORT_EMAIL = "support@thekada.in";
+const SUPPORT_EMAIL = "info@thekada.in";
 const HOURS = "Every day, 8:30 AM – 10:30 PM";
 
 const BRAND_CONFIGS: Record<BrandType, BrandConfiguration> = {
@@ -507,9 +507,9 @@ export function UnifiedContactHub({
         referenceId: refCode,
       });
 
-      // Forward submission notification to amalchandtp@gmail.com
+      // Forward submission notification to info@thekada.in
       try {
-        await fetch("https://formsubmit.co/ajax/amalchandtp@gmail.com", {
+        await fetch("https://formsubmit.co/ajax/info@thekada.in", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -389,7 +389,7 @@ export const onContactRequestCreated = onDocumentCreated(
     await db.collection('notifications').add({
       organizationId: 'thekada-global',
       channel: 'email',
-      recipient: 'amalchandtp@gmail.com',
+      recipient: 'info@thekada.in',
       title: `[KadaVerse] New ${topic}: ${name}`,
       body: `New ${topic} received from ${name} (${email}, ${phone})\nPage: ${page}\nSource: ${source}\n\nMessage:\n${message}`,
       status: 'queued',
@@ -397,7 +397,7 @@ export const onContactRequestCreated = onDocumentCreated(
       createdAt: FieldValue.serverTimestamp(),
     })
 
-    logger.info('Contact request notification email queued for amalchandtp@gmail.com', { requestId, topic, name })
+    logger.info('Contact request notification email queued for info@thekada.in', { requestId, topic, name })
   },
 )
 

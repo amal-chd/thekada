@@ -59,7 +59,7 @@ export default function DeleteAccount() {
       setSubmittedId(result.id)
     } catch (err) {
       console.error('Deletion request failed:', err)
-      setError('We couldn’t record your request. Please email privacy@thekada.in and our DPO will action it manually.')
+      setError('We couldn’t record your request. Please email info@thekada.in and our DPO will action it manually.')
     } finally {
       setIsSubmitting(false)
     }
@@ -214,7 +214,7 @@ export default function DeleteAccount() {
                   Our dedicated Data Protection Officer (DPO) is available to assist with complex GDPR, DPDP Act (India), and Google Play compliance inquiries.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.825rem', fontWeight: 650, color: 'var(--ink)' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Mail size={15} color="#2563EB" /> privacy@thekada.in</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Mail size={15} color="#2563EB" /> info@thekada.in</span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={15} color="#2563EB" /> Kannur, Kerala 670001, India</span>
                 </div>
               </SpotlightCard>

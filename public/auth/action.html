@@ -227,7 +227,7 @@
         : 'It was already used or has expired. Open the Kada app and try again from there.';
     } else if (/USER_DISABLED/.test(m)) {
       $('failTitle').textContent = 'Account disabled';
-      $('failText').textContent = 'This account has been disabled. Contact Kada support at support@thekada.in.';
+      $('failText').textContent = 'This account has been disabled. Contact Kada support at info@thekada.in.';
     } else if (/Failed to fetch|NetworkError|Load failed/i.test(m)) {
       $('failTitle').textContent = "You're offline";
       $('failText').textContent = 'Check your connection and open the link from your email again.';
