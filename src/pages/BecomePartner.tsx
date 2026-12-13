@@ -26,6 +26,14 @@ const FAQS = [
   { q: 'How do I track my businesses and earnings?', a: 'In the Kada Verse app: your leads, their onboarding progress, follow-ups, referrals and every commission from accrued to paid.' },
 ]
 
+/** Real app icons for each product a partner can sell (Kada Mess has no app icon yet). */
+const PRODUCT_LOGOS: Record<string, string> = {
+  dine: '/products/kada-dine-logo.png',
+  kada: '/products/the-kada-logo.png',
+  stay: '/products/kada-stay-logo.png',
+  rider: '/products/kada-delivery-logo.png',
+}
+
 export default function BecomePartner() {
   return (
     <main className="bg-[var(--kv-canvas)]">
@@ -48,9 +56,14 @@ export default function BecomePartner() {
         <SectionHead eyebrow="What you can sell" title="Products you can sell" subtitle="Pick the ones that fit the businesses you know." />
         <CardGrid
           cards={[
-            ...Object.values(PARTNER_PRODUCTS).map((label) => {
+            ...Object.entries(PARTNER_PRODUCTS).map(([key, label]) => {
               const [name, rest] = label.split(' (')
-              return { title: name, desc: rest ? rest.replace(/\)$/, '') : undefined, icon: <Store /> }
+              const logo = PRODUCT_LOGOS[key]
+              return {
+                title: name,
+                desc: rest ? rest.replace(/\)$/, '') : undefined,
+                icon: logo ? <img src={logo} alt="" width={40} height={40} className="rounded-[8px]" /> : <Store />,
+              }
             }),
             { title: 'Software referrals', desc: 'Apps, websites and custom software for businesses you know', icon: <Rocket /> },
           ]}

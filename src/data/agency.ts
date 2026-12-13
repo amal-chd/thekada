@@ -1,3 +1,4 @@
+import { puzlume } from './puzlume'
 /**
  * Copy for the client-facing (agency) side of the site: home, services, about.
  *
@@ -190,7 +191,7 @@ export const AGENCY_FAQ: FAQItem[] = [
 ]
 
 export const CONTACT = {
-  email: 'hello@thekada.in',
+  email: 'amalchandtp@gmail.com',
   phone: '+91 94964 91654',
   whatsapp: '919496491654',
 }
@@ -199,13 +200,14 @@ export type ProductLink = { name: string; desc: string; logo: string; to: string
 
 /** Products we built and run — used in the nav, marquee and footer. */
 export const PRODUCTS: ProductLink[] = [
-  { name: 'The Kada', desc: 'Food ordering & delivery', logo: '/products/the-kada-mark.svg', to: '/products/the-kada' },
+  { name: 'The Kada', desc: 'Food ordering & delivery', logo: '/products/the-kada-logo.png', to: '/products/the-kada' },
   { name: 'Kada Dine', desc: 'Restaurant POS & QR ordering', logo: '/products/kada-dine-logo.png', to: '/products/kada-dine' },
   { name: 'Kada Stay', desc: 'Stays & guest services', logo: '/products/kada-stay-logo.png', to: '/products/kada-stay' },
-  { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/ecosystem/kada-delivery.webp', to: '/products/kada-delivery' },
+  { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.png', to: '/products/kada-delivery' },
   { name: 'Kada Mess', desc: 'Monthly meal plans · launching', logo: '', to: '/products/kada-mess' },
   { name: 'SellrApp', desc: 'Online storefronts', logo: '/products/sellrapp-logo.svg', to: '/products/sellrapp' },
   { name: 'Kada Ledger', desc: 'Digital khata · early access', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
+  { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
 
 export const PARTNER_LINKS = [

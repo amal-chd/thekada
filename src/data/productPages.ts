@@ -165,6 +165,7 @@ export const productPages: Record<string, ProductConfig> = {
   // ─────────────────────────── KADA DELIVERY ───────────────────────────
   'kada-delivery': {
     accent: '#0EA5E9', accentSoft: '#E6F6FE', gradientClass: 'gradient-text-cyan',
+    logoSrc: '/products/kada-delivery-logo.png',
     EyebrowIcon: Bike, eyebrowLabel: 'Kada Delivery · Rider platform',
     title: { pre: 'The fleet side of', accent: 'every order.' },
     subtitle: 'The rider app and dispatch engine behind The Kada — zone-based offers, turn-by-turn pickup and drop, verified handover, and earnings a rider can actually check.',
@@ -396,7 +397,7 @@ export const productPages: Record<string, ProductConfig> = {
   // ─────────────────────────── THE KADA ───────────────────────────
   'the-kada': {
     accent: '#2563EB', accentSoft: '#EFF5FF', gradientClass: 'gradient-text-blue',
-    logoSrc: '/products/the-kada-mark.svg',
+    logoSrc: '/products/the-kada-logo.png',
     EyebrowIcon: Bike, eyebrowLabel: 'The Kada · Delivery, dining & stays',
     title: { pre: 'Order, dine and stay —', accent: 'one app.' },
     subtitle: 'The Kada connects people with local restaurants, cafés and stays — order food with live tracking, book a table, find a room or a monthly mess plan, from the app or order.thekada.in.',

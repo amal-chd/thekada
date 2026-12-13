@@ -179,9 +179,9 @@ function JoinUsMenu() {
   )
 }
 
-const MOBILE_GROUPS: { label: string; links: { label: string; to: string }[] }[] = [
+const MOBILE_GROUPS: { label: string; links: { label: string; to: string; logo?: string }[] }[] = [
   { label: 'Services', links: [...SERVICES.map((s) => ({ label: s.title, to: `/services/${s.slug}` })), { label: 'All services', to: '/services' }] },
-  { label: 'Products', links: PRODUCTS.map((p) => ({ label: p.name, to: p.to })) },
+  { label: 'Products', links: PRODUCTS.map((p) => ({ label: p.name, to: p.to, logo: p.logo })) },
   { label: 'Work', links: [...FEATURED_WORK.filter((s) => caseStudies[s]).map((s) => ({ label: caseStudies[s].name, to: `/work/${s}` })), { label: 'All work', to: '/work' }] },
   { label: 'Join us', links: [...PARTNER_LINKS.map((p) => ({ label: p.name, to: p.href })), { label: 'Become a distributor', to: '/become-a-partner' }, { label: 'Work at KadaVerse', to: '/careers' }] },
 ]
@@ -342,8 +342,9 @@ export default function Header() {
                               <Link
                                 to={l.to}
                                 onClick={() => setMobileOpen(false)}
-                                className="flex min-h-[44px] items-center rounded-[8px] px-2.5 py-2.5 text-[15px] font-medium text-slate-700 active:bg-blue-50 active:text-blue-600 transition-colors"
+                                className="flex min-h-[44px] items-center gap-3 rounded-[8px] px-2.5 py-2.5 text-[15px] font-medium text-slate-700 active:bg-blue-50 active:text-blue-600 transition-colors"
                               >
+                                {l.logo !== undefined && <ProductMark name={l.label} logo={l.logo} />}
                                 {l.label}
                               </Link>
                             )}

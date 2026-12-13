@@ -1238,3 +1238,21 @@ button:focus-visible, a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .kv-browser-window, .kv-phone-shell { transition: none; }
 }
+
+/* Keep tall captures inside their frames when the same panels are reused in grids. */
+.kv-fit-browser > div:last-child,
+.kv-fit-phones > div:last-child {
+  container-type: size;
+}
+
+.kv-fit-browser .kv-browser-window img {
+  max-height: calc(82cqh - 39px);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.kv-fit-browser .kv-browser-toolbar > span:not(.kv-browser-address) {
+  flex-shrink: 0;
+}

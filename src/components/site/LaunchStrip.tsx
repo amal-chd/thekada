@@ -9,7 +9,7 @@ export default function LaunchStrip({ title = 'Recently shipped' }: { title?: st
   const row = [...items, ...items]
   return (
     <section className="overflow-hidden border-y border-[var(--kv-line)] bg-white py-12 sm:py-16">
-      <div className="mx-auto mb-8 flex flex-col gap-3 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+      <div className="mx-auto mb-8 flex w-full max-w-[1200px] flex-col gap-3 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <div>
           <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500"><span className="inline-block h-2.5 w-4 bg-blue-600" aria-hidden />{title}</p>
           <p className="font-serif-display mt-3 text-2xl text-[var(--kv-ink)] sm:text-[2.4rem]">Real sites and apps, live today</p>

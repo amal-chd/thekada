@@ -18,7 +18,7 @@ const pointsFor = (slug: string) =>
 const BLURBS: Record<WorkCategory, string> = {
   'Client software': 'Systems we designed and built for clients — with real back ends, admin tools and people using them.',
   'Kada platform': 'The products we build and operate ourselves, from ordering apps to restaurant POS.',
-  Products: 'Our own SaaS products and apps, and the sites that launch them.',
+  Products: 'Apps, games and software built by our team.',
   Websites: 'Brand, business and portfolio websites for clients across industries.',
 }
 
@@ -37,7 +37,10 @@ function WorkCard({ item, i }: { item: WorkItem; i: number }) {
         <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
           {item.client ? `${item.client} · ` : ''}{item.type}
         </p>
-        <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-[var(--kv-ink)]">{item.name}</h3>
+        <h3 className="mt-1.5 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[var(--kv-ink)]">
+          {item.logo && <img src={item.logo} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 shrink-0 rounded-[8px] border border-[var(--kv-line)] bg-white object-contain p-0.5" />}
+          {item.name}
+        </h3>
         <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
         <p className="mt-3 text-sm text-slate-500">{item.stack.join(' · ')}</p>
         <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
@@ -93,7 +96,7 @@ export default function Work() {
             body={featured.solution}
             features={featured.features.slice(0, 3).map((f) => ({ title: f.title, body: f.description }))}
             actions={[{ label: 'Read the case study', to: `/work/${featured.slug}` }, { label: 'Start a similar project', to: '/start-project' }]}
-            media={<SiteShot web={featured.shots.web[0]} mobile={featured.shots.mobile} url="kurickaldevelopers.vercel.app" alt="Task Pilot for Kurickal Developers" shade={workShowcaseShade(featured.slug)} />}
+            media={<SiteShot web={featured.shots.web[0]} mobile={featured.shots.mobile} url="kurickaldevelopers.vercel.app" alt="Kurickal Developers public website" shade={workShowcaseShade(featured.slug)} />}
           />
         </Band>
       )}

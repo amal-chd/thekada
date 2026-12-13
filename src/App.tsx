@@ -23,6 +23,7 @@ const KadaLedger = lazy(() => import('./pages/products/KadaLedger'))
 const SellrApp = lazy(() => import('./pages/products/SellrApp'))
 const TheKada = lazy(() => import('./pages/products/TheKada'))
 const KadaDelivery = lazy(() => import('./pages/products/KadaDelivery'))
+const Puzlume = lazy(() => import('./pages/products/Puzlume'))
 const KadaMess = lazy(() => import('./pages/products/KadaMess'))
 
 // Compliance & Legal
@@ -115,6 +116,7 @@ export function AppContent() {
           <Route path="/products/sellrapp" element={<SellrApp />} />
           <Route path="/products/the-kada" element={<TheKada />} />
           <Route path="/products/kada-delivery" element={<KadaDelivery />} />
+          <Route path="/products/puzlume" element={<Puzlume />} />
           <Route path="/products/kada-mess" element={<KadaMess />} />
 
           {/* Compliance & Legal */}

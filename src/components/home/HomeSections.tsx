@@ -172,7 +172,7 @@ export function Hero() {
                 {slide.render()}
               </motion.div>
             </AnimatePresence>
-            <div className="absolute bottom-3 left-3 right-3 flex sm:bottom-5 sm:left-5 sm:right-auto">
+            <div className="absolute bottom-5 left-5 z-20 hidden [transform:translateZ(60px)] sm:flex">
               <span className="inline-flex min-w-0 items-center gap-3 rounded-[10px] border border-white/70 bg-white/95 px-3.5 py-2.5 text-left shadow-xl backdrop-blur">
                 <span className="min-w-0">
                   <span className="block truncate text-[13px] font-semibold text-[var(--kv-ink)] sm:text-sm">{slide.caption}</span>
@@ -185,6 +185,14 @@ export function Hero() {
               </span>
             </div>
           </MediaPanel>
+          <p className="mt-3 text-sm text-slate-600 sm:hidden">
+            <span className="font-semibold text-[var(--kv-ink)]">{slide.caption}</span>{' · '}
+            {external ? (
+              <a href={slide.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">{slide.linkLabel} ↗</a>
+            ) : (
+              <Link to={slide.href} className="font-semibold text-blue-600">{slide.linkLabel} →</Link>
+            )}
+          </p>
         </div>
       </Container>
     </section>

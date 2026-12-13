@@ -1,4 +1,5 @@
 import { MediaPanel, BrowserFrame, PhoneFrame } from './kit'
+import { puzlume } from '../../data/puzlume'
 import { SHOTS } from '../../data/agency'
 
 type Shade = 'ocean' | 'dusk' | 'sky' | 'night'
@@ -19,8 +20,8 @@ export const workShowcaseShade = (slug: string): Shade => WORK_SHADES[slug] ?? '
 /** A browser screenshot in a shade panel. */
 export function WebShot({ src, url, alt, shade = 'ocean', className = 'aspect-[16/11]' }: { src: string; url: string; alt: string; shade?: Shade; className?: string }) {
   return (
-    <MediaPanel shade={shade} className={className}>
-      <div className="absolute inset-x-[6%] top-[9%]">
+    <MediaPanel shade={shade} className={`kv-fit-browser ${className}`}>
+      <div className="absolute inset-x-[6%] top-[9%] flex justify-center">
         <BrowserFrame src={src} alt={alt} url={url} />
       </div>
     </MediaPanel>
@@ -31,10 +32,10 @@ export function WebShot({ src, url, alt, shade = 'ocean', className = 'aspect-[1
 export function PhoneShots({ shots, shade = 'dusk', className = 'aspect-[16/11]' }: { shots: { src: string; alt: string }[]; shade?: Shade; className?: string }) {
   const offsets = ['', 'mt-[3%]', 'mt-[6%]']
   return (
-    <MediaPanel shade={shade} className={className}>
-      <div className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[5%]">
+    <MediaPanel shade={shade} className={`kv-fit-phones ${className}`}>
+      <div className="absolute inset-0 flex items-center justify-center gap-[3%] p-[4%]">
         {shots.slice(0, 3).map((s, i) => (
-          <PhoneFrame key={s.src} src={s.src} alt={s.alt} className={`w-[26%] max-w-[185px] ${offsets[i]}`} />
+          <PhoneFrame key={s.src} src={s.src} alt={s.alt} className={shots.length === 1 ? 'w-[min(34%,44cqh,240px)]' : `w-[min(27%,36cqh,185px)] ${offsets[i]}`} />
         ))}
       </div>
     </MediaPanel>
@@ -71,9 +72,19 @@ export function LogoShot({ logo, name, points = [], shade = 'ocean', className =
   )
 }
 
+export function PuzlumeShot({ className }: { className?: string }) {
+  return <PhoneShots shots={puzlume.screens.map(({ src, label }) => ({ src, alt: `Puzlume — ${label} gameplay` }))} shade="night" className={className} />
+}
+
 /** Real screenshots for each product / case study slug. */
 export function ProductShot({ slug, name, logo, points, className }: { slug: string; name: string; logo?: string; points?: string[]; className?: string }) {
   switch (slug) {
+    case 'puzlume':
+      return <PuzlumeShot className={className} />
+    case 'kada-ledger':
+      return <PhoneShots shots={[
+        { src: '/shots/ledger/app-home.webp', alt: 'Kada Ledger dashboard with demo store data' },
+      ]} shade="sky" className={className} />
     case 'the-kada':
       return <SiteShot web={SHOTS.webOrder} mobile={SHOTS.mOrderRest} url="order.thekada.in" alt="The Kada ordering website" className={className} />
     case 'kada-stay':
@@ -92,8 +103,8 @@ export function ProductShot({ slug, name, logo, points, className }: { slug: str
 /** A browser screenshot with an optional phone screenshot overlapping it. */
 export function SiteShot({ web, mobile, url, alt, shade = 'ocean', className = 'aspect-[16/11]' }: { web: string; mobile?: string; url: string; alt: string; shade?: Shade; className?: string }) {
   return (
-    <MediaPanel shade={shade} className={className}>
-      <div className={`absolute top-[9%] ${mobile ? 'left-[5%] w-[74%]' : 'inset-x-[6%]'}`}>
+    <MediaPanel shade={shade} className={`kv-fit-browser ${className}`}>
+      <div className={`absolute top-[9%] flex justify-center ${mobile ? 'left-[5%] w-[74%]' : 'inset-x-[6%]'}`}>
         <BrowserFrame src={web} alt={alt} url={url} />
       </div>
       {mobile && (

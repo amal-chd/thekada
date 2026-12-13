@@ -14,7 +14,7 @@ const sitemapPath = path.join(projectDir, 'public', 'sitemap.xml')
 
 const vite = await createServer({
   configFile: path.join(projectDir, 'vite.config.ts'),
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, ws: false },
   appType: 'custom',
   logLevel: 'error',
 })

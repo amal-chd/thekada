@@ -1,3 +1,5 @@
+import { puzlume } from './puzlume'
+
 /**
  * Everything shown on /work. Drawn from the Kada monorepo and github.com/amal-chd,
  * checked against each project's source and live site on 2026-11-03.
@@ -90,7 +92,7 @@ export const WORK: WorkItem[] = [
     image: '/shots/web-order.webp',
     liveUrl: 'https://order.thekada.in',
     productPage: '/products/the-kada',
-    logo: '/products/the-kada-mark.svg',
+    logo: '/products/the-kada-logo.png',
   },
   {
     slug: 'kada-dine',
@@ -129,7 +131,7 @@ export const WORK: WorkItem[] = [
     image: '/shots/work/partner-d.webp',
     liveUrl: 'https://partner.thekada.in',
     productPage: '/products/kada-delivery',
-    logo: '/ecosystem/kada-delivery.webp',
+    logo: '/products/kada-delivery-logo.png',
   },
   {
     slug: 'kada-mess',
@@ -154,6 +156,17 @@ export const WORK: WorkItem[] = [
   },
 
   // ── Products
+  {
+    slug: 'puzlume',
+    name: puzlume.name,
+    category: 'Products',
+    industry: 'Games & Entertainment',
+    type: 'Mobile puzzle game',
+    description: puzlume.description,
+    stack: ['Unity'],
+    productPage: puzlume.path,
+    logo: puzlume.logo,
+  },
   {
     slug: 'sellrapp',
     name: 'SellrApp',
