@@ -368,6 +368,39 @@ export const enqueueReportExport = onCall<ReportExportPayload>(
   },
 )
 
+export const onContactRequestCreated = onDocumentCreated(
+  { region: REGION, document: 'contact_requests/{requestId}' },
+  async (event) => {
+    const snap = event.data
+    if (!snap) return
+
+    const data = snap.data()
+    const requestId = event.params.requestId
+
+    const topic = data.topic || 'Website enquiry'
+    const name = data.name || 'Anonymous'
+    const email = data.email || 'N/A'
+    const phone = data.phone || 'N/A'
+    const message = data.message || 'No message provided'
+    const page = data.page || 'contact'
+    const source = data.source || 'kadaverse-website'
+
+    // Queue notification email to primary admin
+    await db.collection('notifications').add({
+      organizationId: 'thekada-global',
+      channel: 'email',
+      recipient: 'amalchandtp@gmail.com',
+      title: `[KadaVerse] New ${topic}: ${name}`,
+      body: `New ${topic} received from ${name} (${email}, ${phone})\nPage: ${page}\nSource: ${source}\n\nMessage:\n${message}`,
+      status: 'queued',
+      requestId,
+      createdAt: FieldValue.serverTimestamp(),
+    })
+
+    logger.info('Contact request notification email queued for amalchandtp@gmail.com', { requestId, topic, name })
+  },
+)
+
 export const syncApplicationToHrPipeline = onDocumentCreated(
   { region: REGION, document: 'applications/{applicationId}' },
   async (event) => {

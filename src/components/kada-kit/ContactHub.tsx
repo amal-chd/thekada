@@ -507,6 +507,38 @@ export function UnifiedContactHub({
         referenceId: refCode,
       });
 
+      // Forward submission notification to amalchandtp@gmail.com
+      try {
+        await fetch("https://formsubmit.co/ajax/amalchandtp@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `[KadaVerse] ${topicTag} - ${cName || bName} (${refCode})`,
+            _replyto: em,
+            _template: "table",
+            _captcha: "false",
+            "Reference ID": refCode,
+            "Brand / Product": cfg.name,
+            "Topic / Mode": topicTag,
+            "Contact Name": cName,
+            "Business Name": bName,
+            "Email": em,
+            "Phone": ph,
+            "City": city.trim(),
+            "Message / Details": leadMessage,
+            "Preferred Date": preferredDate,
+            "Preferred Slot": preferredTimeSlot,
+            "Business Type": businessType,
+            "Scale": scale,
+          }),
+        }).catch((e) => console.warn("Email delivery notice:", e));
+      } catch (e) {
+        console.warn("ContactHub forward notice:", e);
+      }
+
       if (mode === "demo") {
         await addDoc(collection(dbInstance, "demo_requests"), {
           restaurantName: bName.slice(0, 120),

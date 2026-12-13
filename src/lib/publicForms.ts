@@ -22,6 +22,61 @@ export const ENQUIRY_SOURCE = 'kadaverse-website'
 export const PARTNER_SOURCE = 'kadaverse-partners'
 export const CAREERS_SOURCE = 'kadaverse-careers'
 
+/** Primary notification email for all inbound form submissions. */
+export const NOTIFICATION_EMAIL = 'amalchandtp@gmail.com'
+
+/**
+ * Sends an email notification to amalchandtp@gmail.com with all
+ * submitted details across contact forms, works, distributors, and careers.
+ */
+export async function sendEmailNotification(payload: {
+  referenceId: string
+  source: string
+  topic: string
+  page: string
+  name: string
+  email: string
+  phone: string
+  message: string
+  extra?: Record<string, unknown>
+}) {
+  try {
+    const data: Record<string, string> = {
+      _subject: `[KadaVerse] ${payload.topic} - ${payload.name} (${payload.referenceId})`,
+      _replyto: payload.email,
+      _template: 'table',
+      _captcha: 'false',
+      'Reference ID': payload.referenceId,
+      'Type / Topic': payload.topic,
+      'Page / Source': `${payload.page} (${payload.source})`,
+      'Sender Name': payload.name,
+      'Sender Email': payload.email,
+      'Sender Phone': payload.phone || 'Not given',
+      'Message': payload.message,
+    }
+
+    if (payload.extra) {
+      for (const [k, v] of Object.entries(payload.extra)) {
+        if (v !== undefined && v !== null && v !== '') {
+          const formattedKey = k.charAt(0).toUpperCase() + k.slice(1)
+          data[formattedKey] = Array.isArray(v) ? v.join(', ') : String(v)
+        }
+      }
+    }
+
+    await fetch(`https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(data),
+    }).catch((e) => console.warn('Email delivery notice:', e))
+  } catch (err) {
+    console.warn('sendEmailNotification notice:', err)
+  }
+}
+
 /**
  * Stored when a visitor leaves the optional phone empty. Older live rules
  * required a phone of at least six characters; this keeps the form working
@@ -78,6 +133,20 @@ async function submitRequest(prefix: string, base: {
   page: string
 }, extra: Record<string, unknown>): Promise<SubmitResult> {
   const id = referenceId(prefix)
+
+  // Asynchronously dispatch email notification to amalchandtp@gmail.com
+  void sendEmailNotification({
+    referenceId: id,
+    source: base.source,
+    topic: base.topic,
+    name: base.name,
+    email: base.email,
+    phone: base.phone,
+    message: base.message,
+    page: base.page,
+    extra,
+  })
+
   if (!isFirebaseConfigured) {
     await new Promise((r) => setTimeout(r, 900))
     return { ok: true, mode: 'demo', id }
