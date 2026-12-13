@@ -9,7 +9,7 @@ const WORK_SHADES: Record<string, Shade> = {
   'nexstep-europe': 'ocean',
   'inspiro-26': 'dusk',
   whichott: 'night',
-  sellrapp: 'sky',
+  sellix: 'sky',
   'detailx-car-care': 'night',
   'prana-roots': 'sky',
   'dandeli-adventure-resorts': 'ocean',
@@ -53,7 +53,7 @@ export function LogoShot({ logo, name, points = [], shade = 'ocean', className =
       <div className="flex h-full items-center justify-center gap-[6%] p-[6%]">
         <div className="flex shrink-0 flex-col items-center gap-3">
           {logo
-            ? <img src={logo} alt="" className="h-16 w-16 rounded-2xl bg-white object-contain p-1.5 shadow-2xl sm:h-24 sm:w-24 sm:rounded-3xl" />
+            ? <img src={logo} alt="" className="h-16 w-16 rounded-[22%] object-cover shadow-2xl sm:h-24 sm:w-24" />
             : <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-xl font-bold text-blue-700 shadow-2xl sm:h-24 sm:w-24 sm:rounded-3xl sm:text-3xl">{name.split(' ').map((w) => w[0]).join('')}</span>}
           <span className="text-sm font-semibold text-white sm:text-lg">{name}</span>
         </div>
@@ -91,8 +91,8 @@ export function ProductShot({ slug, name, logo, points, className }: { slug: str
       return <PhoneShots shots={[{ src: SHOTS.hostToday, alt: 'Kada Stay Host — today' }, { src: SHOTS.hostRooms, alt: 'Kada Stay Host — rooms' }, { src: SHOTS.hostRent, alt: 'Kada Stay Host — rent' }]} shade="sky" className={className} />
     case 'kada-dine':
       return <SiteShot web="/shots/work/kadadine-web.webp" mobile={SHOTS.mDine} url="kadadine.thekada.in" alt="Kada Dine website" className={className} />
-    case 'sellrapp':
-      return <SiteShot web="/shots/work/sellr-preview.webp" mobile={SHOTS.mSellr} url="sellrapp.vercel.app" alt="SellrApp storefront" shade="sky" className={className} />
+    case 'sellix':
+      return <SiteShot web="/shots/work/sellix.webp" mobile={SHOTS.mSellix} url="sellix.thekada.in" alt="Sellix storefront" shade="sky" className={className} />
     case 'kada-delivery':
       return <SiteShot web="/shots/work/partner-d.webp" mobile={SHOTS.riderLogin} url="partner.thekada.in" alt="Kada Rider sign-up site and app" shade="dusk" className={className} />
     default:

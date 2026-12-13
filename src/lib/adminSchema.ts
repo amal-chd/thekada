@@ -37,7 +37,7 @@ export const PRODUCT_REGISTRY = [
   },
   {
     id: 'sellrapp',
-    name: 'SellrApp',
+    name: 'Sellix',
     domainCollections: ['sellers', 'products', 'orders', 'storefronts', 'socialCommerce'],
   },
   {

@@ -93,9 +93,9 @@ export const caseStudies: Record<string, CaseStudy> = {
     productLink: '/products/kada-stay',
     logo: '/products/kada-stay-logo.png',
   },
-  'sellrapp': {
-    slug: 'sellrapp',
-    name: 'SellrApp',
+  'sellix': {
+    slug: 'sellix',
+    name: 'Sellix',
     industry: 'Retail & E-commerce',
     type: 'SaaS · Online storefronts',
     color: '#F59E0B',
@@ -111,10 +111,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       { title: 'Analytics & customers', description: 'Store visits, best-sellers and a customer list built from real orders.' },
     ],
     technology: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Vercel'],
-    liveUrl: 'https://sellrapp.vercel.app',
-    productLink: '/products/sellrapp',
-    logo: '/products/sellrapp-logo.svg',
-    shots: { web: ['/shots/work/sellrapp.webp'] },
+    liveUrl: 'https://sellix.thekada.in',
+    productLink: '/products/sellix',
+    logo: '/products/sellix-logo.png',
+    shots: { web: ['/shots/work/sellix.webp'] },
   },
   'task-pilot': {
     slug: 'task-pilot',

@@ -215,7 +215,7 @@ const FEATURED_SLUGS = [
   'kada-dine',
   'raman-caterings',
   'kada-stay',
-  'sellrapp',
+  'sellix',
   'nexstep-europe',
   'inspiro-26',
   'whichott',

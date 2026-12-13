@@ -11,7 +11,7 @@ const APPS_LIST = [
   { id: 'the-kada', name: 'The Kada App' },
   { id: 'kada-dine', name: 'Kada Dine' },
   { id: 'kada-stay', name: 'Kada Stay' },
-  { id: 'sellrapp', name: 'SellrApp' },
+  { id: 'sellrapp', name: 'Sellix' },
   { id: 'kada-ledger', name: 'Kada Ledger' },
   { id: 'all-apps', name: 'All Ecosystem Accounts (Global Wipe)' },
 ]
@@ -69,7 +69,7 @@ export default function DeleteAccount() {
     <>
       <Seo
         title="Delete Your Account"
-        description="Request deletion of your account and personal data from any Kada app — Kada Dine, Kada Stay, The Kada, SellrApp or Kada Ledger."
+        description="Request deletion of your account and personal data from any Kada app — Kada Dine, Kada Stay, The Kada, Sellix or Kada Ledger."
         path="/delete-account"
       />
     <main style={{ overflowX: 'clip' }}>

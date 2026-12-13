@@ -10,9 +10,9 @@ const ALL: Sib[] = [
   { id: 'kada-dine', name: 'Kada Dine', sub: 'Restaurant POS', color: '#FF6B2B', path: '/products/kada-dine', Icon: Utensils, logo: '/products/kada-dine-logo.png' },
   { id: 'kada-delivery', name: 'Kada Delivery', sub: 'Rider platform', color: '#0EA5E9', path: '/products/kada-delivery', Icon: Bike, logo: '/products/kada-delivery-logo.png' },
   { id: 'kada-stay', name: 'Kada Stay', sub: 'Stays & guest services', color: '#247CFF', path: '/products/kada-stay', Icon: BedDouble, logo: '/products/kada-stay-logo.png' },
-  { id: 'kada-mess', name: 'Kada Mess', sub: 'Meal subscriptions', color: '#7C3AED', path: '/products/kada-mess', Icon: UtensilsCrossed },
-  { id: 'sellrapp', name: 'SellrApp', sub: 'Online storefronts', color: '#F59E0B', path: '/products/sellrapp', Icon: Store, logo: '/products/sellrapp-logo.svg' },
-  { id: 'kada-ledger', name: 'Kada Ledger', sub: 'Digital khata', color: '#10B981', path: '/products/kada-ledger', Icon: BookText, logo: '/products/kada-ledger-logo.svg' },
+  { id: 'kada-mess', name: 'Kada Mess', sub: 'Meal subscriptions', color: '#2563EB', path: '/products/kada-mess', Icon: UtensilsCrossed, logo: '/products/kada-mess-logo.svg' },
+  { id: 'sellix', name: 'Sellix', sub: 'Online storefronts', color: '#2D7EF7', path: '/products/sellix', Icon: Store, logo: '/products/sellix-logo.png' },
+  { id: 'kada-ledger', name: 'Kada Ledger', sub: 'Digital khata', color: '#C4532B', path: '/products/kada-ledger', Icon: BookText, logo: '/products/kada-ledger-logo.svg' },
 ]
 
 /**

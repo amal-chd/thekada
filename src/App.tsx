@@ -20,7 +20,7 @@ const StartProject = lazy(() => import('./pages/StartProject'))
 const KadaDine = lazy(() => import('./pages/products/KadaDine'))
 const KadaStay = lazy(() => import('./pages/products/KadaStay'))
 const KadaLedger = lazy(() => import('./pages/products/KadaLedger'))
-const SellrApp = lazy(() => import('./pages/products/SellrApp'))
+const Sellix = lazy(() => import('./pages/products/Sellix'))
 const TheKada = lazy(() => import('./pages/products/TheKada'))
 const KadaDelivery = lazy(() => import('./pages/products/KadaDelivery'))
 const Puzlume = lazy(() => import('./pages/products/Puzlume'))
@@ -113,7 +113,9 @@ export function AppContent() {
           <Route path="/products/kada-dine" element={<KadaDine />} />
           <Route path="/products/kada-stay" element={<KadaStay />} />
           <Route path="/products/kada-ledger" element={<KadaLedger />} />
-          <Route path="/products/sellrapp" element={<SellrApp />} />
+          <Route path="/products/sellix" element={<Sellix />} />
+          <Route path="/products/sellrapp" element={<Navigate to="/products/sellix" replace />} />
+          <Route path="/work/sellrapp" element={<Navigate to="/work/sellix" replace />} />
           <Route path="/products/the-kada" element={<TheKada />} />
           <Route path="/products/kada-delivery" element={<KadaDelivery />} />
           <Route path="/products/puzlume" element={<Puzlume />} />

@@ -223,7 +223,8 @@ export const productPages: Record<string, ProductConfig> = {
 
   // ─────────────────────────── KADA MESS ───────────────────────────
   'kada-mess': {
-    accent: '#7C3AED', accentSoft: '#F3EEFF', gradientClass: 'gradient-text-violet',
+    accent: '#2563EB', accentSoft: '#EEF4FF', gradientClass: 'gradient-text-blue',
+    logoSrc: '/products/kada-mess-logo.svg',
     EyebrowIcon: UtensilsCrossed, eyebrowLabel: 'Kada Mess · In development',
     title: { pre: 'Monthly meal plans,', accent: 'properly run.' },
     subtitle: 'Kada Mess brings mess kitchens onto the platform — monthly meal subscriptions, a weekly menu, and meal-time cut-offs, built for kitchens that cook the same plates for the same people every day.',
@@ -278,15 +279,15 @@ export const productPages: Record<string, ProductConfig> = {
     ctaSub: 'Tell us about your kitchen and we will bring you into the launch group.',
   },
 
-  // ─────────────────────────── SELLRAPP ───────────────────────────
-  sellrapp: {
-    accent: '#F59E0B', accentSoft: '#FFF8EA', gradientClass: 'gradient-text-amber',
-    logoSrc: '/products/sellrapp-logo.svg',
-    EyebrowIcon: Store, eyebrowLabel: 'SellrApp · Online storefronts',
+  // ─────────────────────────── SELLIX ───────────────────────────
+  sellix: {
+    accent: '#2D7EF7', accentSoft: '#F3F7FF', gradientClass: 'gradient-text-blue',
+    logoSrc: '/products/sellix-logo.png',
+    EyebrowIcon: Store, eyebrowLabel: 'Sellix · Online storefronts',
     title: { pre: 'Your shop,', accent: 'online in minutes.' },
     subtitle: 'Launch a branded online store in minutes, share it on WhatsApp and Instagram, and run every order — from the store, WhatsApp or the counter — in one dashboard. Flat plan, no order commission.',
-    primaryCta: { label: 'Create your store', href: 'https://sellrapp.vercel.app' },
-    secondaryCta: { label: 'See the case study', to: '/work/sellrapp' },
+    primaryCta: { label: 'Create your store', href: 'https://sellix.thekada.in' },
+    secondaryCta: { label: 'See the case study', to: '/work/sellix' },
     stats: [
       { value: 'Minutes', label: 'From signup to live store' },
       { value: '0%', label: 'Commission on orders' },
@@ -294,7 +295,7 @@ export const productPages: Record<string, ProductConfig> = {
       { value: 'WhatsApp', label: 'Catalogue sharing built in' },
     ],
     preview: {
-      appLabel: 'SellrApp · Store',
+      appLabel: 'Sellix · Store',
       kpis: [{ label: 'Sales today', value: '₹12,750', delta: '+24%' }, { label: 'Orders', value: '38' }],
       rows: [
         { label: 'New order #1042', sub: 'via WhatsApp', value: '₹899', tag: 'UPI' },
@@ -321,24 +322,24 @@ export const productPages: Record<string, ProductConfig> = {
     ],
     highlight: {
       heading: 'Keep every rupee you earn.',
-      text: 'Unlike marketplaces that take a cut of every order, SellrApp runs on a flat subscription. Your storefront, your customers, your full margin.',
+      text: 'Unlike marketplaces that take a cut of every order, Sellix runs on a flat subscription. Your storefront, your customers, your full margin.',
       points: ['0% commission on orders', 'A flat monthly or yearly plan', 'Your own branded storefront and domain', 'Sell on WhatsApp, Instagram, or anywhere'],
     },
     faqs: [
-      { q: 'What is SellrApp?', a: 'SellrApp is an online storefront builder for shops, local merchants and independent brands — templates, custom domains, products, orders, coupons, reviews and analytics in one dashboard.' },
+      { q: 'What is Sellix?', a: 'Sellix is an online storefront builder for shops, local merchants and independent brands — templates, custom domains, products, orders, coupons, reviews and analytics in one dashboard.' },
       { q: 'How does it work with WhatsApp?', a: 'Share your store or catalogue link on WhatsApp. Customers browse and order, and every order — from the store, from WhatsApp or entered by hand — is tracked in your dashboard from new to delivered.' },
       { q: 'Can I use my own domain?', a: 'Yes. Your store gets its own link straight away, and you can connect a domain you own so customers see your brand, not ours.' },
-      { q: 'Are there hidden commissions?', a: 'No. SellrApp takes no commission on orders — you pay a flat monthly or yearly plan for the software and keep your margin.' },
+      { q: 'Are there hidden commissions?', a: 'No. Sellix takes no commission on orders — you pay a flat monthly or yearly plan for the software and keep your margin.' },
     ],
     faqTitle: 'Selling online, simplified.',
-    faqSubtitle: 'Common questions from merchants growing with SellrApp.',
+    faqSubtitle: 'Common questions from merchants growing with Sellix.',
     ctaTitle: 'Launch your online store today.',
     ctaSub: 'Set up in minutes, share it on WhatsApp, and pay zero commission on every order.',
   },
 
   // ─────────────────────────── KADA LEDGER ───────────────────────────
   'kada-ledger': {
-    accent: '#10B981', accentSoft: '#E9FBF4', gradientClass: 'gradient-text-green',
+    accent: '#C4532B', accentSoft: '#FDF1EC', gradientClass: 'gradient-text-orange',
     logoSrc: '/products/kada-ledger-logo.svg',
     EyebrowIcon: BookText, eyebrowLabel: 'Kada Ledger · Early access',
     title: { pre: 'The digital khata for', accent: 'your shop.' },

@@ -9,7 +9,7 @@ const STORY = [
   { year: '2023', text: 'Founded in Kannur, Kerala' },
   { year: '2024', text: 'Kada Dine and Kada Ledger launch' },
   { year: '2024', text: 'Custom software practice opens' },
-  { year: '2025', text: 'SellrApp and Kada Stay join the lineup' },
+  { year: '2025', text: 'Sellix and Kada Stay join the lineup' },
 ]
 
 const VALUES = [

@@ -34,7 +34,7 @@ const buttonStyle = (accent: string): React.CSSProperties => ({
  */
 export default function AppPreview({ accent, preview }: { accent: string; preview: PreviewConfig }) {
   const isDine = preview.appLabel.toLowerCase().includes('dine')
-  const isSellr = preview.appLabel.toLowerCase().includes('sellr')
+  const isSellr = preview.appLabel.toLowerCase().includes('sellix')
   const isLedger = preview.appLabel.toLowerCase().includes('ledger')
   const isStay = preview.appLabel.toLowerCase().includes('stay')
   const isTheKada = preview.appLabel.toLowerCase().includes('the kada') || preview.appLabel.toLowerCase().includes('delivery')

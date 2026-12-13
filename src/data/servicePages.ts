@@ -22,7 +22,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Firebase', 'Supabase'],
     outcomes: [{ value: '4–12 wks', label: 'Typical build time' }, { value: '100%', label: 'Responsive & accessible' }],
-    related: [{ name: 'SellrApp', path: '/products/sellrapp', color: '#F59E0B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }],
+    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
     faqs: [
       { q: 'What kinds of web apps do you build?', a: 'Everything from internal dashboards and admin tools to customer portals, booking systems, and marketplaces — anything that runs in a browser and needs to scale.' },
       { q: 'Will it work on mobile?', a: 'Yes. Every web app we build is fully responsive, and we can deliver it as an installable progressive web app (PWA) for an app-like mobile experience.' },
@@ -47,7 +47,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Expo', 'Firebase', 'Supabase'],
     outcomes: [{ value: 'iOS + Android', label: 'From one build' }, { value: 'Offline-first', label: 'Syncs when reconnected' }],
-    related: [{ name: 'SellrApp', path: '/products/sellrapp', color: '#F59E0B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }],
+    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
     faqs: [
       { q: 'Native or cross-platform?', a: 'We default to cross-platform (React Native / Flutter) for speed and maintainability, and go fully native when a project needs maximum performance or deep platform features. We’ll recommend the right fit.' },
       { q: 'Do you publish to the App Store and Play Store?', a: 'Yes. We handle the full submission process for both stores, including assets, compliance, and release management.' },
@@ -72,7 +72,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React', 'Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'Firebase', 'Supabase', 'Razorpay', 'Stripe'],
     outcomes: [{ value: 'MVP → scale', label: 'Full lifecycle' }, { value: 'RLS', label: 'Secure multi-tenant' }],
-    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
+    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
     faqs: [
       { q: 'Can you take us from idea to MVP?', a: 'Yes — that’s our sweet spot. We help validate, scope an MVP, build it, and then iterate based on real user feedback toward a scalable product.' },
       { q: 'How do you handle billing?', a: 'We integrate Stripe or Razorpay for subscriptions, trials, upgrades, and metered usage, with a clean admin layer to manage it all.' },
@@ -97,7 +97,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['Node.js', 'Python', 'Cloud Functions', 'PostgreSQL', 'Firebase', 'WhatsApp Business API', 'Webhooks', 'Cron'],
     outcomes: [{ value: 'Rules-based', label: 'Repeat work runs itself' }, { value: 'Audit trail', label: 'Every run logged' }],
-    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
+    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
     faqs: [
       { q: 'What can you automate?', a: 'Data entry, reconciliations, report generation, notifications, approvals, inventory updates — almost any repetitive, rules-based task that currently eats your team’s time.' },
       { q: 'Will it work with our current tools?', a: 'Usually yes. We connect to most systems via APIs, webhooks, or scheduled imports, and build a custom layer where integrations don’t exist.' },
@@ -147,7 +147,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['Figma', 'Design tokens', 'Framer', 'Accessibility (WCAG)', 'Usability testing'],
     outcomes: [{ value: 'Research → UI', label: 'End-to-end design' }, { value: 'WCAG AA', label: 'Accessible by default' }],
-    related: [{ name: 'Kada Stay', path: '/products/kada-stay', color: '#247CFF' }, { name: 'SellrApp', path: '/products/sellrapp', color: '#F59E0B' }],
+    related: [{ name: 'Kada Stay', path: '/products/kada-stay', color: '#247CFF' }, { name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }],
     faqs: [
       { q: 'Do you only design, or build too?', a: 'Both. We can deliver design-only (handoff-ready Figma + specs) or design and build the product end to end — many clients choose the latter for a seamless result.' },
       { q: 'Can you redesign our existing product?', a: 'Yes. We audit your current experience, identify friction, and redesign for clarity, conversion, and consistency — without throwing away what works.' },
@@ -172,7 +172,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['REST', 'GraphQL', 'Webhooks', 'Razorpay', 'UPI', 'WhatsApp Business API', 'Twilio'],
     outcomes: [{ value: 'Real-time', label: 'Data in sync' }, { value: 'Secure', label: 'Auth & webhooks' }],
-    related: [{ name: 'SellrApp', path: '/products/sellrapp', color: '#F59E0B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }],
+    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
     faqs: [
       { q: 'Which payment methods can you integrate?', a: 'UPI (Google Pay, PhonePe, Paytm, BHIM), credit/debit cards, and net banking via gateways like Razorpay — with settlement and reconciliation handled.' },
       { q: 'Can you integrate WhatsApp?', a: 'Yes. We integrate the WhatsApp Business API for notifications, reminders, catalogs, and two-way customer messaging.' },
@@ -222,7 +222,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['Process mapping', 'Our SaaS products', 'Custom software', 'Integrations', 'Analytics'],
     outcomes: [{ value: 'Audit → rollout', label: 'End-to-end' }, { value: 'Phased', label: 'Low-disruption' }],
-    related: [{ name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#10B981' }],
+    related: [{ name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
     faqs: [
       { q: 'Where do we start?', a: 'With a discovery and audit of how you work today. From there we identify the highest-impact opportunities and propose a phased, realistic roadmap.' },
       { q: 'Will this disrupt our operations?', a: 'We roll out in phases, starting with quick wins, so your team adapts gradually and day-to-day operations keep running.' },
@@ -249,7 +249,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['Google Ads', 'Meta Ads Manager', 'Google Search Console', 'GA4', 'Semrush', 'Ahrefs', 'Meta Pixel', 'HubSpot', 'WhatsApp Business'],
     outcomes: [{ value: 'ROI-focused', label: 'Measured by revenue, not clicks' }, { value: 'Full-funnel', label: 'Discovery to retention' }],
-    related: [{ name: 'SellrApp', path: '/products/sellrapp', color: '#F59E0B' }, { name: 'The Kada', path: '/products/the-kada', color: '#2563EB' }],
+    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'The Kada', path: '/products/the-kada', color: '#2563EB' }],
     faqs: [
       { q: 'How do you measure marketing ROI?', a: 'We track every rupee spent against customer acquisition cost (CAC), return on ad spend (ROAS), and actual business conversions — not impressions or vanity clicks. You receive transparent weekly performance reports with actionable insights.' },
       { q: 'Do you manage organic SEO as well as paid advertising?', a: 'Yes. We run full-funnel strategies: technical and local SEO for compounding long-term organic traffic, paired with targeted performance ads for immediate pipeline and customer acquisition.' },

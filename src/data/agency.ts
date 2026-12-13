@@ -204,8 +204,8 @@ export const PRODUCTS: ProductLink[] = [
   { name: 'Kada Dine', desc: 'Restaurant POS & QR ordering', logo: '/products/kada-dine-logo.png', to: '/products/kada-dine' },
   { name: 'Kada Stay', desc: 'Stays & guest services', logo: '/products/kada-stay-logo.png', to: '/products/kada-stay' },
   { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.png', to: '/products/kada-delivery' },
-  { name: 'Kada Mess', desc: 'Monthly meal plans · launching', logo: '', to: '/products/kada-mess' },
-  { name: 'SellrApp', desc: 'Online storefronts', logo: '/products/sellrapp-logo.svg', to: '/products/sellrapp' },
+  { name: 'Kada Mess', desc: 'Monthly meal plans · launching', logo: '/products/kada-mess-logo.svg', to: '/products/kada-mess' },
+  { name: 'Sellix', desc: 'Online storefronts', logo: '/products/sellix-logo.png', to: '/products/sellix' },
   { name: 'Kada Ledger', desc: 'Digital khata · early access', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
   { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
@@ -237,7 +237,7 @@ export const SHOTS = {
   mDine: '/shots/m-dine.webp',
   mHost: '/shots/m-host.webp',
   mPartner: '/shots/m-partner.webp',
-  mSellr: '/shots/m-sellr.webp',
+  mSellix: '/shots/m-sellix.webp',
   mInspiro: '/shots/m-inspiro.webp',
 }
 
@@ -270,10 +270,10 @@ export const PRODUCT_SCREENS: Record<string, Screen[]> = {
     { src: '/shots/app-rider-login.webp', label: 'Rider app', kind: 'phone' },
     { src: '/shots/m-partner.webp', label: 'Apply from a phone', kind: 'phone' },
   ],
-  sellrapp: [
-    { src: '/shots/work/sellr-preview.webp', label: 'A storefront template', kind: 'web', url: 'sellrapp.vercel.app/preview' },
-    { src: '/shots/m-sellr.webp', label: 'On a phone', kind: 'phone' },
-    { src: '/shots/work/sellr-pricing.webp', label: 'Plans', kind: 'web', url: 'sellrapp.vercel.app/pricing' },
+  sellix: [
+    { src: '/shots/work/sellix.webp', label: 'A storefront template', kind: 'web', url: 'sellix.thekada.in/preview' },
+    { src: '/shots/m-sellix.webp', label: 'On a phone', kind: 'phone' },
+    { src: '/shots/work/sellix-pricing.webp', label: 'Plans', kind: 'web', url: 'sellix.thekada.in/pricing' },
   ],
 }
 
@@ -281,7 +281,7 @@ export const PRODUCT_SCREENS: Record<string, Screen[]> = {
 export const SERVICE_WORK: Record<string, string[]> = {
   'web-development': ['the-kada', 'raman-caterings', 'nexstep-europe'],
   'mobile-development': ['the-kada', 'kada-stay', 'task-pilot'],
-  'saas-development': ['sellrapp', 'kada-dine', 'kada-stay'],
+  'saas-development': ['sellix', 'kada-dine', 'kada-stay'],
   'enterprise-software': ['task-pilot', 'kada-stay', 'raman-caterings'],
   'business-automation': ['raman-caterings', 'task-pilot', 'inspiro-26'],
   'ui-ux-design': ['whichott', 'prana-roots', 'achu-vijayan'],

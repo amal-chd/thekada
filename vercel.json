@@ -3,6 +3,8 @@
     { "source": "/admin", "destination": "https://admin.thekada.in", "permanent": true },
     { "source": "/admin/(.*)", "destination": "https://admin.thekada.in", "permanent": true },
     { "source": "/products", "destination": "/work", "permanent": true },
+    { "source": "/products/sellrapp", "destination": "/products/sellix", "permanent": true },
+    { "source": "/work/sellrapp", "destination": "/work/sellix", "permanent": true },
     { "source": "/ecosystem", "destination": "/work", "permanent": true },
     { "source": "/request-proposal", "destination": "/start-project", "permanent": true },
     { "source": "/proposal", "destination": "/start-project", "permanent": true },

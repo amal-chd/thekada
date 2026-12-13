@@ -26,12 +26,13 @@ const FAQS = [
   { q: 'How do I track my businesses and earnings?', a: 'In the Kada Verse app: your leads, their onboarding progress, follow-ups, referrals and every commission from accrued to paid.' },
 ]
 
-/** Real app icons for each product a partner can sell (Kada Mess has no app icon yet). */
+/** Real app icons for each product a partner can sell. */
 const PRODUCT_LOGOS: Record<string, string> = {
   dine: '/products/kada-dine-logo.png',
   kada: '/products/the-kada-logo.png',
   stay: '/products/kada-stay-logo.png',
   rider: '/products/kada-delivery-logo.png',
+  mess: '/products/kada-mess-logo.svg',
 }
 
 export default function BecomePartner() {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Kada Mess">
+  <title>Kada Mess</title>
+  <defs>
+    <linearGradient id="messTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D8BFF"/>
+      <stop offset="1" stop-color="#1546E0"/>
+    </linearGradient>
+    <linearGradient id="messTier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4ECFF"/>
+    </linearGradient>
+  </defs>
+  <!-- App tile, same blue family as The Kada / Kada Dine / Kada Delivery -->
+  <rect width="1024" height="1024" rx="228" fill="url(#messTile)"/>
+  <!-- Tiffin carrier handle -->
+  <path d="M372 330 V248 a52 52 0 0 1 52 -52 h176 a52 52 0 0 1 52 52 V330" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+  <!-- Lid -->
+  <rect x="300" y="306" width="424" height="70" rx="35" fill="#FFFFFF"/>
+  <!-- Three tiers: one per meal -->
+  <rect x="316" y="396" width="392" height="118" rx="40" fill="url(#messTier)"/>
+  <rect x="316" y="530" width="392" height="118" rx="40" fill="url(#messTier)"/>
+  <rect x="316" y="664" width="392" height="118" rx="40" fill="url(#messTier)"/>
+  <!-- Side clips -->
+  <rect x="270" y="420" width="34" height="338" rx="17" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="720" y="420" width="34" height="338" rx="17" fill="#FFFFFF" opacity="0.9"/>
+  <!-- Warm dots: breakfast, lunch, dinner -->
+  <circle cx="512" cy="455" r="22" fill="#FFC24B"/>
+  <circle cx="512" cy="589" r="22" fill="#FFC24B"/>
+  <circle cx="512" cy="723" r="22" fill="#FFC24B"/>
+</svg>
