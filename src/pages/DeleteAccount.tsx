@@ -127,10 +127,10 @@ export default function DeleteAccount() {
                       )}
 
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
+                        <label htmlFor="del-app" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
                           Select Application / Service
                         </label>
-                        <select value={selectedApp} onChange={e => setSelectedApp(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', fontWeight: 600, outline: 'none', cursor: 'pointer' }}>
+                        <select id="del-app" value={selectedApp} onChange={e => setSelectedApp(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', fontWeight: 600, outline: 'none', cursor: 'pointer' }}>
                           {APPS_LIST.map(app => (
                             <option key={app.id} value={app.id}>{app.name}</option>
                           ))}
@@ -138,17 +138,17 @@ export default function DeleteAccount() {
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
+                        <label htmlFor="del-identifier" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
                           Registered Email or Phone Number *
                         </label>
-                        <input type="text" placeholder="e.g. name@example.com or +91 9876543210" value={identifier} onChange={e => setIdentifier(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', outline: 'none', transition: 'border-color 0.2s ease' }} required />
+                        <input id="del-identifier" type="text" autoComplete="email" placeholder="e.g. name@example.com or +91 9876543210" value={identifier} onChange={e => setIdentifier(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', outline: 'none', transition: 'border-color 0.2s ease' }} required />
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
+                        <label htmlFor="del-reason" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.45rem' }}>
                           Reason for Deletion (Optional)
                         </label>
-                        <textarea placeholder="Let us know how we can improve our services..." value={reason} onChange={e => setReason(e.target.value)} rows={3} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', outline: 'none', resize: 'vertical', fontFamily: 'inherit' }} />
+                        <textarea id="del-reason" placeholder="Let us know how we can improve our services..." value={reason} onChange={e => setReason(e.target.value)} rows={3} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: 12, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', outline: 'none', resize: 'vertical', fontFamily: 'inherit' }} />
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', background: '#FFFBEB', border: '1px solid #FEF3C7', padding: '1rem', borderRadius: 12 }}>

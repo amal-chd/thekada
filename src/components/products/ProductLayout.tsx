@@ -8,9 +8,11 @@ import { type PricingConfig } from './ProductPricing'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
-import { PageIntro, Band, Container, Eyebrow, SectionHead, CardGrid, SplitFeature, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
+import { PageIntro, Band, Container, SectionHead, CardGrid, SplitFeature, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
 import { ProductShot, ScreenGallery } from '../site/media'
 import { PRODUCT_SCREENS } from '../../data/agency'
+import { PRODUCT_POSTERS } from '../../data/campaigns'
+import PosterRail from '../site/PosterRail'
 
 type IconType = ComponentType<{ size?: number; color?: string }>
 
@@ -174,6 +176,15 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
         <CardGrid cards={config.features.map((f) => ({ title: f.title, desc: f.desc, icon: <f.Icon size={20} /> }))} />
       </Band>
 
+      {PRODUCT_POSTERS[slug] && (
+        <PosterRail
+          posters={PRODUCT_POSTERS[slug]}
+          eyebrow="From our feed"
+          title={`${name}, in everyday moments`}
+          subtitle="Posts from our campaign — the small, daily problems this product is built to fix."
+        />
+      )}
+
       {config.highlight && (
         <Band tone="band">
           <SplitFeature
@@ -211,7 +222,6 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
       )}
 
       <Band tone="white">
-        <Eyebrow className="sr-only">FAQ</Eyebrow>
         <FaqList items={config.faqs} title={config.faqTitle} />
       </Band>
 

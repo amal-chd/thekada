@@ -32,6 +32,20 @@ const SERVICE_NEED: Record<string, string> = {
   'cloud-devops': 'Cloud engineering & DevOps',
 }
 
+/** Short, natural service names for the popup heading ("Have a web app project in mind?"). */
+const SERVICE_SHORT: Record<string, string> = {
+  'web-development': 'web app',
+  'mobile-development': 'mobile app',
+  'saas-development': 'SaaS',
+  'business-automation': 'automation',
+  'enterprise-software': 'business software',
+  'ui-ux-design': 'design',
+  'api-integrations': 'integration',
+  'cloud-devops': 'cloud or DevOps',
+  'digital-transformation': 'modernisation',
+  'digital-marketing': 'marketing',
+}
+
 export default function ServiceContactPopup() {
   const { pathname } = useLocation()
   const isServicePage = pathname === '/services' || pathname.startsWith('/services/')
@@ -80,8 +94,8 @@ export default function ServiceContactPopup() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
       const progress = docHeight > 0 ? scrollY / docHeight : 0
 
-      // Trigger popup when scrolled down 400px or past 25% of the page
-      if (scrollY > 400 || (docHeight > 500 && progress > 0.25)) {
+      // Offer help once the visitor has read most of the page, not on the first scroll
+      if (scrollY > 1200 && progress > 0.55) {
         triggered = true
         setIsOpen(true)
         window.removeEventListener('scroll', handleScroll)
@@ -219,7 +233,7 @@ export default function ServiceContactPopup() {
                   Thank you, {form.name}!
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600 leading-relaxed">
-                  We’ve received your enquiry. Our team will review your project and get back to you within 24 hours.
+                  We’ve received your enquiry. Our team will review your project and reply within one working day.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
@@ -253,12 +267,12 @@ export default function ServiceContactPopup() {
                     id="service-contact-popup-title"
                     className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight text-[var(--kv-ink)]"
                   >
-                    {serviceConfig
-                      ? `Planning a ${serviceConfig.title.accent}?`
+                    {serviceConfig && SERVICE_SHORT[slug]
+                      ? `Have a ${SERVICE_SHORT[slug]} project in mind?`
                       : 'Have a project in mind?'}
                   </h2>
                   <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                    Tell us what you need. A senior engineer will review it and reply within 24 hours with a free estimate.
+                    Tell us what you need. A senior engineer reads it and replies within one working day with a free estimate.
                   </p>
                 </div>
 

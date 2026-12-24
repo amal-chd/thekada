@@ -7,7 +7,8 @@ import {
 } from '../components/site/kit'
 import { AGENCY_FAQ, INCLUDED, BUILDING_BLOCKS, SHOTS } from '../data/agency'
 import { faqLd } from '../lib/schema'
-import LaunchStrip from '../components/site/LaunchStrip'
+import PosterRail from '../components/site/PosterRail'
+import { HOME_POSTERS } from '../data/campaigns'
 
 const INCLUDED_ICONS = [<FileCheck2 key="a" />, <MonitorPlay key="b" />, <KeyRound key="c" />, <ShieldCheck key="d" />, <LifeBuoy key="e" />]
 
@@ -32,7 +33,7 @@ export default function Home() {
       <section className="bg-[var(--kv-band)] py-16 sm:py-24">
         <Container>
           <FadeIn className="text-center">
-            <Display>Design it. Build it. <Hl>Run it.</Hl> Grow it.</Display>
+            <Display><span className="whitespace-nowrap">Design it.</span> <span className="whitespace-nowrap">Build it.</span> <span className="whitespace-nowrap"><Hl>Run it.</Hl></span> <span className="whitespace-nowrap">Grow it.</span></Display>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Btn to="/services" variant="dark">Explore our services</Btn>
               <Btn to="/contact" variant="outline">Talk to us</Btn>
@@ -90,7 +91,7 @@ export default function Home() {
                 { title: 'Money you can trust', body: 'Billing, part-payments and dues tracked per person and per month, with reports your accountant will accept.' },
                 { title: 'Automations that save hours', body: 'Reminders, monthly bills and status updates that run on their own instead of on someone’s memory.' },
               ]}
-              actions={[{ label: 'Business software', to: '/services/enterprise-software' }, { label: 'See the Task Pilot case study', to: '/work/task-pilot' }]}
+              actions={[{ label: 'Business software', to: '/services/enterprise-software' }, { label: 'See Kada Stay', to: '/products/kada-stay' }]}
               media={
                 <MediaPanel shade="sky" className="aspect-[4/3] sm:aspect-[16/11]">
                   <div className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[5%]">
@@ -111,9 +112,9 @@ export default function Home() {
           <div className="border-y border-white/20 py-12 sm:py-16">
             <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
               <FadeIn className="min-w-0">
-                <p className="font-serif-display text-[2rem] leading-[1.12] text-white sm:text-[2.9rem]">
+                <blockquote className="font-serif-display text-[1.75rem] leading-[1.15] text-white sm:text-[2.9rem]">
                   “We don’t hand over a build and disappear. We run our own delivery, POS and stays platforms on the same stack we’ll use for yours — so we design for the day after launch.”
-                </p>
+                </blockquote>
                 <p className="mt-8 text-base font-semibold italic text-white">— The KadaVerse team</p>
                 <p className="text-sm text-slate-400">Kannur, Kerala</p>
               </FadeIn>
@@ -132,7 +133,12 @@ export default function Home() {
 
       <ProcessSlider />
       <CaseCarousel />
-      <LaunchStrip />
+      <PosterRail
+        posters={HOME_POSTERS}
+        eyebrow="From our feed"
+        title={<>Real problems, <span className="text-blue-600">solved in software</span></>}
+        subtitle="Our campaign posts — each one a business problem we have built a fix for. Tap a poster to see the work behind it."
+      />
 
       <Band tone="canvas">
         <FadeIn className="text-center">

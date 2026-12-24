@@ -22,14 +22,14 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Firebase', 'Supabase'],
     outcomes: [{ value: '4–12 wks', label: 'Typical build time' }, { value: '100%', label: 'Responsive & accessible' }],
-    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
+    related: [{ name: 'The Kada', path: '/products/the-kada', color: '#2563EB' }, { name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }],
     faqs: [
       { q: 'What kinds of web apps do you build?', a: 'Everything from internal dashboards and admin tools to customer portals, booking systems, and marketplaces — anything that runs in a browser and needs to scale.' },
       { q: 'Will it work on mobile?', a: 'Yes. Every web app we build is fully responsive, and we can deliver it as an installable progressive web app (PWA) for an app-like mobile experience.' },
       { q: 'Do you handle hosting and maintenance?', a: 'We deploy to secure cloud infrastructure with CI/CD, monitoring, and backups, and offer ongoing maintenance and support plans.' },
     ],
     faqTitle: 'Web development, answered.', faqSubtitle: 'Common questions about our custom web app work.',
-    ctaTitle: 'Let’s build your web platform.', ctaSub: 'Tell us what you need and we’ll come back with a plan, timeline, and estimate within 24 hours.',
+    ctaTitle: 'Let’s build your web platform.', ctaSub: 'Tell us what you need and we’ll come back with a plan, timeline and estimate within one working day.',
   },
 
   'mobile-development': {
@@ -47,7 +47,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Expo', 'Firebase', 'Supabase'],
     outcomes: [{ value: 'iOS + Android', label: 'From one build' }, { value: 'Offline-first', label: 'Syncs when reconnected' }],
-    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
+    related: [{ name: 'The Kada', path: '/products/the-kada', color: '#2563EB' }, { name: 'Kada Stay', path: '/products/kada-stay', color: '#247CFF' }],
     faqs: [
       { q: 'Native or cross-platform?', a: 'We default to cross-platform (React Native / Flutter) for speed and maintainability, and go fully native when a project needs maximum performance or deep platform features. We’ll recommend the right fit.' },
       { q: 'Do you publish to the App Store and Play Store?', a: 'Yes. We handle the full submission process for both stores, including assets, compliance, and release management.' },
@@ -72,7 +72,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['React', 'Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'Firebase', 'Supabase', 'Razorpay', 'Stripe'],
     outcomes: [{ value: 'MVP → scale', label: 'Full lifecycle' }, { value: 'RLS', label: 'Secure multi-tenant' }],
-    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
+    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
     faqs: [
       { q: 'Can you take us from idea to MVP?', a: 'Yes — that’s our sweet spot. We help validate, scope an MVP, build it, and then iterate based on real user feedback toward a scalable product.' },
       { q: 'How do you handle billing?', a: 'We integrate Stripe or Razorpay for subscriptions, trials, upgrades, and metered usage, with a clean admin layer to manage it all.' },
@@ -97,7 +97,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['Node.js', 'Python', 'Cloud Functions', 'PostgreSQL', 'Firebase', 'WhatsApp Business API', 'Webhooks', 'Cron'],
     outcomes: [{ value: 'Rules-based', label: 'Repeat work runs itself' }, { value: 'Audit trail', label: 'Every run logged' }],
-    related: [{ name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }, { name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }],
+    related: [{ name: 'Kada Dine', path: '/products/kada-dine', color: '#FF6B2B' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
     faqs: [
       { q: 'What can you automate?', a: 'Data entry, reconciliations, report generation, notifications, approvals, inventory updates — almost any repetitive, rules-based task that currently eats your team’s time.' },
       { q: 'Will it work with our current tools?', a: 'Usually yes. We connect to most systems via APIs, webhooks, or scheduled imports, and build a custom layer where integrations don’t exist.' },
@@ -172,7 +172,7 @@ export const servicePages: Record<string, ServiceConfig> = {
     ],
     tools: ['REST', 'GraphQL', 'Webhooks', 'Razorpay', 'UPI', 'WhatsApp Business API', 'Twilio'],
     outcomes: [{ value: 'Real-time', label: 'Data in sync' }, { value: 'Secure', label: 'Auth & webhooks' }],
-    related: [{ name: 'Sellix', path: '/products/sellix', color: '#2D7EF7' }, { name: 'Kada Ledger', path: '/products/kada-ledger', color: '#C4532B' }],
+    related: [{ name: 'The Kada', path: '/products/the-kada', color: '#2563EB' }, { name: 'Kada Delivery', path: '/products/kada-delivery', color: '#2563EB' }],
     faqs: [
       { q: 'Which payment methods can you integrate?', a: 'UPI (Google Pay, PhonePe, Paytm, BHIM), credit/debit cards, and net banking via gateways like Razorpay — with settlement and reconciliation handled.' },
       { q: 'Can you integrate WhatsApp?', a: 'Yes. We integrate the WhatsApp Business API for notifications, reminders, catalogs, and two-way customer messaging.' },

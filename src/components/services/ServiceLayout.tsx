@@ -11,6 +11,8 @@ import { caseStudies } from '../../data/caseStudies'
 import { ProcessSlider } from '../home/HomeSections'
 import { SHOTS, SERVICE_WORK, CONTACT } from '../../data/agency'
 import ProjectForm from '../site/ProjectForm'
+import PosterRail from '../site/PosterRail'
+import { SERVICE_POSTERS } from '../../data/campaigns'
 
 type IconType = ComponentType<{ size?: number; color?: string }>
 
@@ -146,11 +148,21 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         </section>
       )}
 
+      {SERVICE_POSTERS[config.slug] && (
+        <PosterRail
+          tone="band"
+          posters={SERVICE_POSTERS[config.slug]}
+          eyebrow="Problems we solve"
+          title="Sound familiar?"
+          subtitle="Everyday problems we fix with this service, from our campaign posts."
+        />
+      )}
+
       {(() => {
         const related = (SERVICE_WORK[config.slug] ?? []).map((s) => WORK.find((w) => w.slug === s)).filter((w): w is NonNullable<typeof w> => !!w)
         if (!related.length) return null
         return (
-          <Band tone="white">
+          <Band tone="canvas">
             <SectionHead eyebrow="Related work" title="Built by us with this service" />
             <div className="grid gap-6 md:grid-cols-3">
               {related.map((w) => {

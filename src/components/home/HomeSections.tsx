@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   Container, Eyebrow, SerifTitle, Btn, TextLink, MediaPanel, BrowserFrame, PhoneFrame, FadeIn,
 } from '../site/kit'
@@ -135,7 +135,7 @@ export function Hero() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div role="tablist" aria-label="What we build" className="mx-auto mb-4 flex max-w-full gap-1 overflow-x-auto rounded-[10px] border border-[var(--kv-line)] bg-white p-1 [scrollbar-width:none] sm:inline-flex">
+          <div role="tablist" aria-label="What we build" className="mx-auto mb-4 grid max-w-full grid-cols-2 gap-1 rounded-[10px] border border-[var(--kv-line)] bg-white p-1 sm:inline-flex">
             {HERO_SLIDES.map((s, k) => (
               <button
                 key={s.key}
@@ -143,7 +143,7 @@ export function Hero() {
                 role="tab"
                 aria-selected={k === i}
                 onClick={() => setI(k)}
-                className={`relative shrink-0 overflow-hidden rounded-[7px] px-4 py-2 text-sm font-semibold transition-colors ${k === i ? 'bg-[var(--kv-ink)] text-white' : 'text-slate-600 hover:text-[var(--kv-ink)]'}`}
+                className={`relative min-h-[40px] shrink-0 overflow-hidden rounded-[7px] px-3 py-2 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${k === i ? 'bg-[var(--kv-ink)] text-white' : 'text-slate-600 hover:text-[var(--kv-ink)]'}`}
               >
                 {s.tab}
                 {k === i && !reduce && !paused && (
@@ -249,7 +249,7 @@ function ShowcaseCard({ item }: { item: WorkItem }) {
             {item.logo ? (
               <img src={item.logo} alt="" className="h-6 w-6 shrink-0 rounded-[6px] object-contain p-0.5 bg-slate-50 border border-slate-200/60" />
             ) : (
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-blue-50 text-[10px] font-bold text-blue-700 border border-blue-200/60">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-blue-50 text-[11px] font-bold text-blue-700 border border-blue-200/60">
                 {item.name.slice(0, 2).toUpperCase()}
               </span>
             )}
@@ -258,7 +258,7 @@ function ShowcaseCard({ item }: { item: WorkItem }) {
             </span>
           </div>
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold border ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${
               isUpcoming
                 ? 'bg-amber-50 text-amber-800 border-amber-200/60'
                 : 'bg-emerald-50 text-emerald-800 border-emerald-200/60'
@@ -311,7 +311,7 @@ function ShowcaseCard({ item }: { item: WorkItem }) {
           </p>
           <div className="mt-auto pt-3 flex flex-wrap gap-1.5">
             {item.stack.map((tech) => (
-              <span key={tech} className="rounded-[4px] border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600">
+              <span key={tech} className="rounded-[4px] border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                 {tech}
               </span>
             ))}
@@ -354,9 +354,6 @@ export function ProductMarquee() {
   const railRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(true)
-  const [scrollProgress, setScrollProgress] = useState(0)
-
-  const tickerRow = [...WORK, ...WORK]
 
   const itemsForCategory = filter === 'All' ? WORK : WORK.filter((w) => w.category === filter)
   const displayedItems = filter === 'All' && !showAll
@@ -369,8 +366,6 @@ export function ProductMarquee() {
     const { scrollLeft, scrollWidth, clientWidth } = el
     setCanScrollLeft(scrollLeft > 10)
     setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10)
-    const maxScroll = scrollWidth - clientWidth
-    setScrollProgress(maxScroll > 0 ? scrollLeft / maxScroll : 0)
   }
 
   useEffect(() => {
@@ -420,47 +415,10 @@ export function ProductMarquee() {
         </FadeIn>
       </Container>
 
-      {/* Continuous marquee of selected work and products */}
-      <div className="relative mt-10 overflow-hidden border-y border-[var(--kv-line)] bg-white/60 py-3.5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-        <ul className="kv-marquee flex w-max items-center gap-4" style={{ animationDuration: '65s' }}>
-          {tickerRow.map((w, i) => {
-            const isUp = w.slug === 'kada-mess' || w.slug === 'kada-ledger'
-            return (
-              <li key={`${w.slug}-${i}`} aria-hidden={i >= WORK.length} className="flex shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleFilterChange(w.category)
-                    setShowAll(true)
-                  }}
-                  className="flex items-center gap-2.5 rounded-full border border-[var(--kv-line)] bg-white px-3.5 py-1.5 text-left text-xs transition-colors hover:border-blue-400 hover:bg-blue-50/40 touch-manipulation"
-                >
-                  {w.logo ? (
-                    <img src={w.logo} alt="" className="h-4 w-4 shrink-0 rounded-[3px] object-contain" />
-                  ) : (
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-slate-200 text-[9px] font-bold text-slate-700">
-                      {w.name.slice(0, 2).toUpperCase()}
-                    </span>
-                  )}
-                  <span className="font-semibold text-[var(--kv-ink)]">{w.name}</span>
-                  <span className="text-slate-400">·</span>
-                  <span className="text-slate-500">{w.client ?? w.category}</span>
-                  <span className={`flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${isUp ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${isUp ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'}`} />
-                    {isUp ? 'Upcoming' : 'Live'}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-
-      <Container className="mt-12 sm:mt-16">
-        {/* Interactive Filter Bar */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {/* Category Tabs: Horizontally scrollable on mobile with snap and touch momentum */}
-          <div className="flex overflow-x-auto gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar touch-pan-x-scroll snap-x">
+      <Container className="mt-10 sm:mt-12">
+        {/* Filters (left) and rail arrows (right) share one toolbar */}
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--kv-line)] pb-4">
+          <div className="no-scrollbar touch-pan-x-scroll -mx-5 flex snap-x gap-2 overflow-x-auto scroll-px-5 px-5 sm:mx-0 sm:flex-wrap sm:scroll-px-0 sm:px-0" role="group" aria-label="Filter work">
             {SHOWCASE_TABS.map((tab) => {
               const active = filter === tab.id
               const count = tab.id === 'All' ? WORK.length : WORK.filter((w) => w.category === tab.id).length
@@ -470,181 +428,95 @@ export function ProductMarquee() {
                   type="button"
                   onClick={() => handleFilterChange(tab.id)}
                   aria-pressed={active}
-                  className={`snap-start shrink-0 whitespace-nowrap inline-flex min-h-[42px] items-center gap-2 rounded-[8px] px-3.5 py-2 text-xs font-semibold transition-all touch-manipulation active:scale-[0.98] ${
+                  className={`inline-flex min-h-[42px] shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-[8px] border px-3.5 py-2 text-[13px] font-semibold transition-colors touch-manipulation active:scale-[0.98] ${
                     active
-                      ? 'border border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white shadow-xs'
-                      : 'border border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-slate-400 hover:bg-slate-50'
+                      ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white'
+                      : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-slate-400'
                   }`}
                 >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                      active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
+                  {tab.label}
+                  <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}`}>
                     {count}
                   </span>
                 </button>
               )
             })}
           </div>
-
-          {/* Actions (show all toggle) */}
-          {filter === 'All' && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowAll(!showAll)
-                  railRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
-                }}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[8px] border border-[var(--kv-line)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--kv-ink)] hover:border-blue-500 hover:text-blue-600 transition-colors touch-manipulation active:scale-[0.98]"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>{showAll ? `All ${WORK.length} (Show 9 featured)` : `Show all ${WORK.length} items`}</span>
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Navigation & Controls Bar */}
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--kv-line)] pt-3 text-xs text-slate-500">
-          <p>
-            Showing <strong className="text-[var(--kv-ink)]">{displayedItems.length}</strong> {filter === 'All' ? 'selected systems' : `in ${filter}`}
-          </p>
-
-          {/* Mobile Swipe Cue and Arrow Buttons */}
-          <div className="flex md:hidden items-center gap-2">
-            <span className="inline-flex items-center gap-1 font-bold text-blue-600 text-[11px] uppercase tracking-wider">
-              Swipe →
-            </span>
-            <div className="flex items-center gap-1 ml-0.5">
-              <button
-                type="button"
-                aria-label="Scroll cards left"
-                onClick={() => scrollRail('left')}
-                disabled={!canScrollLeft}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-slate-700 disabled:opacity-30 disabled:pointer-events-none active:bg-slate-100 touch-manipulation shadow-xs"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll cards right"
-                onClick={() => scrollRail('right')}
-                disabled={!canScrollRight}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-slate-700 disabled:opacity-30 disabled:pointer-events-none active:bg-slate-100 touch-manipulation shadow-xs"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Desktop Arrow Controls */}
-          <div className="hidden md:flex items-center gap-2">
-            <span className="text-xs text-slate-500">Use arrows or scroll</span>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                aria-label="Scroll left"
-                onClick={() => scrollRail('left')}
-                disabled={!canScrollLeft}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-slate-700 disabled:opacity-30 disabled:pointer-events-none hover:border-slate-400 active:bg-slate-100 transition-colors shadow-xs"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll right"
-                onClick={() => scrollRail('right')}
-                disabled={!canScrollRight}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-slate-700 disabled:opacity-30 disabled:pointer-events-none hover:border-slate-400 active:bg-slate-100 transition-colors shadow-xs"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
+            <button
+              type="button"
+              aria-label="Previous projects"
+              onClick={() => scrollRail('left')}
+              disabled={!canScrollLeft}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-[var(--kv-ink)] transition-colors hover:border-[var(--kv-ink)] disabled:pointer-events-none disabled:opacity-35"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next projects"
+              onClick={() => scrollRail('right')}
+              disabled={!canScrollRight}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--kv-line)] bg-white text-[var(--kv-ink)] transition-colors hover:border-[var(--kv-ink)] disabled:pointer-events-none disabled:opacity-35"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
         {/* Project Cards: Horizontal Snap Rail */}
         <div
           ref={railRef}
-          className="mt-6 flex overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 md:gap-6 gap-4 pb-4 pt-1 touch-pan-x-scroll no-scrollbar scroll-smooth"
+          className="no-scrollbar touch-pan-x-scroll -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 pt-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:gap-6"
         >
           {displayedItems.map((item) => (
             <div
               key={item.slug}
               data-showcase-card
-              className="snap-start shrink-0 w-[84vw] max-w-[340px] sm:w-[360px] md:w-[380px] md:shrink-0 h-full flex flex-col"
+              className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col sm:w-[360px] md:w-[380px]"
             >
               <ShowcaseCard item={item} />
             </div>
           ))}
         </div>
 
-        {/* Mobile Scroll Progress Indicator Bar */}
-        <div className="mt-1 flex md:hidden items-center justify-between px-1 text-[11px] font-medium text-slate-500">
-          <span>Scroll to explore {displayedItems.length} systems</span>
-          <div className="flex items-center gap-2">
-            <div className="relative h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
-              <div
-                className="absolute top-0 bottom-0 left-0 rounded-full bg-blue-600 transition-all duration-150"
-                style={{ width: `${Math.max(12, Math.min(100, (scrollProgress || 0) * 100))}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Expand / Collapse Button when in All filter */}
         {filter === 'All' && (
-          <div className="mt-10 flex justify-center">
-            {showAll ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowAll(false)
-                  railRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--kv-line)] bg-white px-5 py-2.5 text-xs font-semibold text-slate-600 shadow-xs hover:border-slate-400 hover:bg-slate-50 transition-all touch-manipulation active:scale-[0.98]"
-              >
-                <span>Collapse to 9 featured systems</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowAll(true)
-                  railRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--kv-line)] bg-[var(--kv-ink)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-600 transition-all touch-manipulation active:scale-[0.98]"
-              >
-                <span>Show all {WORK.length} projects and products</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            )}
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => {
+                setShowAll((v) => !v)
+                railRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--kv-ink)] bg-transparent px-5 py-2.5 text-[15px] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white touch-manipulation active:scale-[0.98]"
+            >
+              {showAll ? `Show ${FEATURED_SLUGS.length} featured only` : `Show all ${WORK.length} projects and products`}
+              <ArrowRight className={`h-4 w-4 transition-transform ${showAll ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         )}
 
         {/* Bottom Trust & Capability Strip */}
-        <div className="mt-16 sm:mt-20 rounded-[14px] border border-[var(--kv-line)] bg-white p-6 sm:p-10 shadow-xs">
+        <div className="mt-14 rounded-[14px] border border-[var(--kv-line)] bg-white p-6 sm:mt-16 sm:p-10">
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             <div className="border-[var(--kv-line)] pr-4 lg:border-r lg:pr-6">
-              <p className="font-serif-display text-3xl font-bold text-blue-600 sm:text-4xl">{WORK.length}</p>
+              <p className="font-serif-display text-4xl text-blue-600 sm:text-5xl">{WORK.length}</p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-[var(--kv-ink)]">Portfolio items</p>
               <p className="mt-1 text-xs text-slate-600">Client work, our products and websites</p>
             </div>
             <div className="border-[var(--kv-line)] pr-4 lg:border-r lg:px-6">
-              <p className="font-serif-display text-3xl font-bold text-blue-600 sm:text-4xl">{WORK.filter((item) => item.category === 'Kada platform').length}</p>
+              <p className="font-serif-display text-4xl text-blue-600 sm:text-5xl">{WORK.filter((item) => item.category === 'Kada platform').length}</p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-[var(--kv-ink)]">Kada product builds</p>
               <p className="mt-1 text-xs text-slate-600">Ordering, POS, stays, delivery, meal plans and ledger</p>
             </div>
             <div className="border-[var(--kv-line)] pr-4 lg:border-r lg:px-6">
-              <p className="font-serif-display text-3xl font-bold text-blue-600 sm:text-4xl">{WORK.filter((item) => item.category === 'Client software').length}</p>
+              <p className="font-serif-display text-4xl text-blue-600 sm:text-5xl">{WORK.filter((item) => item.category === 'Client software').length}</p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-[var(--kv-ink)]">Client case studies</p>
               <p className="mt-1 text-xs text-slate-600">Construction, catering, recruitment and events</p>
             </div>
             <div className="lg:pl-6">
-              <p className="font-serif-display text-2xl font-bold text-blue-600 sm:text-3xl">Yours</p>
+              <p className="font-serif-display text-4xl text-blue-600 sm:text-5xl">Yours</p>
               <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-[var(--kv-ink)]">Code ownership</p>
               <p className="mt-1 text-xs text-slate-600">Source, design files and handover are covered in the written scope</p>
             </div>
@@ -717,7 +589,7 @@ export function ProcessSlider() {
         </div>
 
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <MediaPanel shade="sky" className="aspect-[4/3]">
+          <MediaPanel shade="sky" className="hidden aspect-[4/3] sm:block">
             <AnimatePresence mode="wait">
               <motion.div
                 key={i}

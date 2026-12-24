@@ -61,7 +61,7 @@ export function LogoShot({ logo, name, points = [], shade = 'ocean', className =
           <div className="flex min-w-0 max-w-[260px] flex-1 flex-col items-stretch gap-2 rounded-[8px] border border-dashed border-white/60 p-3 sm:gap-3 sm:p-5">
             {items.map((pt, i) => (
               <div key={pt} className="flex flex-col items-center gap-2 sm:gap-3">
-                <span className="w-full truncate rounded-[4px] border border-white bg-white/85 px-3 py-2 text-center text-[11px] font-medium text-[#0B1B33] shadow-sm sm:text-sm">{pt}</span>
+                <span className="w-full rounded-[4px] border border-white bg-white/85 px-3 py-2 text-center text-[11px] font-medium leading-snug text-[#0B1B33] shadow-sm text-balance sm:text-sm">{pt}</span>
                 {i < items.length - 1 && <span className="text-xs leading-none text-white/90">↓</span>}
               </div>
             ))}
@@ -123,12 +123,15 @@ export function WorkShot({ item, className }: { item: { slug: string; name: stri
   return <ProductShot slug={item.slug} name={item.name} logo={item.logo} points={item.points} className={className} />
 }
 
-/** A grid of real screens: browser shots take two columns, phones one. */
+/**
+ * Real screens: browser shots take half a row, phones a quarter. A wrapping flex
+ * row (not a fixed grid) so an odd mix centres instead of leaving empty cells.
+ */
 export function ScreenGallery({ screens }: { screens: { src: string; label: string; kind: 'web' | 'phone'; url?: string }[] }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div className="flex flex-wrap justify-center gap-4">
       {screens.map((s, i) => (
-        <figure key={s.src} className={`min-w-0 ${s.kind === 'web' ? 'col-span-2' : 'col-span-1'}`}>
+        <figure key={s.src} className={`min-w-0 ${s.kind === 'web' ? 'basis-full md:basis-[calc(50%-0.5rem)]' : 'basis-[calc(50%-0.5rem)] md:basis-[calc(25%-0.75rem)]'}`}>
           {s.kind === 'web' ? (
             <WebShot src={s.src} url={s.url ?? ''} alt={s.label} shade={(['ocean', 'dusk', 'sky', 'night'] as const)[i % 4]} className="aspect-[16/11]" />
           ) : (

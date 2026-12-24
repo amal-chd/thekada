@@ -43,19 +43,19 @@ function WorkCard({ item, i }: { item: WorkItem; i: number }) {
         </h3>
         <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
         <p className="mt-3 text-sm text-slate-500">{item.stack.join(' · ')}</p>
-        <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+        <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold">
           {caseStudy && (
-            <Link to={caseStudy} className="inline-flex items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
+            <Link to={caseStudy} className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
               Case study <ArrowRight className="h-4 w-4" />
             </Link>
           )}
           {item.productPage && (
-            <Link to={item.productPage} className="inline-flex items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
+            <Link to={item.productPage} className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
               Product page <ArrowRight className="h-4 w-4" />
             </Link>
           )}
           {item.liveUrl && (
-            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-slate-500 hover:text-blue-600">
+            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-slate-500 hover:text-blue-600">
               Visit live site <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
@@ -130,7 +130,7 @@ export default function Work() {
             <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
               <div className="mb-10 max-w-2xl">
                 <Eyebrow block>{cat}</Eyebrow>
-                <p className="font-serif-display mt-3 text-3xl leading-tight text-[var(--kv-ink)] sm:text-[2.4rem]">{BLURBS[cat]}</p>
+                <h2 className="font-serif-display mt-3 text-3xl leading-tight text-[var(--kv-ink)] sm:text-[2.4rem]">{BLURBS[cat]}</h2>
               </div>
               <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
                 {items.map((item, i) => <WorkCard key={item.slug} item={item} i={i} />)}

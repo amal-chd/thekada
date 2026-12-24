@@ -107,7 +107,7 @@ export default function ProjectForm({ page, defaultNeeds = [] }: { page: string;
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field label="Budget (your currency)" htmlFor="pf-budget">
-          <input id="pf-budget" type="text" maxLength={100} className={INPUT} value={form.budget} onChange={set('budget')} placeholder="e.g. USD 5,000 · GBP 4,000 · INR 5 lakh · Not sure" />
+          <input id="pf-budget" type="text" maxLength={100} className={INPUT} value={form.budget} onChange={set('budget')} placeholder="e.g. $5,000, ₹5 lakh or not sure" />
         </Field>
         <Field label="Timeline" htmlFor="pf-timeline">
           <select id="pf-timeline" className={INPUT} value={form.timeline} onChange={set('timeline')}>
