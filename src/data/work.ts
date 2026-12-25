@@ -134,17 +134,6 @@ export const WORK: WorkItem[] = [
     logo: '/products/kada-delivery-logo.png',
   },
   {
-    slug: 'kada-mess',
-    name: 'Kada Mess',
-    category: 'Kada platform',
-    industry: 'Food & Subscriptions',
-    type: 'Meal subscriptions · launching',
-    description: 'Monthly meal plans for mess kitchens — subscribers join in The Kada app, kitchens run plans, subscribers and payments from Kada Dine.',
-    stack: ['Flutter', 'Firebase', 'Razorpay'],
-    productPage: '/products/kada-mess',
-    logo: '/products/kada-mess-logo.svg',
-  },
-  {
     slug: 'kada-ledger',
     name: 'Kada Ledger',
     category: 'Kada platform',
@@ -157,6 +146,17 @@ export const WORK: WorkItem[] = [
   },
 
   // ── Products
+  {
+    slug: 'sitecommons',
+    name: 'SiteCommons',
+    category: 'Products',
+    industry: 'Construction',
+    type: 'Site updates app',
+    description: 'Daily updates for construction sites — progress, photos, delay reasons and open tasks with a named owner, readable from the office.',
+    stack: [],
+    productPage: '/products/sitecommons',
+    logo: '/products/sitecommons-logo.svg',
+  },
   {
     slug: 'puzlume',
     name: puzlume.name,

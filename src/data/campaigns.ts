@@ -12,6 +12,7 @@ const p = (file: string, alt: string, to?: string): Poster => ({ src: `/campaign
 export const HOME_POSTERS: Poster[] = [
   p('kv-home-raman', 'Still sending wedding quotes on WhatsApp? We built Raman Caterings a website where clients can accept quotes online.', '/work/raman-caterings'),
   p('kv-home-taskpilot', 'What happened on site today? We built Task Pilot for Kurickal Developers to track tasks, attendance and site diaries.', '/work/task-pilot'),
+  p('sc-5', 'Your crew is on site. You’re not. Read daily site updates from your desk with SiteCommons.', '/products/sitecommons'),
   p('kv-dine-kitchen', 'From table to kitchen. We built Kada Dine to send QR orders straight to the kitchen screen.', '/products/kada-dine'),
   p('kv-home-nexstep', 'Publish without waiting for a developer. We built NexStep Europe a website where staff can publish posts and manage enquiries.', '/work/nexstep-europe'),
   p('kv-stay-rooms', 'Which rooms are free tonight? We built Kada Stay so hosts can manage rooms, bookings and rent in one app.', '/products/kada-stay'),
@@ -102,5 +103,14 @@ export const PRODUCT_POSTERS: Record<string, Poster[]> = {
     p('ledger-money', 'How do you ask for money without making it awkward?'),
     p('ledger-owed', 'You owe ₹12,000. You’re owed ₹12,000. The supplier needs paying today; your customers pay next week.'),
     p('ledger-expenses', 'Where did the ₹80 go? Loading, parking, tea — small cash expenses belong in the day’s record.'),
+  ],
+  sitecommons: [
+    p('sc-1', 'SiteCommons: one site, one daily update. Keep progress, photos and open tasks together.'),
+    p('sc-2', 'Which photo goes with which job? Attach site photos to the day’s report.'),
+    p('sc-3', 'Delayed by rain? Log the reason before tomorrow’s handover.'),
+    p('sc-4', 'What’s still open? See which site tasks need follow-up.'),
+    p('sc-5', 'Your crew is on site. You’re not. Read daily updates from your desk.'),
+    p('sc-6', 'Who owns the next step? Assign the follow-up while logging the issue.'),
+    p('sc-7', 'Before the crew heads home: record what changed, add a photo and name the next owner.'),
   ],
 }

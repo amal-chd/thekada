@@ -98,45 +98,17 @@ export const PROVEN_CAPABILITIES = [
 export const FEATURED_WORK = ['task-pilot', 'raman-caterings', 'the-kada', 'nexstep-europe']
 
 export const WHY_US = [
-  {
-    title: 'We run what we build',
-    desc: 'Our own food delivery, restaurant POS, stays and rider apps are live. Every decision we make for you has already been tested with real customers and real payments.',
-  },
-  {
-    title: 'One team, start to finish',
-    desc: 'Design, engineering, launch and marketing sit in one room. Nothing is lost in a handoff and you always talk to the people building it.',
-  },
-  {
-    title: 'A fixed quote up front',
-    desc: 'You get a written scope, milestones and a price before you pay anything. If the scope changes, the quote is updated in writing first.',
-  },
-  {
-    title: 'You own everything',
-    desc: 'Source code, design files, app store accounts, cloud projects and data are yours from the first day — no lock-in, no hostage hosting.',
-  },
+  { title: 'We run what we build', desc: 'Our own delivery, POS, stays and rider apps are live, so every choice we make for you is already tested with real customers.' },
+  { title: 'One team, start to finish', desc: 'Design, engineering, launch and marketing in one room. You talk to the people building it.' },
+  { title: 'A fixed quote up front', desc: 'Written scope, milestones and price before you pay. If the scope changes, the quote changes in writing first.' },
+  { title: 'You own everything', desc: 'Code, designs, store accounts, cloud and data are yours from day one. No lock-in.' },
 ]
 
 export const PROCESS = [
-  {
-    title: 'Free discovery call',
-    desc: 'A short call to understand the business problem, users and constraints. No sales pitch, no obligation.',
-    output: 'Clear problem statement',
-  },
-  {
-    title: 'Proposal & fixed quote',
-    desc: 'Scope, screens, tech choices, milestones and price — written down so there are no surprises later.',
-    output: 'Signed scope & timeline',
-  },
-  {
-    title: 'Design & build sprints',
-    desc: 'Designs first, then weekly working builds on a staging link you can click through and comment on.',
-    output: 'Weekly demo you can test',
-  },
-  {
-    title: 'Launch & support',
-    desc: 'We deploy, submit to the stores, set up monitoring and stay on to fix, improve and grow it.',
-    output: 'Live product + support plan',
-  },
+  { title: 'Discovery call', desc: 'A short, free call about the problem, your users and your limits. No pitch.', output: 'A clear problem statement' },
+  { title: 'Fixed quote', desc: 'Scope, screens, milestones and price in writing — before you pay anything.', output: 'A signed scope and timeline' },
+  { title: 'Design & build', desc: 'Designs first, then a working build on a staging link every week.', output: 'A demo you can click weekly' },
+  { title: 'Launch & support', desc: 'We go live, handle the app stores, and stay on to fix and improve.', output: 'A live product and support' },
 ]
 
 export const ENGAGEMENTS = [
@@ -204,9 +176,9 @@ export const PRODUCTS: ProductLink[] = [
   { name: 'Kada Dine', desc: 'Restaurant POS & QR ordering', logo: '/products/kada-dine-logo.png', to: '/products/kada-dine' },
   { name: 'Kada Stay', desc: 'Stays & guest services', logo: '/products/kada-stay-logo.png', to: '/products/kada-stay' },
   { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.png', to: '/products/kada-delivery' },
-  { name: 'Kada Mess', desc: 'Monthly meal plans · launching', logo: '/products/kada-mess-logo.svg', to: '/products/kada-mess' },
   { name: 'Sellix', desc: 'Online storefronts', logo: '/products/sellix-logo.png', to: '/products/sellix' },
   { name: 'Kada Ledger', desc: 'Digital khata · early access', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
+  { name: 'SiteCommons', desc: 'Daily construction site updates', logo: '/products/sitecommons-logo.svg', to: '/products/sitecommons' },
   { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
 

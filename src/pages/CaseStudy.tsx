@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
 import Seo, { SITE_URL } from '../components/Seo'
 import { breadcrumbLd } from '../lib/schema'
-import { PageIntro, Band, Container, Eyebrow, SerifTitle, CardGrid, DarkCTA, FadeIn, SectionHead } from '../components/site/kit'
+import { PageIntro, Band, Container, Eyebrow, SectionTitle, CardGrid, DarkCTA, FadeIn, SectionHead } from '../components/site/kit'
 import { ProductShot, SiteShot, WebShot, workShowcaseShade } from '../components/site/media'
 
 export default function CaseStudy() {
@@ -18,8 +18,8 @@ export default function CaseStudy() {
     .slice(0, 3)
   const host = (study.liveUrl ?? '').replace(/^https?:\/\//, '').replace(/\/$/, '')
   const heroShot = study.shots?.web?.[0]
-    ? <SiteShot web={study.shots.web[0]} mobile={study.shots.mobile} url={host} alt={`${study.name} — real screenshot`} shade={workShowcaseShade(study.slug)} className="aspect-[4/3] sm:aspect-[16/9]" />
-    : <ProductShot slug={study.slug} name={study.name} logo={study.logo} points={study.features.map((f) => f.title)} className="aspect-[4/3] sm:aspect-[16/9]" />
+    ? <SiteShot web={study.shots.web[0]} mobile={study.shots.mobile} url={host} alt={`${study.name} — real screenshot`} shade={workShowcaseShade(study.slug)} className="aspect-square sm:aspect-[16/9]" />
+    : <ProductShot slug={study.slug} name={study.name} logo={study.logo} points={study.features.map((f) => f.title)} className="aspect-square sm:aspect-[16/9]" />
   const gallery = study.shots?.web?.slice(1) ?? []
 
   return (
@@ -78,14 +78,14 @@ export default function CaseStudy() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <FadeIn className="min-w-0">
             <Eyebrow block>The challenge</Eyebrow>
-            <SerifTitle className="mt-4">{study.challenge}</SerifTitle>
+            <p className="mt-4 text-xl font-medium leading-relaxed tracking-[-0.01em] text-[var(--kv-ink)] sm:text-2xl">{study.challenge}</p>
           </FadeIn>
           <FadeIn delay={0.08} className="min-w-0">
             <Eyebrow block>What we built</Eyebrow>
-            <p className="mt-4 text-lg leading-relaxed text-slate-700">{study.solution}</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-slate-700">{study.solution}</p>
             <div className="mt-8 flex flex-wrap gap-2">
               {study.technology.map((t) => (
-                <span key={t} className="border border-[var(--kv-ink)]/70 bg-white px-3 py-1.5 text-sm text-[var(--kv-ink)]">{t}</span>
+                <span key={t} className="rounded-full border border-[var(--kv-line)] bg-white px-3 py-1 text-sm font-medium text-slate-700">{t}</span>
               ))}
             </div>
           </FadeIn>
@@ -117,7 +117,7 @@ export default function CaseStudy() {
       {others.length > 0 && (
         <Band tone="canvas">
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-            <SerifTitle>More of our work</SerifTitle>
+            <SectionTitle>More of our work</SectionTitle>
             <Link to="/work" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline sm:text-[var(--kv-ink)] sm:hover:text-blue-600">
               All work <ArrowRight className="h-4 w-4" />
             </Link>

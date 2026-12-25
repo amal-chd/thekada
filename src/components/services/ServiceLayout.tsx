@@ -3,12 +3,12 @@ import { type FAQItem } from '../shared/FAQ'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
-import { PageIntro, Band, SectionHead, CardGrid, SplitFeature, FaqList, DarkCTA, Eyebrow, FadeIn, Container } from '../site/kit'
+import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, SplitFeature, FaqList, Eyebrow, FadeIn } from '../site/kit'
+import HowWeWork from '../site/HowWeWork'
 import { WebShot, PhoneShots, WorkShot } from '../site/media'
 import { Link } from 'react-router-dom'
 import { WORK } from '../../data/work'
 import { caseStudies } from '../../data/caseStudies'
-import { ProcessSlider } from '../home/HomeSections'
 import { SHOTS, SERVICE_WORK, CONTACT } from '../../data/agency'
 import ProjectForm from '../site/ProjectForm'
 import PosterRail from '../site/PosterRail'
@@ -113,7 +113,6 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           eyebrow="Overview"
           title="What this looks like when we build it"
           body={config.intro}
-          features={config.offerings.slice(0, 4).map((o) => ({ title: o.title, body: o.desc }))}
           actions={[
             { label: 'Request a proposal', to: '/start-project' },
             ...(config.related?.[0] ? [{ label: `See it in ${config.related[0].name}`, to: config.related[0].path }] : []),
@@ -128,25 +127,15 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           cols={config.offerings.length === 4 ? 2 : 3}
           cards={config.offerings.map((o) => ({ title: o.title, desc: o.desc, icon: <o.Icon size={20} /> }))}
         />
-        {config.highlights.length > 0 && (
-          <FadeIn className="mt-10 flex flex-wrap justify-center gap-2">
-            {config.highlights.map((h) => (
-              <span key={h} className="border border-[var(--kv-ink)]/70 bg-white px-3 py-1.5 text-sm text-[var(--kv-ink)]">{h}</span>
-            ))}
+        {config.tools.length > 0 && (
+          <FadeIn className="mt-10 flex flex-col gap-3 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:gap-8">
+            <Eyebrow className="shrink-0">Tools we use</Eyebrow>
+            <ul className="flex flex-wrap gap-2">
+              {config.tools.map((t) => <li key={t} className="rounded-full border border-[var(--kv-line)] bg-white px-3 py-1 text-sm font-medium text-slate-700">{t}</li>)}
+            </ul>
           </FadeIn>
         )}
       </Band>
-
-      {config.tools.length > 0 && (
-        <section className="border-y border-[var(--kv-line)] bg-white py-10">
-          <Container className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
-            <Eyebrow className="shrink-0">Tools we use</Eyebrow>
-            <div className="flex flex-wrap gap-x-7 gap-y-2">
-              {config.tools.map((t) => <span key={t} className="text-lg font-semibold tracking-tight text-slate-500">{t}</span>)}
-            </div>
-          </Container>
-        </section>
-      )}
 
       {SERVICE_POSTERS[config.slug] && (
         <PosterRail
@@ -163,16 +152,14 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         if (!related.length) return null
         return (
           <Band tone="canvas">
-            <SectionHead eyebrow="Related work" title="Built by us with this service" />
+            <SectionHead eyebrow="Related work" title="Built with this service" />
             <div className="grid gap-6 md:grid-cols-3">
               {related.map((w) => {
                 const to = w.slug in caseStudies ? `/work/${w.slug}` : w.productPage ?? '/work'
                 return (
                   <Link key={w.slug} to={to} className="group min-w-0">
-                    <div className="transition-transform duration-300 group-hover:-translate-y-1">
-                      <WorkShot item={{ ...w, points: (caseStudies[w.slug]?.features ?? []).map((f) => f.title) }} className="aspect-[4/3]" />
-                    </div>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{w.client ?? w.type}</p>
+                    <WorkShot item={{ ...w, points: (caseStudies[w.slug]?.features ?? []).map((f) => f.title) }} className="aspect-[4/3]" />
+                    <p className="mt-4 text-[13px] font-medium text-slate-500">{w.client ?? w.type}</p>
                     <p className="mt-1 text-lg font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{w.name}</p>
                   </Link>
                 )
@@ -182,7 +169,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         )
       })()}
 
-      <ProcessSlider />
+      <HowWeWork />
 
       <Band tone="canvas">
         <FaqList items={config.faqs} title={config.faqTitle} />
@@ -192,9 +179,9 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         <div id="estimate" className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="min-w-0">
             <Eyebrow block>Free estimate</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.03em] text-[var(--kv-ink)] sm:text-4xl">Tell us what you need</h2>
+            <SectionTitle className="mt-4">{config.ctaTitle}</SectionTitle>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-              A sentence is enough. A person on our team reads it and replies within one working day with questions, a call slot or a first estimate. No obligation.
+              A sentence is enough. Someone on the team replies within one working day with questions, a call slot or a first estimate.
             </p>
             <p className="mt-6 text-sm text-slate-600">
               Prefer to talk? <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600 hover:underline">WhatsApp us</a> or email <a href={`mailto:${CONTACT.email}`} className="font-semibold text-[var(--kv-ink)]">{CONTACT.email}</a>.
@@ -205,8 +192,6 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           </div>
         </div>
       </Band>
-
-      <DarkCTA title={config.ctaTitle} subtitle={config.ctaSub} primary={{ label: 'Get a free estimate', to: `/start-project?from=service-${config.slug}${SERVICE_NEED[config.slug] ? `&need=${encodeURIComponent(SERVICE_NEED[config.slug])}` : ''}` }} />
     </main>
   )
 }

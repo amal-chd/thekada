@@ -31,7 +31,7 @@ export default function Puzlume() {
       <Band tone="band">
         <div className="mx-auto max-w-[900px]">
           <h2 className="font-serif-display mb-8 text-center text-3xl text-[var(--kv-ink)] sm:text-[2.6rem]">Three ways to play</h2>
-          <PuzlumeShot className="aspect-[16/12] sm:aspect-[16/10]" />
+          <PuzlumeShot className="aspect-[5/4] sm:aspect-[16/10]" />
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {puzlume.screens.map(({ label, description }) => (
               <section key={label} className="border-t border-[var(--kv-ink)]/20 pt-4">

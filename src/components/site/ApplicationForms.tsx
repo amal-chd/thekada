@@ -64,7 +64,6 @@ export const PARTNER_PRODUCTS: Record<string, string> = {
   dine: 'Kada Dine (restaurant POS & QR ordering)',
   kada: 'The Kada (delivery & dining app)',
   stay: 'Kada Stay (hotels, homestays, hostels)',
-  mess: 'Kada Mess (meal subscriptions)',
   rider: 'Kada Delivery (rider sign-ups)',
 }
 

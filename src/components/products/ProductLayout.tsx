@@ -8,7 +8,7 @@ import { type PricingConfig } from './ProductPricing'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
-import { PageIntro, Band, Container, SectionHead, CardGrid, SplitFeature, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
+import { PageIntro, Band, Container, SectionHead, SectionTitle, Eyebrow, CardGrid, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
 import { ProductShot, ScreenGallery } from '../site/media'
 import { PRODUCT_SCREENS } from '../../data/agency'
 import { PRODUCT_POSTERS } from '../../data/campaigns'
@@ -55,28 +55,28 @@ function Plans({ pricing }: { pricing: PricingConfig }) {
     <>
       <SectionHead eyebrow="Pricing" title={pricing.heading} subtitle={pricing.subtitle} />
       <div className="mb-8 flex justify-center">
-        <div className="inline-flex rounded-[6px] border border-[var(--kv-ink)] p-1">
+        <div className="inline-flex rounded-full border border-[var(--kv-line)] bg-white p-1">
           {[{ k: false, l: 'Monthly' }, { k: true, l: 'Yearly' }].map((o) => (
             <button
               key={o.l}
               type="button"
               onClick={() => setAnnual(o.k)}
               aria-pressed={annual === o.k}
-              className={`min-h-[40px] rounded-[4px] px-5 py-2 text-sm font-semibold transition-colors touch-manipulation ${annual === o.k ? 'bg-[var(--kv-ink)] text-white shadow-xs' : 'text-[var(--kv-ink)] hover:text-blue-600'}`}
+              className={`min-h-[40px] rounded-full px-5 py-2 text-sm font-semibold transition-colors touch-manipulation ${annual === o.k ? 'bg-[var(--kv-ink)] text-white shadow-xs' : 'text-[var(--kv-ink)] hover:text-blue-600'}`}
             >
               {o.l}
             </button>
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 border-l border-t border-[var(--kv-ink)]/80 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {pricing.tiers.map((t) => {
           const price = annual ? t.annual : t.monthly
           return (
-            <div key={t.name} className={`flex flex-col border-b border-r border-[var(--kv-ink)]/80 p-7 ${t.popular ? 'bg-[var(--kv-band)]' : 'bg-white'}`}>
+            <div key={t.name} className={`flex flex-col rounded-[16px] border bg-white p-7 ${t.popular ? 'border-blue-600 ring-1 ring-blue-600' : 'border-[var(--kv-line)]'}`}>
               <div className="flex items-center justify-between">
                 <p className="text-lg font-semibold text-[var(--kv-ink)]">{t.name}</p>
-                {t.popular && <span className="bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">Popular</span>}
+                {t.popular && <span className="rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-semibold text-white">Popular</span>}
               </div>
               <p className="mt-4 text-4xl font-semibold tracking-tight text-[var(--kv-ink)]">
                 {price === null ? 'Custom' : inr(price)}
@@ -147,7 +147,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
           </div>
         )}
         <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
-          <ProductShot slug={slug} name={name} logo={config.logoSrc} points={config.features.map((f) => f.title)} className="aspect-[4/3] sm:aspect-[16/9]" />
+          <ProductShot slug={slug} name={name} logo={config.logoSrc} points={config.features.map((f) => f.title)} className="aspect-square sm:aspect-[16/9]" />
         </FadeIn>
       </PageIntro>
 
@@ -171,52 +171,55 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
         </Band>
       ) : null}
 
-      <Band tone="canvas">
+      <Band tone="white">
         <SectionHead eyebrow="Features" title={config.featuresHeading.replace(/\.\s*$/, '')} subtitle={config.featuresSub} />
         <CardGrid cards={config.features.map((f) => ({ title: f.title, desc: f.desc, icon: <f.Icon size={20} /> }))} />
       </Band>
 
-      {PRODUCT_POSTERS[slug] && (
-        <PosterRail
-          posters={PRODUCT_POSTERS[slug]}
-          eyebrow="From our feed"
-          title={`${name}, in everyday moments`}
-          subtitle="Posts from our campaign — the small, daily problems this product is built to fix."
-        />
-      )}
-
       {config.highlight && (
-        <Band tone="band">
-          <SplitFeature
-            eyebrow={name}
-            title={config.highlight.heading.replace(/\.\s*$/, '')}
-            body={
-              <>
-                <p>{config.highlight.text}</p>
-                <ul className="mt-6 border-t border-[var(--kv-line)]">
-                  {config.highlight.points.map((p) => (
-                    <li key={p} className="flex gap-3 border-b border-[var(--kv-line)] py-3 text-[15px] font-semibold text-[var(--kv-ink)]">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{p}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            }
-            actions={[{ label: config.primaryCta.label, to: primaryTo }, { label: 'Build something similar', to: '/start-project' }]}
-            media={<ProductShot slug={slug} name={name} logo={config.logoSrc} points={config.highlight.points} />}
-          />
+        <Band tone="canvas">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <FadeIn className="min-w-0">
+              <Eyebrow block>Why {name}</Eyebrow>
+              <SectionTitle className="mt-4">{config.highlight.heading.replace(/\.\s*$/, '')}</SectionTitle>
+              <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{config.highlight.text}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Btn to={primaryTo} variant="dark">{config.primaryCta.label}</Btn>
+                <Btn to="/start-project" variant="outline">Build something similar</Btn>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.06} className="min-w-0">
+              <ul className="divide-y divide-[var(--kv-line)] rounded-[16px] border border-[var(--kv-line)] bg-white">
+                {config.highlight.points.map((p) => (
+                  <li key={p} className="flex gap-3 px-5 py-4 text-[15px] font-medium text-[var(--kv-ink)] sm:px-6">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden />{p}
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+          </div>
         </Band>
       )}
 
       {config.audiences && config.audiences.length > 0 && (
-        <Band tone="canvas">
+        <Band tone="white">
           <SectionHead eyebrow="Who it’s for" title={(config.audiencesHeading || 'Made for businesses like yours').replace(/\.\s*$/, '')} />
           <CardGrid cols={config.audiences.length === 4 ? 4 : 3} cards={config.audiences.map((a) => ({ title: a.label, desc: a.desc, icon: <a.Icon size={20} /> }))} />
         </Band>
       )}
 
+      {PRODUCT_POSTERS[slug] && (
+        <PosterRail
+          tone="band"
+          posters={PRODUCT_POSTERS[slug]}
+          eyebrow="From our feed"
+          title={`${name}, in everyday moments`}
+          subtitle="The small, daily problems this product is built to fix."
+        />
+      )}
+
       {config.pricing && (
-        <Band tone="band" id="pricing">
+        <Band tone="canvas" id="pricing">
           <Plans pricing={config.pricing} />
         </Band>
       )}

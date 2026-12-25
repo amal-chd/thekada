@@ -24,7 +24,7 @@ const Sellix = lazy(() => import('./pages/products/Sellix'))
 const TheKada = lazy(() => import('./pages/products/TheKada'))
 const KadaDelivery = lazy(() => import('./pages/products/KadaDelivery'))
 const Puzlume = lazy(() => import('./pages/products/Puzlume'))
-const KadaMess = lazy(() => import('./pages/products/KadaMess'))
+const SiteCommons = lazy(() => import('./pages/products/SiteCommons'))
 
 // Compliance & Legal
 const Legal = lazy(() => import('./pages/Legal'))
@@ -84,7 +84,7 @@ export default function App() {
 }
 
 // Partner onboarding pages are task pages linked from "Partner with The Kada": no footer.
-const NO_FOOTER_ROUTES = ['/products/kada-mess']
+const NO_FOOTER_ROUTES: string[] = []
 
 export function AppContent() {
   const { pathname } = useLocation()
@@ -119,7 +119,8 @@ export function AppContent() {
           <Route path="/products/the-kada" element={<TheKada />} />
           <Route path="/products/kada-delivery" element={<KadaDelivery />} />
           <Route path="/products/puzlume" element={<Puzlume />} />
-          <Route path="/products/kada-mess" element={<KadaMess />} />
+          <Route path="/products/sitecommons" element={<SiteCommons />} />
+          <Route path="/products/kada-mess" element={<Navigate to="/work" replace />} />
 
           {/* Compliance & Legal */}
           <Route path="/legal" element={<Legal />} />

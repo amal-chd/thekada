@@ -6,7 +6,7 @@ import { breadcrumbLd } from '../lib/schema'
 import { caseStudies } from '../data/caseStudies'
 import { productPages } from '../data/productPages'
 import { WORK, WORK_CATEGORIES, type WorkCategory, type WorkItem } from '../data/work'
-import { PageIntro, Band, SplitFeature, DarkCTA, FadeIn, Eyebrow } from '../components/site/kit'
+import { PageIntro, Band, SplitFeature, DarkCTA, FadeIn } from '../components/site/kit'
 import { SiteShot, WorkShot, workShowcaseShade } from '../components/site/media'
 
 const hasCaseStudy = (slug: string) => slug in caseStudies
@@ -16,49 +16,35 @@ const pointsFor = (slug: string) =>
   (caseStudies[slug]?.features ?? productPages[slug]?.features ?? []).map((f) => f.title)
 
 const BLURBS: Record<WorkCategory, string> = {
-  'Client software': 'Systems we designed and built for clients — with real back ends, admin tools and people using them.',
-  'Kada platform': 'The products we build and operate ourselves, from ordering apps to restaurant POS.',
-  Products: 'Apps, games and software built by our team.',
-  Websites: 'Brand, business and portfolio websites for clients across industries.',
+  'Client software': 'Systems built for clients, with real back ends and people using them daily.',
+  'Kada platform': 'Products we build and run ourselves.',
+  Products: 'Apps, games and tools from our team.',
+  Websites: 'Business and brand websites for clients.',
 }
 
 function WorkCard({ item, i }: { item: WorkItem; i: number }) {
   const caseStudy = hasCaseStudy(item.slug) ? `/work/${item.slug}` : undefined
   const primary = caseStudy ?? item.productPage ?? item.liveUrl
-  const visual = <WorkShot item={{ ...item, points: pointsFor(item.slug) }} className="aspect-[16/11]" />
+  const visual = <WorkShot item={{ ...item, points: pointsFor(item.slug) }} className="aspect-[4/3]" />
+  const linkCls = 'inline-flex min-h-[44px] items-center gap-1 hover:text-blue-600'
   return (
-    <FadeIn delay={(i % 2) * 0.06} className="min-w-0">
-      <article className="group">
+    <FadeIn delay={(i % 3) * 0.05} className="min-w-0">
+      <article className="flex h-full flex-col">
         {primary && !primary.startsWith('http') ? (
-          <Link to={primary} aria-label={item.name} className="block transition-transform duration-300 group-hover:-translate-y-1">{visual}</Link>
+          <Link to={primary} aria-label={item.name} className="block rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">{visual}</Link>
         ) : primary ? (
-          <a href={primary} target="_blank" rel="noopener noreferrer" aria-label={item.name} className="block transition-transform duration-300 group-hover:-translate-y-1">{visual}</a>
+          <a href={primary} target="_blank" rel="noopener noreferrer" aria-label={item.name} className="block rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">{visual}</a>
         ) : visual}
-        <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-          {item.client ? `${item.client} · ` : ''}{item.type}
-        </p>
-        <h3 className="mt-1.5 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[var(--kv-ink)]">
-          {item.logo && <img src={item.logo} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 shrink-0 rounded-[8px] border border-[var(--kv-line)] bg-white object-contain p-0.5" />}
+        <p className="mt-5 truncate text-[13px] font-medium text-slate-500">{item.client ?? item.industry} · {item.type}</p>
+        <h3 className="mt-1 flex items-center gap-2 text-lg font-semibold text-[var(--kv-ink)]">
+          {item.logo && <img src={item.logo} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 shrink-0 rounded-[6px] object-cover" />}
           {item.name}
         </h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
-        <p className="mt-3 text-sm text-slate-500">{item.stack.join(' · ')}</p>
-        <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold">
-          {caseStudy && (
-            <Link to={caseStudy} className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
-              Case study <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-          {item.productPage && (
-            <Link to={item.productPage} className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--kv-ink)] hover:text-blue-600">
-              Product page <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-          {item.liveUrl && (
-            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-slate-500 hover:text-blue-600">
-              Visit live site <ArrowUpRight className="h-4 w-4" />
-            </a>
-          )}
+        <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
+        <div className="mt-auto flex flex-wrap gap-x-5 pt-1 text-sm font-semibold text-[var(--kv-ink)]">
+          {caseStudy && <Link to={caseStudy} className={linkCls}>Case study <ArrowRight className="h-4 w-4" /></Link>}
+          {item.productPage && <Link to={item.productPage} className={linkCls}>Product <ArrowRight className="h-4 w-4" /></Link>}
+          {item.liveUrl && <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls} text-slate-500`}>Live site <ArrowUpRight className="h-4 w-4" /></a>}
         </div>
       </article>
     </FadeIn>
@@ -84,17 +70,16 @@ export default function Work() {
       <PageIntro
         eyebrow="Our work"
         title={<>Software and sites <span className="text-blue-600">people actually use</span></>}
-        subtitle="Client systems, our own Kada platform, products and websites — every one designed and engineered by our team."
+        subtitle="Client systems, our own products and websites — all designed and built by our team."
         actions={[{ label: 'Start a project', to: '/start-project' }, { label: 'Explore services', to: '/services' }]}
       />
 
       {featured && featured.shots?.web && (
         <Band tone="band">
           <SplitFeature
-            eyebrow={`Featured client project · ${featured.client}`}
-            title={`${featured.name}: running a construction firm from one system`}
-            body={featured.solution}
-            features={featured.features.slice(0, 3).map((f) => ({ title: f.title, body: f.description }))}
+            eyebrow={`Featured · ${featured.client}`}
+            title={`${featured.name}: a construction firm, run from one system`}
+            body={<p>Projects, tasks, attendance, site diaries and team chat in one system — managers on the web, crews on the Flutter app.</p>}
             actions={[{ label: 'Read the case study', to: `/work/${featured.slug}` }, { label: 'Start a similar project', to: '/start-project' }]}
             media={<SiteShot web={featured.shots.web[0]} mobile={featured.shots.mobile} url="kurickaldevelopers.vercel.app" alt="Kurickal Developers public website" shade={workShowcaseShade(featured.slug)} />}
           />
@@ -128,11 +113,11 @@ export default function Work() {
         return (
           <section key={cat} id={cat.toLowerCase().replace(/\s+/g, '-')} className={`py-14 sm:py-20 ${gi % 2 ? 'bg-white' : 'bg-[var(--kv-canvas)]'}`}>
             <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-              <div className="mb-10 max-w-2xl">
-                <Eyebrow block>{cat}</Eyebrow>
-                <h2 className="font-serif-display mt-3 text-3xl leading-tight text-[var(--kv-ink)] sm:text-[2.4rem]">{BLURBS[cat]}</h2>
+              <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)] sm:text-[1.75rem]">{cat} <span className="text-slate-400">{items.length}</span></h2>
+                <p className="text-[15px] text-slate-600">{BLURBS[cat]}</p>
               </div>
-              <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
+              <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((item, i) => <WorkCard key={item.slug} item={item} i={i} />)}
               </div>
             </div>

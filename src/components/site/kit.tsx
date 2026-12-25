@@ -1,8 +1,9 @@
 /**
- * KadaVerse site kit — Zapier-style building blocks in Kada colours.
+ * KadaVerse site kit.
  *
- * Calm canvas, hairline borders, small radii, uppercase eyebrows, serif section
- * titles, and real product screenshots set in Kada shade-gradient panels.
+ * One type family for every heading (semibold, tight tracking), calm canvas and
+ * hairline borders, and real product screenshots set on soft tinted panels.
+ * The serif face is kept for pull quotes only.
  */
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -61,11 +62,11 @@ export function Eyebrow({ children, block = false, dark = false, className = '' 
   )
 }
 
-/** Sans display heading, centred or left; `highlight` renders in Kada blue. */
+/** Display heading: the h1 size for heroes, the section size otherwise. */
 export function Display({ children, as: Tag = 'h2', className = '', dark = false }: { children: ReactNode; as?: 'h1' | 'h2'; className?: string; dark?: boolean }) {
-  const size = Tag === 'h1' ? 'text-[2.2rem] sm:text-5xl lg:text-[4rem]' : 'text-2xl sm:text-3xl lg:text-[2.75rem]'
+  const size = Tag === 'h1' ? 'text-[2.2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.04em]' : 'text-[1.75rem] sm:text-[2.25rem] lg:text-[2.5rem] tracking-[-0.03em]'
   return (
-    <Tag className={`${size} font-semibold leading-[1.08] tracking-[-0.035em] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
+    <Tag className={`${size} font-semibold leading-[1.08] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
       {children}
     </Tag>
   )
@@ -73,10 +74,11 @@ export function Display({ children, as: Tag = 'h2', className = '', dark = false
 
 export const Hl = ({ children }: { children: ReactNode }) => <span className="text-blue-600">{children}</span>
 
-/** Serif section title, Zapier-style. */
-export function SerifTitle({ children, className = '', dark = false, as: Tag = 'h2' }: { children: ReactNode; className?: string; dark?: boolean; as?: 'h2' | 'h3' }) {
+/** Section title — the same face and size as `Display` h2, for left-aligned sections. */
+export function SectionTitle({ children, className = '', dark = false, as: Tag = 'h2' }: { children: ReactNode; className?: string; dark?: boolean; as?: 'h2' | 'h3' }) {
+  const size = Tag === 'h3' ? 'text-2xl sm:text-[1.75rem]' : 'text-[1.75rem] sm:text-[2.25rem] lg:text-[2.5rem]'
   return (
-    <Tag className={`font-serif-display text-[1.85rem] sm:text-[2.4rem] lg:text-[2.6rem] leading-[1.1] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
+    <Tag className={`${size} font-semibold leading-[1.1] tracking-[-0.03em] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
       {children}
     </Tag>
   )
@@ -120,17 +122,16 @@ export function TextLink({ to, children, dark = false }: { to: string; children:
 
 type Shade = 'ocean' | 'dusk' | 'sky' | 'night'
 const SHADES: Record<Shade, string> = {
-  ocean: 'radial-gradient(120% 90% at 15% 10%, #60A5FA 0%, transparent 55%), radial-gradient(90% 80% at 85% 90%, #1E3A8A 0%, transparent 60%), linear-gradient(135deg, #2563EB 0%, #1D4ED8 45%, #0B1B33 100%)',
-  dusk: 'radial-gradient(110% 90% at 80% 0%, #93C5FD 0%, transparent 50%), radial-gradient(90% 90% at 0% 100%, #312E81 0%, transparent 60%), linear-gradient(160deg, #3B82F6 0%, #1E40AF 55%, #0F172A 100%)',
-  sky: 'radial-gradient(100% 80% at 20% 0%, #FFFFFF 0%, transparent 55%), radial-gradient(90% 90% at 100% 100%, #60A5FA 0%, transparent 60%), linear-gradient(160deg, #DBEAFE 0%, #93C5FD 60%, #3B82F6 100%)',
-  night: 'radial-gradient(90% 70% at 70% 10%, #1D4ED8 0%, transparent 60%), radial-gradient(80% 80% at 10% 100%, #0EA5E9 0%, transparent 55%), linear-gradient(160deg, #0B1B33 0%, #0B1B33 100%)',
+  ocean: 'linear-gradient(155deg, #EAF1FE 0%, #D3E1FB 100%)',
+  dusk: 'linear-gradient(155deg, #EEEDFB 0%, #D9DDF7 100%)',
+  sky: 'linear-gradient(155deg, #F3F6FB 0%, #E0E8F4 100%)',
+  night: 'linear-gradient(155deg, #172B4D 0%, #0B1B33 100%)',
 }
 
-/** The framed panel product shots sit in — Kada shade gradient with soft grain. */
+/** The panel product shots sit on — a soft tint (or deep ink for `night`). */
 export function MediaPanel({ children, shade = 'ocean', className = '', style }: { children: ReactNode; shade?: Shade; className?: string; style?: CSSProperties }) {
   return (
     <div className={`kv-media-panel kv-media-panel--${shade} relative isolate overflow-hidden rounded-[24px] ${className}`} style={{ background: SHADES[shade], ...style }}>
-      <div aria-hidden className="kv-grain pointer-events-none absolute inset-0 z-[1] opacity-20" />
       <div className="relative z-[2] h-full w-full">{children}</div>
     </div>
   )
@@ -147,7 +148,7 @@ export function BrowserFrame({ src, alt, url, className = '' }: { src: string; a
           <span className="h-2 w-2 rounded-full bg-[#38c98a]" />
           {url && <span className="kv-browser-address ml-2 min-w-0 truncate rounded-md px-2.5 py-1 text-[10px] font-medium text-slate-500 sm:text-[11px]">{url}</span>}
         </div>
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
       </div>
     </div>
   )
@@ -158,7 +159,7 @@ export function PhoneFrame({ src, alt, className = '', style }: { src: string; a
   return (
     <div className={`kv-phone-shell ${hasPositionClass ? '' : 'relative'} ${className}`} style={style}>
       <div className="kv-phone-screen">
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
       </div>
     </div>
   )
@@ -224,7 +225,7 @@ export function SplitFeature({
     <div className={`grid items-center gap-10 lg:gap-16 ${reverse ? 'lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)] lg:[&>*:first-child]:order-2' : 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]'}`}>
       <FadeIn className="min-w-0">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <SerifTitle className="mt-4">{title}</SerifTitle>
+        <SectionTitle className="mt-4">{title}</SectionTitle>
         <div className="mt-4 text-[15px] leading-relaxed text-slate-700">{body}</div>
         {features && <div className="mt-8"><FeatureList items={features} /></div>}
         {actions.length > 0 && (
@@ -284,24 +285,6 @@ export function PageIntro({
   )
 }
 
-/* ─────────────── Bordered tile row (Zapier "security" grid) ─────────────── */
-
-export function TileRow({ tiles, icons }: { tiles: { title: string; desc: string }[]; icons?: ReactNode[] }) {
-  return (
-    <div className="grid grid-cols-1 border-l border-t border-[var(--kv-ink)]/80 sm:grid-cols-2 lg:grid-cols-5">
-      {tiles.map((t, i) => (
-        <div key={t.title} className="flex min-h-[150px] flex-col justify-between border-b border-r border-[var(--kv-ink)]/80 bg-white/60 p-5">
-          <span className="text-blue-600 [&>svg]:h-5 [&>svg]:w-5">{icons?.[i]}</span>
-          <div>
-            <p className="text-base font-semibold text-[var(--kv-ink)]">{t.title}</p>
-            <p className="mt-1 text-xs text-slate-500">{t.desc}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /* ─────────────── Closing CTA ─────────────── */
 
 export function DarkCTA({
@@ -335,7 +318,7 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
       <div className="min-w-0">
         <Eyebrow block>{eyebrow}</Eyebrow>
-        <SerifTitle className="mt-4">{title}</SerifTitle>
+        <SectionTitle className="mt-4">{title}</SectionTitle>
         <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
           Something else on your mind? <Link to="/contact" className="font-semibold text-blue-600 underline-offset-4 hover:underline">Ask us directly</Link> — a real person replies.
         </p>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Utensils, BedDouble, Store, BookText, ArrowRight, Bike, UtensilsCrossed } from 'lucide-react'
+import { Utensils, BedDouble, Store, BookText, ArrowRight, Bike } from 'lucide-react'
 import { Section, SectionHeading, Reveal } from '../ui'
 
 type Sib = { id: string; name: string; sub: string; color: string; path: string; Icon: React.ComponentType<{ size?: number; color?: string }>; logo?: string }
@@ -10,7 +10,6 @@ const ALL: Sib[] = [
   { id: 'kada-dine', name: 'Kada Dine', sub: 'Restaurant POS', color: '#FF6B2B', path: '/products/kada-dine', Icon: Utensils, logo: '/products/kada-dine-logo.png' },
   { id: 'kada-delivery', name: 'Kada Delivery', sub: 'Rider platform', color: '#0EA5E9', path: '/products/kada-delivery', Icon: Bike, logo: '/products/kada-delivery-logo.png' },
   { id: 'kada-stay', name: 'Kada Stay', sub: 'Stays & guest services', color: '#247CFF', path: '/products/kada-stay', Icon: BedDouble, logo: '/products/kada-stay-logo.png' },
-  { id: 'kada-mess', name: 'Kada Mess', sub: 'Meal subscriptions', color: '#2563EB', path: '/products/kada-mess', Icon: UtensilsCrossed, logo: '/products/kada-mess-logo.svg' },
   { id: 'sellix', name: 'Sellix', sub: 'Online storefronts', color: '#2D7EF7', path: '/products/sellix', Icon: Store, logo: '/products/sellix-logo.png' },
   { id: 'kada-ledger', name: 'Kada Ledger', sub: 'Digital khata', color: '#C4532B', path: '/products/kada-ledger', Icon: BookText, logo: '/products/kada-ledger-logo.svg' },
 ]

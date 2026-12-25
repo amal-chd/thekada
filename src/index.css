@@ -1115,9 +1115,9 @@ button:focus-visible, a:focus-visible {
 
 /* Screenshot showcases: clear, dimensional device frames on a playful stage. */
 .kv-media-panel {
-  border: 1px solid rgba(255,255,255,.76);
-  box-shadow: 0 24px 60px -34px rgba(11,27,51,.58), inset 0 1px 0 rgba(255,255,255,.55);
+  border: 1px solid rgba(11,27,51,.07);
 }
+.kv-media-panel--night { border-color: rgba(255,255,255,.08); }
 .kv-media-panel::before {
   content: '';
   position: absolute;
@@ -1127,49 +1127,27 @@ button:focus-visible, a:focus-visible {
 .kv-media-panel::before {
   inset: 0;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255,255,255,.52) 0 1px, transparent 2px),
-    radial-gradient(circle at 85% 15%, rgba(255,255,255,.13), transparent 23%),
-    radial-gradient(ellipse at 6% 100%, rgba(255,255,255,.16), transparent 38%),
-    linear-gradient(145deg, rgba(255,255,255,.12), transparent 42%);
-  background-size: 18px 18px, auto, auto, auto;
-  opacity: .72;
+    radial-gradient(ellipse at 85% 0%, rgba(255,255,255,.18), transparent 45%),
+    linear-gradient(160deg, rgba(255,255,255,.10), transparent 40%);
 }
-.kv-media-panel--sky::before { opacity: .5; }
 
+/* Browser mock: flat (no 3D tilt, which blurs the screenshot when rasterised). */
 .kv-browser-shell {
   position: relative;
   z-index: 1;
-  isolation: isolate;
-  perspective: 1400px;
-  transform-style: preserve-3d;
 }
-.kv-browser-backplate {
-  position: absolute;
-  z-index: -1;
-  inset: 4px 2px -9px;
-  border: 1px solid rgba(255,255,255,.75);
-  border-radius: 13px;
-  background: linear-gradient(135deg, #34527b, #13294a 55%, #0b1b33);
-  box-shadow: 0 17px 24px -16px rgba(3,14,35,.75);
-  transform: rotateX(-2deg) translateZ(-8px);
-}
+.kv-browser-backplate { display: none; }
 .kv-browser-window {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.94);
+  border: 1px solid rgba(11,27,51,.08);
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 22px 42px -26px rgba(3,14,35,.72), 0 4px 12px rgba(3,14,35,.12);
-  transform: perspective(1400px) rotateX(1.2deg) rotateY(-1.4deg) translateZ(7px);
-  transform-origin: center;
+  box-shadow: 0 30px 60px -30px rgba(11,27,51,.35), 0 2px 8px rgba(11,27,51,.06);
   transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
 }
-.kv-browser-shell:hover .kv-browser-window {
-  transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translate3d(0,-3px,12px);
-  box-shadow: 0 28px 48px -25px rgba(3,14,35,.68), 0 6px 14px rgba(3,14,35,.14);
-}
 .kv-browser-toolbar {
-  min-height: 35px;
+  min-height: 34px;
   border-bottom: 1px solid #e6eaf1;
   background: linear-gradient(180deg, #fff 0%, #f5f7fb 100%);
 }
@@ -1178,49 +1156,44 @@ button:focus-visible, a:focus-visible {
   max-width: min(58%, 340px);
   border: 1px solid #e5eaf2;
   background: rgba(255,255,255,.85);
-  box-shadow: inset 0 1px 2px rgba(11,27,51,.035);
 }
 
+/* Phone mock: a fixed 9:19.5 screen so every phone is the same shape, whatever the capture. */
 .kv-phone-shell {
   z-index: 2;
-  isolation: isolate;
   padding: 5px;
-  border: 1px solid rgba(255,255,255,.42);
+  border: 1px solid rgba(255,255,255,.35);
   border-radius: 2rem;
-  background: linear-gradient(138deg, #72819a 0%, #26354d 18%, #0b1423 52%, #40536f 100%);
-  box-shadow: 0 30px 48px -23px rgba(3,14,35,.78), 0 10px 18px -12px rgba(3,14,35,.8), inset 0 1px 1px rgba(255,255,255,.5);
-  transform: perspective(900px) rotateY(-4deg) rotateX(1.5deg) translateZ(8px);
+  background: linear-gradient(150deg, #5b6a82 0%, #1c2a40 30%, #0b1423 70%);
+  box-shadow: 0 30px 50px -26px rgba(11,27,51,.55), 0 6px 14px -8px rgba(11,27,51,.35);
   transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
-}
-.kv-phone-shell::after {
-  content: '';
-  position: absolute;
-  z-index: 3;
-  top: 24%;
-  right: -3px;
-  width: 3px;
-  height: 15%;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, #b4c0d0, #31425c 45%, #111c2e);
-  box-shadow: 1px 0 2px rgba(0,0,0,.22);
-}
-.kv-phone-shell:hover {
-  transform: perspective(900px) rotateY(-1deg) rotateX(0deg) translateY(-4px) translateZ(12px);
-  box-shadow: 0 34px 54px -22px rgba(3,14,35,.82), 0 12px 20px -12px rgba(3,14,35,.78), inset 0 1px 1px rgba(255,255,255,.55);
 }
 .kv-phone-screen {
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 1.68rem;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 1.65rem;
   background: #0b1423;
+}
+.kv-phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .kv-browser-shell:hover .kv-browser-window { transform: translateY(-3px); box-shadow: 0 30px 54px -24px rgba(3,14,35,.62), 0 6px 16px rgba(3,14,35,.14); }
+  .kv-phone-shell:hover { transform: translateY(-4px); }
 }
 
 @media (max-width: 640px) {
-  .kv-media-panel { border-radius: 20px; }
-  .kv-browser-toolbar { min-height: 29px; }
-  .kv-browser-window { transform: perspective(1400px) rotateX(.8deg) rotateY(-.8deg) translateZ(3px); }
-  .kv-phone-shell { padding: 4px; border-radius: 1.65rem; transform: perspective(900px) rotateY(-2deg) translateZ(4px); }
-  .kv-phone-screen { border-radius: 1.4rem; }
+  .kv-media-panel { border-radius: 18px; }
+  .kv-browser-window { border-radius: 8px; }
+  .kv-browser-toolbar { min-height: 22px; gap: 4px; padding-inline: 8px; }
+  .kv-browser-toolbar > span:not(.kv-browser-address) { width: 6px; height: 6px; }
+  .kv-browser-address { padding: 1px 6px; font-size: 9px; }
+  .kv-phone-shell { padding: 3px; border-radius: 1.35rem; }
+  .kv-phone-screen { border-radius: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kv-browser-window, .kv-phone-shell { transition: none; }
@@ -1233,7 +1206,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .kv-fit-browser .kv-browser-window img {
-  max-height: calc(82cqh - 39px);
+  max-height: calc(84cqh - 34px);
   width: auto;
   max-width: 100%;
   margin-inline: auto;

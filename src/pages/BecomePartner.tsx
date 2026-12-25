@@ -32,7 +32,6 @@ const PRODUCT_LOGOS: Record<string, string> = {
   kada: '/products/the-kada-logo.png',
   stay: '/products/kada-stay-logo.png',
   rider: '/products/kada-delivery-logo.png',
-  mess: '/products/kada-mess-logo.svg',
 }
 
 export default function BecomePartner() {
@@ -40,7 +39,7 @@ export default function BecomePartner() {
     <main className="bg-[var(--kv-canvas)]">
       <Seo
         title="Become a Kada Partner"
-        description="Introduce restaurants, stays and mess kitchens in your area to Kada's products and earn a commission on each one that goes live. Apply to the Kada partner programme."
+        description="Introduce restaurants and stays in your area to Kada's products and earn a commission on each one that goes live. Apply to the Kada partner programme."
         path="/become-a-partner"
       />
       <PageIntro
