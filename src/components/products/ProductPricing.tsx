@@ -9,8 +9,8 @@ export type PricingTier = {
   monthly: number | null
   /** ₹ effective per month when billed annually. null renders as "Custom". */
   annual: number | null
-  /** Commission charged instead, for merchants who choose that model. */
-  commissionPercent: number
+  /** Commission charged instead, for merchants who choose that model. Omit when there is no commission plan. */
+  commissionPercent?: number
   note: string
   features: string[]
   popular?: boolean
@@ -111,9 +111,11 @@ export default function ProductPricing({ config, accent }: { config: PricingConf
                   {price === null ? 'Talk to us' : annual ? 'billed annually' : 'billed monthly'}
                 </div>
 
-                <div style={{ fontSize: '0.78rem', color: accent, fontWeight: 700, marginTop: '0.75rem' }}>
-                  or {tier.commissionPercent}% commission, no subscription
-                </div>
+                {tier.commissionPercent != null && (
+                  <div style={{ fontSize: '0.78rem', color: accent, fontWeight: 700, marginTop: '0.75rem' }}>
+                    or {tier.commissionPercent}% commission, no subscription
+                  </div>
+                )}
 
                 <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0.85rem 0 1.1rem' }}>{tier.note}</p>
 

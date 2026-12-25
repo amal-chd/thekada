@@ -1158,20 +1158,26 @@ button:focus-visible, a:focus-visible {
   background: rgba(255,255,255,.85);
 }
 
-/* Phone mock: a fixed 9:19.5 screen so every phone is the same shape, whatever the capture. */
+/* Phone mock: a fixed 9:19.5 screen so every phone is the same shape, whatever the capture.
+   Bezel and corners are percentages of the phone's own width, so the corners stay circular
+   and in proportion at any size, from a 90px thumbnail to a 260px hero phone, instead of
+   turning into a pill. The bezel is the screen's margin, not the shell's padding: padding
+   percentages are measured against the parent panel, margins against the shell itself.
+   Radii are horizontal / vertical, the vertical value compensating for the tall shape. */
 .kv-phone-shell {
   z-index: 2;
-  padding: 5px;
+  padding: 0;
   border: 1px solid rgba(255,255,255,.35);
-  border-radius: 2rem;
+  border-radius: 14% / 6.65%;
   background: linear-gradient(150deg, #5b6a82 0%, #1c2a40 30%, #0b1423 70%);
   box-shadow: 0 30px 50px -26px rgba(11,27,51,.55), 0 6px 14px -8px rgba(11,27,51,.35);
   transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease;
 }
 .kv-phone-screen {
   overflow: hidden;
+  margin: 2.8%;
   aspect-ratio: 9 / 19.5;
-  border-radius: 1.65rem;
+  border-radius: 11.9% / 5.5%;
   background: #0b1423;
 }
 .kv-phone-screen img {
@@ -1192,8 +1198,6 @@ button:focus-visible, a:focus-visible {
   .kv-browser-toolbar { min-height: 22px; gap: 4px; padding-inline: 8px; }
   .kv-browser-toolbar > span:not(.kv-browser-address) { width: 6px; height: 6px; }
   .kv-browser-address { padding: 1px 6px; font-size: 9px; }
-  .kv-phone-shell { padding: 3px; border-radius: 1.35rem; }
-  .kv-phone-screen { border-radius: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kv-browser-window, .kv-phone-shell { transition: none; }

@@ -178,7 +178,7 @@ export const PRODUCTS: ProductLink[] = [
   { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.png', to: '/products/kada-delivery' },
   { name: 'Sellix', desc: 'Online storefronts', logo: '/products/sellix-logo.png', to: '/products/sellix' },
   { name: 'Kada Ledger', desc: 'Digital khata · early access', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
-  { name: 'SiteCommons', desc: 'Daily construction site updates', logo: '/products/sitecommons-logo.svg', to: '/products/sitecommons' },
+  { name: 'SiteCommons', desc: 'Construction management · early access', logo: '/products/sitecommons-logo.svg', to: '/products/sitecommons' },
   { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
 

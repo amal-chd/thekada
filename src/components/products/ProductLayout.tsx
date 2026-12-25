@@ -69,7 +69,7 @@ function Plans({ pricing }: { pricing: PricingConfig }) {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className={`grid grid-cols-1 gap-4 ${pricing.tiers.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'}`}>
         {pricing.tiers.map((t) => {
           const price = annual ? t.annual : t.monthly
           return (
@@ -82,7 +82,7 @@ function Plans({ pricing }: { pricing: PricingConfig }) {
                 {price === null ? 'Custom' : inr(price)}
                 {price !== null && <span className="text-base font-medium text-slate-500"> /month</span>}
               </p>
-              <p className="mt-1 text-xs text-slate-500">or {t.commissionPercent}% commission instead</p>
+              {t.commissionPercent != null && <p className="mt-1 text-xs text-slate-500">or {t.commissionPercent}% commission instead</p>}
               <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.note}</p>
               <ul className="mt-5 space-y-2">
                 {t.features.map((f) => (

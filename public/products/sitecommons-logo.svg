@@ -1,18 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="SiteCommons">
-  <title>SiteCommons</title>
-  <defs>
-    <linearGradient id="scTile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF9A3D"/>
-      <stop offset="1" stop-color="#F0590E"/>
-    </linearGradient>
-  </defs>
-  <!-- App tile: site-safety orange, from the SiteCommons campaign -->
-  <rect width="1024" height="1024" rx="228" fill="url(#scTile)"/>
-  <!-- Hard hat: dome, ridge and brim -->
-  <path d="M232 560 C232 392 356 276 512 276 C668 276 792 392 792 560 Z" fill="#FFFFFF"/>
-  <rect x="470" y="252" width="84" height="150" rx="34" fill="#FFFFFF"/>
-  <path d="M470 330 h84" stroke="#F0590E" stroke-width="18" stroke-linecap="round"/>
-  <rect x="176" y="560" width="672" height="84" rx="42" fill="#FFFFFF"/>
-  <!-- Daily update tick -->
-  <path d="M392 752 l84 76 l156 -156" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SiteCommons">
+<title>SiteCommons</title>
+<rect width="100" height="100" rx="22" fill="#101C2B"/>
+<polygon points="18,22 44,22 44,35 31,35 31,48 18,48" fill="#F4F7FA"/>
+<polygon points="56,22 82,22 82,48 69,48 69,35 56,35" fill="#F4F7FA"/>
+<polygon points="18,52 31,52 31,65 44,65 44,78 18,78" fill="#F4F7FA"/>
+<polygon points="69,52 82,52 82,78 56,78 56,65 69,65" fill="#F4F7FA"/>
+<polygon points="50,37 63,50 50,63 37,50" fill="#FFC460"/>
 </svg>
