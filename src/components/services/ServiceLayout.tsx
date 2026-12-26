@@ -3,6 +3,7 @@ import { type FAQItem } from '../shared/FAQ'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
+import { heading } from '../../lib/heading'
 import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, SplitFeature, FaqList, Eyebrow, FadeIn } from '../site/kit'
 import HowWeWork from '../site/HowWeWork'
 import { WebShot, PhoneShots, WorkShot } from '../site/media'
@@ -103,9 +104,9 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
       />
       <PageIntro
         eyebrow={<><config.EyebrowIcon size={13} /> {config.eyebrowLabel}</>}
-        title={<>{config.title.pre} <span className="text-blue-600">{config.title.accent}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
+        title={<>{config.title.pre} <span className="text-blue-600">{heading(config.title.accent, config.title.pre)}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
         subtitle={config.subtitle}
-        actions={[{ label: 'Get a free estimate', to: '/start-project' }, { label: 'All services', to: '/services' }]}
+        actions={[{ label: 'Get a free estimate', to: `/services/${config.slug}#estimate` }, { label: 'All services', to: '/services' }]}
       />
 
       <Band tone="band">
@@ -114,7 +115,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           title="What this looks like when we build it"
           body={config.intro}
           actions={[
-            { label: 'Request a proposal', to: '/start-project' },
+            { label: 'Request a proposal', to: `/services/${config.slug}#estimate` },
             ...(config.related?.[0] ? [{ label: `See it in ${config.related[0].name}`, to: config.related[0].path }] : []),
           ]}
           media={serviceMedia(config.slug)}
@@ -143,7 +144,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           posters={SERVICE_POSTERS[config.slug]}
           eyebrow="Problems we solve"
           title="Sound familiar?"
-          subtitle="Everyday problems we fix with this service, from our campaign posts."
+          subtitle="Everyday problems we fix with this service."
         />
       )}
 
@@ -152,7 +153,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         if (!related.length) return null
         return (
           <Band tone="canvas">
-            <SectionHead eyebrow="Related work" title="Built with this service" />
+            <SectionHead eyebrow="Related work" title="Projects like this" />
             <div className="grid gap-6 md:grid-cols-3">
               {related.map((w) => {
                 const to = w.slug in caseStudies ? `/work/${w.slug}` : w.productPage ?? '/work'
@@ -179,7 +180,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         <div id="estimate" className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="min-w-0">
             <Eyebrow block>Free estimate</Eyebrow>
-            <SectionTitle className="mt-4">{config.ctaTitle}</SectionTitle>
+            <SectionTitle className="mt-4">{heading(config.ctaTitle)}</SectionTitle>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
               A sentence is enough. Someone on the team replies within one working day with questions, a call slot or a first estimate.
             </p>

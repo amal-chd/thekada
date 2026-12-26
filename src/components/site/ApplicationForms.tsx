@@ -3,6 +3,7 @@ import { CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react'
 import { submitJobApplication, submitPartnerApplication } from '@/lib/publicForms'
 import { CONTACT } from '../../data/agency'
 import { Field, INPUT } from './ProjectForm'
+import { FieldErrorContext, focusField, type FormError } from './fieldError'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 /** Indian mobile: optional +91 / 0, then 10 digits starting 6–9 (same as Kada Verse). */
@@ -12,7 +13,7 @@ function Done({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="border border-[var(--kv-line)] bg-white p-8 text-center sm:p-12">
       <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-      <p className="font-serif-display mt-5 text-3xl text-[var(--kv-ink)]">{title}</p>
+      <p className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">{title}</p>
       <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">{children}</p>
     </div>
   )
@@ -80,26 +81,27 @@ export function PartnerApplicationForm() {
   const [f, setF] = useState({ name: '', company: '', email: '', phone: '', city: '', territory: '', entityType: 'individual', products: [] as string[], message: '' })
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FormError>(null)
+  const fail = (id: string, text: string) => { setError({ id, text }); focusField(id) }
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }))
   const toggle = (k: string) => setF((x) => ({ ...x, products: x.products.includes(k) ? x.products.filter((p) => p !== k) : [...x.products, k] }))
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError(null)
-    if (f.name.trim().length < 2) return setError('Please enter your name.')
-    if (!EMAIL_RE.test(f.email.trim())) return setError('Please enter a valid email address — your partner account is created on it.')
-    if (!isIndianMobile(f.phone)) return setError('Please enter a 10-digit Indian mobile number.')
-    if (f.city.trim().length < 2) return setError('Which town or city are you in?')
-    if (f.products.length === 0) return setError('Pick at least one product you would like to sell.')
-    if (f.message.trim().length < 10) return setError('Tell us a little about you or your business (a sentence or two).')
+    if (f.name.trim().length < 2) return fail('pa-name', 'Please enter your name.')
+    if (!EMAIL_RE.test(f.email.trim())) return fail('pa-email', 'Please enter a valid email address — your partner account is created on it.')
+    if (!isIndianMobile(f.phone)) return fail('pa-phone', 'Please enter a 10-digit Indian mobile number.')
+    if (f.city.trim().length < 2) return fail('pa-city', 'Which town or city are you in?')
+    if (f.products.length === 0) return fail('pa-products', 'Pick at least one product you would like to sell.')
+    if (f.message.trim().length < 10) return fail('pa-msg', 'Tell us a little about you or your business (a sentence or two).')
     setBusy(true)
     try {
       await submitPartnerApplication(f)
       setDone(true)
     } catch (err) {
       console.error('Partner application failed', err)
-      setError(`Something went wrong sending this. Please email ${CONTACT.email} directly.`)
+      setError({ text: `Something went wrong sending this. Please email ${CONTACT.email} directly.` })
     } finally {
       setBusy(false)
     }
@@ -114,8 +116,9 @@ export function PartnerApplicationForm() {
   }
 
   return (
+    <FieldErrorContext.Provider value={error}>
     <form onSubmit={submit} noValidate className="border border-[var(--kv-line)] bg-white p-6 sm:p-9">
-      {error && <ErrorBox text={error} />}
+      {error && !error.id && <ErrorBox text={error.text} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name *" htmlFor="pa-name"><input id="pa-name" className={INPUT} value={f.name} onChange={set('name')} autoComplete="name" /></Field>
         <Field label="Business name (if any)" htmlFor="pa-company"><input id="pa-company" className={INPUT} value={f.company} onChange={set('company')} autoComplete="organization" placeholder="Optional" /></Field>
@@ -131,18 +134,20 @@ export function PartnerApplicationForm() {
           </select>
         </Field>
       </div>
-      <fieldset className="mt-6">
+      <fieldset id="pa-products" tabIndex={-1} aria-describedby={error?.id === 'pa-products' ? 'pa-products-error' : undefined} className="mt-6 outline-none">
         <legend className="mb-2 text-sm font-semibold text-[var(--kv-ink)]">What would you like to sell? *</legend>
         <Chips options={PARTNER_PRODUCTS} picked={f.products} onToggle={toggle} />
+        {error?.id === 'pa-products' && <p id="pa-products-error" role="alert" className="mt-2 text-sm text-red-700">{error.text}</p>}
       </fieldset>
       <div className="mt-6">
         <Field label="About you *" htmlFor="pa-msg">
-          <textarea id="pa-msg" rows={4} className={INPUT} value={f.message} onChange={set('message')} placeholder="What you do today, and which businesses you already know — restaurants, hotels, kitchens…" />
+          <textarea id="pa-msg" rows={4} className={INPUT} value={f.message} onChange={set('message')} placeholder="What you do today, and which businesses you already know — restaurants, hotels, hostels…" />
         </Field>
       </div>
       <Submit busy={busy} label="Apply to partner" />
       <p className="mt-3 text-center text-xs text-slate-500">No fee to apply. We never share your details.</p>
     </form>
+    </FieldErrorContext.Provider>
   )
 }
 
@@ -151,25 +156,26 @@ export function JobApplicationForm({ roles, defaultRole = '' }: { roles: string[
   const [f, setF] = useState({ name: '', email: '', phone: '', role: defaultRole, experience: '', portfolio: '', availability: '', message: '' })
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FormError>(null)
+  const fail = (id: string, text: string) => { setError({ id, text }); focusField(id) }
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }))
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError(null)
-    if (f.name.trim().length < 2) return setError('Please enter your name.')
-    if (!EMAIL_RE.test(f.email.trim())) return setError('Please enter a valid email address.')
-    if (f.phone && f.phone.replace(/\D/g, '').length < 7) return setError('Please enter a valid phone number, or leave it blank.')
-    if (!f.role) return setError('Pick the role you are applying for.')
-    if (f.portfolio && !/^https?:\/\/\S+\.\S+/.test(f.portfolio.trim())) return setError('The portfolio / CV link should start with https://')
-    if (f.message.trim().length < 10) return setError('Tell us a little about yourself (a few sentences).')
+    if (f.name.trim().length < 2) return fail('ja-name', 'Please enter your name.')
+    if (!EMAIL_RE.test(f.email.trim())) return fail('ja-email', 'Please enter a valid email address.')
+    if (f.phone && f.phone.replace(/\D/g, '').length < 7) return fail('ja-phone', 'Please enter a valid phone number, or leave it blank.')
+    if (!f.role) return fail('ja-role', 'Pick the role you are applying for.')
+    if (f.portfolio && !/^https?:\/\/\S+\.\S+/.test(f.portfolio.trim())) return fail('ja-link', 'The portfolio / CV link should start with https://')
+    if (f.message.trim().length < 10) return fail('ja-msg', 'Tell us a little about yourself (a few sentences).')
     setBusy(true)
     try {
       await submitJobApplication(f)
       setDone(true)
     } catch (err) {
       console.error('Job application failed', err)
-      setError(`Something went wrong sending this. Please email ${CONTACT.email} directly.`)
+      setError({ text: `Something went wrong sending this. Please email ${CONTACT.email} directly.` })
     } finally {
       setBusy(false)
     }
@@ -184,8 +190,9 @@ export function JobApplicationForm({ roles, defaultRole = '' }: { roles: string[
   }
 
   return (
+    <FieldErrorContext.Provider value={error}>
     <form onSubmit={submit} noValidate className="border border-[var(--kv-line)] bg-white p-6 sm:p-9">
-      {error && <ErrorBox text={error} />}
+      {error && !error.id && <ErrorBox text={error.text} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name *" htmlFor="ja-name"><input id="ja-name" className={INPUT} value={f.name} onChange={set('name')} autoComplete="name" /></Field>
         <Field label="Role *" htmlFor="ja-role">
@@ -211,5 +218,6 @@ export function JobApplicationForm({ roles, defaultRole = '' }: { roles: string[
       <Submit busy={busy} label="Send application" />
       <p className="mt-3 text-center text-xs text-slate-500">Share a link to your CV rather than attaching it. We never share your details.</p>
     </form>
+    </FieldErrorContext.Provider>
   )
 }

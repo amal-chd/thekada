@@ -1,5 +1,5 @@
 import Seo, { SITE_URL } from '../../components/Seo'
-import { Band, DarkCTA, PageIntro } from '../../components/site/kit'
+import { Band, DarkCTA, PageIntro, SectionHead } from '../../components/site/kit'
 import { PuzlumeShot } from '../../components/site/media'
 import { puzlume } from '../../data/puzlume'
 import { breadcrumbLd } from '../../lib/schema'
@@ -30,7 +30,7 @@ export default function Puzlume() {
       />
       <Band tone="band">
         <div className="mx-auto max-w-[900px]">
-          <h2 className="font-serif-display mb-8 text-center text-3xl text-[var(--kv-ink)] sm:text-[2.6rem]">Three ways to play</h2>
+          <SectionHead eyebrow="Game modes" title="Three ways to play" />
           <PuzlumeShot className="aspect-[5/4] sm:aspect-[16/10]" />
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {puzlume.screens.map(({ label, description }) => (

@@ -27,8 +27,8 @@ const HERO_SLIDES: HeroSlide[] = [
     key: 'web',
     tab: 'Web platforms',
     caption: 'The Kada — food ordering we built and run',
-    href: 'https://order.thekada.in',
-    linkLabel: 'order.thekada.in',
+    href: '/products/the-kada',
+    linkLabel: 'See The Kada',
     render: () => <SiteLayout web={SHOTS.webOrder} mobile={SHOTS.mOrderRest} url="order.thekada.in" alt="order.thekada.in — browse restaurants" />,
   },
   {
@@ -194,7 +194,7 @@ const M = 'aspect-[4/3]'
 const OFFERS: { title: string; desc: string; to: string; media: ReactNode }[] = [
   {
     title: 'Web platforms',
-    desc: 'Ordering, booking, portals and dashboards that stay fast on a cheap phone.',
+    desc: 'Ordering, booking, portals and dashboards that work well on any phone.',
     to: '/services/web-development',
     media: <SiteShot web={SHOTS.webRestaurant} mobile={SHOTS.mOrderRest} url="order.thekada.in" alt="The Kada ordering website" className={M} />,
   },
@@ -285,26 +285,25 @@ const FEATURED = ['task-pilot', 'raman-caterings', 'the-kada', 'kada-dine', 'nex
 export function SelectedWork() {
   const items = FEATURED.map((slug) => WORK.find((w) => w.slug === slug)).filter((w): w is WorkItem => !!w)
   const stats = [
-    { n: String(WORK.length), label: 'Projects shipped' },
-    { n: String(WORK.filter((w) => w.category === 'Kada platform').length), label: 'Products we run' },
-    { n: String(WORK.filter((w) => w.category === 'Client software').length), label: 'Client systems' },
+    { n: String(WORK.length), label: 'Projects built' },
+    { n: String(PRODUCTS.length), label: 'Our own products' },
+    { n: String(WORK.filter((w) => w.category === 'Client software' || w.category === 'Websites').length), label: 'Client projects' },
     { n: '100%', label: 'Code you own' },
   ]
   return (
     <HRail
       tone="canvas"
       eyebrow="Selected work"
-      title="Real software, running today"
+      title="Real software for real businesses"
       link={{ to: '/work', label: `All ${WORK.length} projects` }}
       label="Projects"
       itemClassName="w-[80vw] max-w-[340px] sm:w-[360px] sm:max-w-none"
       footer={
         <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[var(--kv-line)] bg-[var(--kv-line)] lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="bg-white px-6 py-6">
-              <dt className="sr-only">{s.label}</dt>
+            <div key={s.label} className="flex flex-col-reverse justify-end bg-white px-6 py-6">
+              <dt className="mt-1 text-sm text-slate-500">{s.label}</dt>
               <dd className="text-3xl font-semibold tracking-[-0.03em] text-[var(--kv-ink)] sm:text-4xl">{s.n}</dd>
-              <dd className="mt-1 text-sm text-slate-500">{s.label}</dd>
             </div>
           ))}
         </dl>
@@ -315,9 +314,9 @@ export function SelectedWork() {
         return (
           <Link key={item.slug} to={to} className={cardLink}>
             <WorkShot item={item} className="aspect-[4/3]" />
-            <p className="mt-5 truncate text-[13px] font-medium text-slate-500">{item.client ?? item.industry}</p>
+            <p className="mt-5 text-[13px] font-medium text-slate-500">{item.client ?? item.industry}</p>
             <h3 className="mt-1 text-lg font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{item.name}</h3>
-            <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
           </Link>
         )
       })}
@@ -332,7 +331,7 @@ export function ProductsWeRun() {
     <section className="bg-white py-16 sm:py-24">
       <Container>
         <SectionHeader eyebrow="Our products" title={<>We run our own software, <span className="text-blue-600">too</span></>} />
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">The same team and stack we use for clients, live with real customers and real payments.</p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">Built by the same team, on the same stack we use for clients. Some are open to everyone, others are in early access.</p>
         <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {PRODUCTS.map((p) => (
             <li key={p.name}>
@@ -340,7 +339,7 @@ export function ProductsWeRun() {
                 <img src={p.logo} alt="" width={48} height={48} loading="lazy" className="h-11 w-11 shrink-0 rounded-[12px] object-cover sm:h-12 sm:w-12" />
                 <span className="min-w-0">
                   <span className="block font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{p.name}</span>
-                  <span className="block text-[13px] leading-snug text-slate-500 sm:truncate sm:text-sm">{p.desc}</span>
+                  <span className="block text-[13px] leading-snug text-slate-500 sm:text-sm">{p.desc}</span>
                 </span>
               </Link>
             </li>

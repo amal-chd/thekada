@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import Container from '../components/ui/Container'
 import { SpotlightCard } from '../components/ui'
@@ -8,8 +7,8 @@ import { PageIntro as PageHeader } from "../components/site/kit"
 
 const legalContent: Record<string, { title: string; updated: string; sections: { heading: string; body: string | React.ReactNode }[] }> = {
   privacy: {
-    title: 'Comprehensive Privacy Policy & User Data Disclosures',
-    updated: 'Last updated: July 2026 (Compliant with Google Play & Apple App Store Data Safety requirements)',
+    title: 'Privacy Policy',
+    updated: 'Last updated: July 2026',
     sections: [
       { 
         heading: '1. Introduction & Scope of Policy', 
@@ -53,7 +52,7 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
       },
       { 
         heading: '6. Data Security Practices', 
-        body: 'We enforce enterprise-grade security protocols across all applications. All data transmitted between your device and our cloud servers is encrypted using industry-standard TLS 1.3. Data at rest is encrypted using AES-256 encryption within Google Cloud datacenters (`asia-south1`). We implement strict role-based access controls (RBAC), multi-factor authentication for administrators, and Firebase App Check token verification to prevent unauthorized API access.' 
+        body: 'We enforce enterprise-grade security protocols across all applications. All data transmitted between your device and our cloud servers is encrypted using industry-standard TLS 1.3. Data at rest is encrypted using AES-256 encryption within Google Cloud datacenters (asia-south1). We implement strict role-based access controls (RBAC), multi-factor authentication for administrators, and Firebase App Check token verification to prevent unauthorized API access.' 
       },
       { 
         heading: '7. Statutory Data Retention Schedule', 
@@ -65,13 +64,13 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             <p>You have the absolute right to request access to, correction of, or complete deletion of your personal data and account across any of our mobile applications at any time without requiring assistance.</p>
             <div style={{ background: 'var(--bg-soft)', padding: '1.25rem', borderRadius: 16, border: '1px solid var(--border)' }}>
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--ink)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <ShieldCheck size={18} color="#10B981" /> Request Instant Account & Data Deletion
-              </h4>
+              </h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.85rem', lineHeight: 1.6 }}>
                 Per Google Play User Data policies, you can submit a direct deletion request online without logging into our mobile app, or directly inside the app under Profile / Settings:
               </p>
-              <Link to="/delete-account" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#2563EB', color: '#FFF', padding: '0.65rem 1.2rem', borderRadius: 10, fontWeight: 750, fontSize: '0.85rem', textDecoration: 'none' }}>
+              <Link to="/delete-account" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#2563EB', color: '#FFF', padding: '0.65rem 1.2rem', borderRadius: 10, fontWeight: 600, fontSize: '0.85rem', textDecoration: 'none' }}>
                 Go to Account & Data Deletion Portal <ArrowRight size={15} />
               </Link>
             </div>
@@ -89,7 +88,7 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
     ],
   },
   'data-deletion': {
-    title: 'Google Play & App Store Data Safety — Deletion Policy',
+    title: 'Data & Account Deletion Policy',
     updated: 'Last updated: July 2026',
     sections: [
       {
@@ -100,19 +99,19 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
         heading: '2. How to Request Deletion (Two Easy Methods)',
         body: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p>We provide two convenient ways to initiate complete data wipe across our ecosystem (`The Kada`, `Kada Dine`, `Kada Stay`, `Sellix`, and `Kada Ledger`):</p>
+            <p>We provide two convenient ways to initiate complete data wipe across our ecosystem (The Kada, Kada Dine, Kada Stay, Sellix and Kada Ledger):</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
               <div style={{ padding: '1.25rem', borderRadius: 14, background: 'var(--bg-soft)', border: '1px solid var(--border)' }}>
-                <h4 style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--ink)', marginBottom: '0.4rem' }}>Method A: Public Web Portal (No App Required)</h4>
+                <h3 style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--ink)', marginBottom: '0.4rem' }}>Method A: Public Web Portal (No App Required)</h3>
                 <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '0.85rem' }}>
                   If you have uninstalled the mobile app or cannot log in, visit our public deletion form, enter your registered phone/email, and verify ownership.
                 </p>
-                <Link to="/delete-account" style={{ color: '#2563EB', fontWeight: 750, fontSize: '0.85rem', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  Launch Deletion Portal <ArrowRight size={14} />
+                <Link to="/delete-account" style={{ color: '#2563EB', fontWeight: 600, fontSize: '0.85rem', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.35rem', minHeight: 44 }}>
+                  Open the deletion form <ArrowRight size={14} />
                 </Link>
               </div>
               <div style={{ padding: '1.25rem', borderRadius: 14, background: 'var(--bg-soft)', border: '1px solid var(--border)' }}>
-                <h4 style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--ink)', marginBottom: '0.4rem' }}>Method B: In-App Settings</h4>
+                <h3 style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--ink)', marginBottom: '0.4rem' }}>Method B: In-App Settings</h3>
                 <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                   Open the application on your Android/iOS device → Navigate to <strong>Settings / Profile</strong> → Tap <strong>Account & Security</strong> → Tap <strong>Delete Account & Data</strong> and confirm with your PIN.
                 </p>
@@ -176,7 +175,7 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
       { heading: '2. How We Use Cookies', body: 'We use cookies for authentication (keeping you signed in), preferences (language, theme), analytics (understanding product usage), and security (preventing fraud).' },
       { heading: '3. Types of Cookies We Use', body: 'Strictly necessary cookies are required for core functionality and cannot be disabled. Performance and functional cookies help us improve and remember preferences. Targeting cookies, where used, can be opted out of.' },
       { heading: '4. Third-Party Cookies', body: 'We use trusted third-party services including analytics and payment providers. These may set their own cookies governed by their respective policies.' },
-      { heading: '5. Managing Cookies', body: 'You can control cookies through your browser settings. Disabling some cookies may affect functionality. You can also manage preferences via the panel available in our footer.' },
+      { heading: '5. Managing Cookies', body: 'You can control cookies through your browser settings. Disabling some cookies may affect functionality.' },
     ],
   },
 }
@@ -203,7 +202,7 @@ export default function Legal() {
       />
       {/* Header */}
       <PageHeader
-        eyebrow="Legal & Policy Hub"
+        eyebrow="Legal"
         title={<>{content.title}</>}
         subtitle={<>{content.updated}</>}
         topOffset={72}
@@ -230,26 +229,26 @@ export default function Legal() {
                 })}
               </div>
               <div className="legal-sidebar-card" style={{ marginTop: '1.75rem', background: 'var(--bg-soft)', padding: '1rem', borderRadius: 12, border: '1px solid var(--border)' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.35rem' }}>Direct Deletion Portal</div>
-                <p style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginBottom: '0.65rem', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.35rem' }}>Delete your data</div>
+                <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginBottom: '0.25rem', lineHeight: 1.5 }}>
                   Need to wipe your account data without logging into the mobile app?
                 </p>
-                <Link to="/delete-account" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563EB', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                  Open Portal <ArrowRight size={13} />
+                <Link to="/delete-account" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#2563EB', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', minHeight: 44 }}>
+                  Open the form <ArrowRight size={13} />
                 </Link>
               </div>
             </nav>
 
-            <div style={{ wordBreak: 'break-word' }}>
-              {content.sections.map((section, i) => (
-                <motion.div key={section.heading} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.03 }} style={{ marginBottom: '2.5rem' }}>
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 750, color: 'var(--ink)', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>{section.heading}</h2>
+            <div className="[&_ul]:list-disc" style={{ wordBreak: 'break-word', maxWidth: '46rem' }}>
+              {content.sections.map((section) => (
+                <section key={section.heading} style={{ marginBottom: '2.5rem' }}>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>{section.heading}</h2>
                   {typeof section.body === 'string' ? (
-                    <p style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.75 }}>{section.body}</p>
+                    <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.7 }}>{section.body}</p>
                   ) : (
-                    <div style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.75 }}>{section.body}</div>
+                    <div style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.7 }}>{section.body}</div>
                   )}
-                </motion.div>
+                </section>
               ))}
               <SpotlightCard className="card-premium" style={{ marginTop: '3rem', padding: '1.85rem', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
                 <div style={{ position: 'relative', zIndex: 2, wordBreak: 'break-word' }}>

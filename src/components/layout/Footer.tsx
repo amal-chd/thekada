@@ -64,9 +64,9 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <Logo size={28} />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-0 text-sm text-slate-500 md:gap-y-2">
             <span>© {new Date().getFullYear()} The Kada Digital Ventures Pvt Ltd</span>
-            {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-block py-1 hover:text-blue-600">{l.label}</Link>)}
+            {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-blue-600 md:min-h-0 md:py-1">{l.label}</Link>)}
           </div>
         </div>
       </div>

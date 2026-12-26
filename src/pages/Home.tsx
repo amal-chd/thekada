@@ -17,7 +17,7 @@ export default function Home() {
     <main className="bg-[var(--kv-canvas)]">
       <Seo
         title="Software Development Studio in India | Remote Projects Worldwide"
-        description="KadaVerse is open to remote web, mobile, SaaS and business software projects worldwide. Work directly with our Kannur, India team, with clear scopes and weekly demos."
+        description="Web, mobile, SaaS and business software for clients worldwide, built by our team in Kannur, India. Fixed quotes, clear scopes and weekly demos."
         path="/"
         jsonLd={faqLd(AGENCY_FAQ)}
       />
@@ -45,7 +45,7 @@ export default function Home() {
         posters={HOME_POSTERS}
         eyebrow="From our feed"
         title={<>Real problems, <span className="text-blue-600">solved in software</span></>}
-        subtitle="Each post is a business problem we’ve built a fix for. Tap one to see the work behind it."
+        subtitle="Each post is a business problem we’ve built a fix for."
       />
 
       <Band tone="white">

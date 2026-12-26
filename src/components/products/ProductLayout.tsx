@@ -8,6 +8,8 @@ import { type PricingConfig } from './ProductPricing'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
+import { heading } from '../../lib/heading'
+import { live } from '../../data/liveLinks'
 import { PageIntro, Band, Container, SectionHead, SectionTitle, Eyebrow, CardGrid, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
 import { ProductShot, ScreenGallery } from '../site/media'
 import { PRODUCT_SCREENS } from '../../data/agency'
@@ -25,7 +27,8 @@ export type ProductConfig = {
   title: { pre: string; accent: string; post?: string }
   gradientClass: string
   subtitle: string
-  primaryCta: { label: string; to?: string; href?: string }
+  /** `fallback` replaces the button while `href` is listed as offline in data/liveLinks. */
+  primaryCta: { label: string; to?: string; href?: string; fallback?: { label: string; href: string } }
   secondaryCta: { label: string; to: string }
   stats: { value: string; label: string }[]
   preview: PreviewConfig
@@ -49,11 +52,13 @@ export type ProductConfig = {
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
-function Plans({ pricing }: { pricing: PricingConfig }) {
+function Plans({ pricing, primary }: { pricing: PricingConfig; primary: { label: string; to: string } }) {
   const [annual, setAnnual] = useState(true)
+  const isUp = !pricing.ctaHref.startsWith('http') || live(pricing.ctaHref)
+  const cta = isUp ? { label: pricing.ctaLabel, to: pricing.ctaHref } : primary
   return (
     <>
-      <SectionHead eyebrow="Pricing" title={pricing.heading} subtitle={pricing.subtitle} />
+      <SectionHead eyebrow="Pricing" title={heading(pricing.heading)} subtitle={pricing.subtitle} />
       <div className="mb-8 flex justify-center">
         <div className="inline-flex rounded-full border border-[var(--kv-line)] bg-white p-1">
           {[{ k: false, l: 'Monthly' }, { k: true, l: 'Yearly' }].map((o) => (
@@ -95,7 +100,7 @@ function Plans({ pricing }: { pricing: PricingConfig }) {
       </div>
       {pricing.footnote && <p className="mx-auto mt-5 max-w-2xl text-center text-xs text-slate-500">{pricing.footnote}</p>}
       <div className="mt-8 flex justify-center">
-        <Btn to={pricing.ctaHref} variant="dark">{pricing.ctaLabel}</Btn>
+        <Btn to={cta.to} variant="dark">{cta.label}</Btn>
       </div>
     </>
   )
@@ -107,7 +112,14 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
   const [name, kind] = config.eyebrowLabel.split('·').map((part) => part.trim())
   const title = config.seo?.title ?? (kind ? `${name} · ${kind}` : name)
   const description = config.seo?.description ?? metaDescription(config.subtitle)
-  const primaryTo = config.primaryCta.href ?? config.primaryCta.to ?? '/contact'
+  const { primaryCta } = config
+  const primary = live(primaryCta.href)
+    ? { label: primaryCta.label, to: primaryCta.href! }
+    : primaryCta.fallback
+      ? { label: primaryCta.fallback.label, to: primaryCta.fallback.href }
+      : { label: primaryCta.label, to: primaryCta.to ?? '/contact' }
+  const appStore = live(config.appStore)
+  const playStore = live(config.playStore)
 
   return (
     <main className="bg-[var(--kv-canvas)]">
@@ -127,23 +139,23 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
           faqLd(config.faqs),
           breadcrumbLd([
             { name: 'Home', path: '/' },
-            { name: 'Products', path: '/work' },
+            { name: 'Products', path: '/work#products' },
             { name, path: pathname },
           ]),
         ]}
       />
       <PageIntro
         eyebrow={<>{config.logoSrc ? <img src={config.logoSrc} alt="" className="rounded" /> : <config.EyebrowIcon size={14} />} {config.eyebrowLabel}</>}
-        title={<>{config.title.pre} <span className="text-blue-600">{config.title.accent}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
+        title={<>{config.title.pre} <span className="text-blue-600">{heading(config.title.accent, config.title.pre)}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
         subtitle={config.subtitle}
         actions={[
-          { label: config.primaryCta.label, to: primaryTo },
+          primary,
           { label: config.secondaryCta.label, to: config.secondaryCta.to },
         ]}
       >
-        {(config.appStore || config.playStore) && (
+        {(appStore || playStore) && (
           <div className="mt-6 flex justify-center">
-            <AppDownload appStore={config.appStore} playStore={config.playStore} size="sm" align="center" />
+            <AppDownload appStore={appStore} playStore={playStore} size="sm" align="center" />
           </div>
         )}
         <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
@@ -172,7 +184,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
       ) : null}
 
       <Band tone="white">
-        <SectionHead eyebrow="Features" title={config.featuresHeading.replace(/\.\s*$/, '')} subtitle={config.featuresSub} />
+        <SectionHead eyebrow="Features" title={heading(config.featuresHeading)} subtitle={config.featuresSub} />
         <CardGrid cards={config.features.map((f) => ({ title: f.title, desc: f.desc, icon: <f.Icon size={20} /> }))} />
       </Band>
 
@@ -181,10 +193,10 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             <FadeIn className="min-w-0">
               <Eyebrow block>Why {name}</Eyebrow>
-              <SectionTitle className="mt-4">{config.highlight.heading.replace(/\.\s*$/, '')}</SectionTitle>
+              <SectionTitle className="mt-4">{heading(config.highlight.heading)}</SectionTitle>
               <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{config.highlight.text}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Btn to={primaryTo} variant="dark">{config.primaryCta.label}</Btn>
+                <Btn to={primary.to} variant="dark">{primary.label}</Btn>
                 <Btn to="/start-project" variant="outline">Build something similar</Btn>
               </div>
             </FadeIn>
@@ -203,7 +215,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
 
       {config.audiences && config.audiences.length > 0 && (
         <Band tone="white">
-          <SectionHead eyebrow="Who it’s for" title={(config.audiencesHeading || 'Made for businesses like yours').replace(/\.\s*$/, '')} />
+          <SectionHead eyebrow="Who it’s for" title={heading(config.audiencesHeading || 'Made for businesses like yours')} />
           <CardGrid cols={config.audiences.length === 4 ? 4 : 3} cards={config.audiences.map((a) => ({ title: a.label, desc: a.desc, icon: <a.Icon size={20} /> }))} />
         </Band>
       )}
@@ -220,7 +232,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
 
       {config.pricing && (
         <Band tone="canvas" id="pricing">
-          <Plans pricing={config.pricing} />
+          <Plans pricing={config.pricing} primary={primary} />
         </Band>
       )}
 
@@ -231,7 +243,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
       <DarkCTA
         title={config.ctaTitle}
         subtitle={config.ctaSub}
-        primary={{ label: config.primaryCta.label, to: primaryTo }}
+        primary={primary}
         secondary={{ label: 'Build your own', to: '/start-project' }}
       />
     </main>

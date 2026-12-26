@@ -10,9 +10,9 @@ const WORK_SHADES: Record<string, Shade> = {
   'inspiro-26': 'dusk',
   whichott: 'night',
   sellix: 'sky',
-  'detailx-car-care': 'night',
+  detailx: 'night',
   'prana-roots': 'sky',
-  'dandeli-adventure-resorts': 'ocean',
+  dandeli: 'ocean',
 }
 
 export const workShowcaseShade = (slug: string): Shade => WORK_SHADES[slug] ?? 'ocean'
@@ -85,19 +85,19 @@ export function PhoneShots({ shots, shade = 'dusk', className = 'aspect-square s
 export function LogoShot({ logo, name, points = [], shade = 'ocean', className = 'aspect-[16/11]' }: { logo?: string; name: string; points?: string[]; shade?: Shade; className?: string }) {
   const items = points.slice(0, 3)
   return (
-    <MediaPanel shade={shade} className={className}>
+    <MediaPanel shade={shade} className={`@container ${className}`}>
       <div className="flex h-full items-center justify-center gap-[6%] p-[6%]">
         <div className="flex shrink-0 flex-col items-center gap-3">
           {logo
-            ? <img src={logo} alt="" className="h-16 w-16 rounded-[22%] object-cover shadow-lg sm:h-24 sm:w-24" />
+            ? <img src={logo} alt="" className="h-16 w-16 rounded-[22%] object-cover shadow-lg sm:h-24 sm:w-24 @3xl:!h-40 @3xl:!w-40" />
             : <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-xl font-bold text-blue-700 shadow-2xl sm:h-24 sm:w-24 sm:rounded-3xl sm:text-3xl">{name.split(' ').map((w) => w[0]).join('')}</span>}
-          <span className="text-sm font-semibold text-[var(--kv-ink)] sm:text-lg">{name}</span>
+          <span className="text-sm font-semibold text-[var(--kv-ink)] sm:text-lg @3xl:!text-2xl">{name}</span>
         </div>
         {items.length > 0 && (
-          <div className="flex min-w-0 max-w-[260px] flex-1 flex-col items-stretch gap-2 rounded-[10px] border border-dashed border-[var(--kv-ink)]/15 p-3 sm:gap-3 sm:p-5">
+          <div className="flex min-w-0 max-w-[260px] flex-1 @3xl:max-w-[440px] flex-col items-stretch gap-2 rounded-[10px] border border-dashed border-[var(--kv-ink)]/15 p-3 sm:gap-3 sm:p-5">
             {items.map((pt, i) => (
               <div key={pt} className="flex flex-col items-center gap-2 sm:gap-3">
-                <span className="w-full rounded-[4px] border border-[var(--kv-line)] bg-white px-3 py-2 text-center text-[11px] font-medium leading-snug text-[#0B1B33] shadow-sm text-balance sm:text-sm">{pt}</span>
+                <span className="w-full rounded-[4px] border border-[var(--kv-line)] bg-white px-3 py-2 text-center text-[11px] font-medium leading-snug text-[#0B1B33] shadow-sm text-balance sm:text-sm @3xl:!py-5 @3xl:!text-lg">{pt}</span>
                 {i < items.length - 1 && <span className="text-xs leading-none text-slate-400">↓</span>}
               </div>
             ))}

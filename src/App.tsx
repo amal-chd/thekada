@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer'
 import { ScrollRestorer, ScrollToTopButton } from './components/shared/ScrollToTop'
 import ServiceContactPopup from './components/services/ServiceContactPopup'
 import { useSmoothScroll } from './components/kada-kit/smooth-scroll'
+import { live } from './data/liveLinks'
 
 // Core pages
 const Home = lazy(() => import('./pages/Home'))
@@ -72,6 +73,14 @@ function ExternalRedirect({ to }: { to: string }) {
   }, [to])
   return <PageLoader />
 }
+
+// While the ordering site is offline these go to pages that work (see data/liveLinks).
+const ADD_RESTAURANT = live('https://order.thekada.in/add-restaurant')
+  ? <ExternalRedirect to="https://order.thekada.in/add-restaurant" />
+  : <Navigate to="/products/kada-dine" replace />
+const ORDER = live('https://order.thekada.in')
+  ? <ExternalRedirect to="https://order.thekada.in" />
+  : <Navigate to="/products/the-kada" replace />
 
 export default function App() {
   useSmoothScroll()
@@ -163,9 +172,9 @@ export function AppContent() {
           <Route path="/insights" element={<Navigate to="/" replace />} />
           <Route path="/press" element={<Navigate to="/about" replace />} />
           <Route path="/investor-relations" element={<Navigate to="/about" replace />} />
-          <Route path="/add-restaurant" element={<ExternalRedirect to="https://order.thekada.in/add-restaurant" />} />
-          <Route path="/partner" element={<ExternalRedirect to="https://order.thekada.in/add-restaurant" />} />
-          <Route path="/order" element={<ExternalRedirect to="https://order.thekada.in" />} />
+          <Route path="/add-restaurant" element={ADD_RESTAURANT} />
+          <Route path="/partner" element={ADD_RESTAURANT} />
+          <Route path="/order" element={ORDER} />
 
           {/* 404 */}
           <Route path="*" element={<NotFound />} />

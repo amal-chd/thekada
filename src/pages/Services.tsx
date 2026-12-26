@@ -1,5 +1,6 @@
 import { Globe, Smartphone, Cloud, Megaphone, Settings, Zap, Palette, Server, Plug, Check } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { PageIntro, Band, SectionHead, CardGrid, FaqList, DarkCTA, FadeIn } from '../components/site/kit'
 import HowWeWork from '../components/site/HowWeWork'
@@ -26,7 +27,7 @@ export default function Services() {
       />
 
       <Band tone="canvas">
-        <SectionHead eyebrow="What we build" title="Nine services, one team" />
+        <SectionHead eyebrow="What we build" title="Nine services, one team" subtitle={<>Not sure which one fits? Start with <Link to="/services/digital-transformation" className="font-semibold text-blue-600 underline-offset-4 hover:underline">digital transformation consulting</Link>.</>} />
         <CardGrid
           cards={SERVICES.map((s) => ({ title: s.title, desc: s.outcome, icon: ICONS[s.icon], to: `/services/${s.slug}` }))}
         />

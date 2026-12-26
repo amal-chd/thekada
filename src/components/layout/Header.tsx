@@ -94,7 +94,7 @@ function WorkMenu() {
         </div>
       </div>
       <div className="flex flex-col justify-between border-l border-[var(--kv-line)] bg-[var(--kv-band)] p-6">
-        <p className="font-serif-display text-2xl leading-tight text-[var(--kv-ink)]">Marketplaces, POS, booking and team tools — all live.</p>
+        <p className="font-serif-display text-2xl leading-tight text-[var(--kv-ink)]">Marketplaces, POS, booking and team tools we built ourselves.</p>
         <Link to="/work" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700">
           See all work <ArrowRight className="h-4 w-4" />
         </Link>

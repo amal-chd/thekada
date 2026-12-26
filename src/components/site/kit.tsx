@@ -5,10 +5,11 @@
  * hairline borders, and real product screenshots set on soft tinted panels.
  * The serif face is kept for pull quotes only.
  */
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion'
 import { Plus, Minus, ArrowRight } from 'lucide-react'
+import { heading } from '../../lib/heading'
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to)
 
@@ -109,7 +110,7 @@ export function Btn({
 
 export function TextLink({ to, children, dark = false }: { to: string; children: ReactNode; dark?: boolean }) {
   return (
-    <Link to={to} className={`group inline-flex items-center gap-1.5 text-[15px] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} hover:text-blue-600`}>
+    <Link to={to} className={`group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} hover:text-blue-600`}>
       <span className={`flex h-7 w-7 items-center justify-center rounded-full border ${dark ? 'border-white/50' : 'border-[var(--kv-ink)]'} transition-colors group-hover:border-blue-600`}>
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
@@ -229,9 +230,9 @@ export function SplitFeature({
         <div className="mt-4 text-[15px] leading-relaxed text-slate-700">{body}</div>
         {features && <div className="mt-8"><FeatureList items={features} /></div>}
         {actions.length > 0 && (
-          <div className="mt-8 flex flex-col gap-2.5">
+          <div className="mt-8 flex flex-wrap gap-3">
             {actions.map((a, i) => (
-              <Btn key={a.label} to={a.to} variant={i === 0 ? 'dark' : 'outline'} block>{a.label}</Btn>
+              <Btn key={a.label} to={a.to} variant={i === 0 ? 'dark' : 'outline'}>{a.label}</Btn>
             ))}
           </div>
         )}
@@ -299,7 +300,7 @@ export function DarkCTA({
     <section className="relative overflow-hidden bg-[var(--kv-ink)] py-20 text-center sm:py-28">
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-40" style={{ background: 'radial-gradient(ellipse, rgba(37,99,235,0.6) 0%, transparent 65%)' }} />
       <Container className="relative">
-        <h2 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.4rem] text-balance">{title}</h2>
+        <h2 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.4rem] text-balance">{typeof title === 'string' ? heading(title) : title}</h2>
         {subtitle && <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>}
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Btn to={primary.to} variant="primary" size="lg">{primary.label}</Btn>
@@ -314,11 +315,12 @@ export function DarkCTA({
 
 export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' }: { items: { q: string; a: string }[]; title?: ReactNode; eyebrow?: string }) {
   const [open, setOpen] = useState<number | null>(0)
+  const id = useId()
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
       <div className="min-w-0">
         <Eyebrow block>{eyebrow}</Eyebrow>
-        <SectionTitle className="mt-4">{title}</SectionTitle>
+        <SectionTitle className="mt-4">{typeof title === 'string' ? heading(title) : title}</SectionTitle>
         <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
           Something else on your mind? <Link to="/contact" className="font-semibold text-blue-600 underline-offset-4 hover:underline">Ask us directly</Link> — a real person replies.
         </p>
@@ -332,6 +334,7 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
+                aria-controls={isOpen ? `${id}-${i}` : undefined}
                 className="flex w-full items-center justify-between gap-6 py-5 text-left text-base font-semibold text-[var(--kv-ink)] sm:text-lg"
               >
                 {f.q}
@@ -340,6 +343,7 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
+                    id={`${id}-${i}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -365,9 +369,12 @@ export type GridCard = { title: string; desc?: ReactNode; to?: string; cta?: str
 /** Cells share hairline borders, as in Zapier's grids. Cards with `to` are links. */
 export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 | 4 }) {
   const c = cols === 4 ? 'lg:grid-cols-4' : cols === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+  // The last card widens to finish its row, so a grid never ends on an empty cell.
+  const gap = (cols - (cards.length % cols)) % cols
+  const lastCls = `${cards.length % 2 ? 'sm:col-span-2' : ''} ${['lg:col-span-1', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-4'][gap]}`
   return (
     <div className={`grid grid-cols-1 border-l border-t border-[var(--kv-line)] sm:grid-cols-2 ${c}`}>
-      {cards.map((card) => {
+      {cards.map((card, i) => {
         const body = (
           <>
             {card.icon && <span className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-blue-50 text-blue-600 [&>svg]:h-5 [&>svg]:w-5 [&_img]:h-full [&_img]:w-full">{card.icon}</span>}
@@ -388,7 +395,7 @@ export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 
             )}
           </>
         )
-        const cls = 'group flex min-w-0 flex-col border-b border-r border-[var(--kv-line)] bg-white p-6 sm:p-7 transition-colors'
+        const cls = 'group flex min-w-0 flex-col border-b border-r border-[var(--kv-line)] bg-white p-6 sm:p-7 transition-colors' + (i === cards.length - 1 ? ` ${lastCls}` : '')
         if (!card.to) return <div key={card.title} className={cls}>{body}</div>
         return isExternal(card.to)
           ? <a key={card.title} href={card.to} target="_blank" rel="noopener noreferrer" className={`${cls} hover:bg-[var(--kv-band)]`}>{body}</a>

@@ -1,10 +1,12 @@
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Send, CheckCircle2, MessageCircle, Phone, Mail, Sparkles, Loader2, AlertCircle } from 'lucide-react'
+import { X, CheckCircle2, MessageCircle, Loader2, AlertCircle, ArrowRight } from 'lucide-react'
 import { submitProjectEnquiry } from '@/lib/publicForms'
 import { servicePages, serviceAliases } from '../../data/servicePages'
 import { CONTACT } from '../../data/agency'
+import { Field, INPUT } from '../site/ProjectForm'
+import { FieldErrorContext, focusField, type FormError } from '../site/fieldError'
 
 const SERVICE_OPTIONS = [
   'Web application',
@@ -15,7 +17,8 @@ const SERVICE_OPTIONS = [
   'Digital marketing & growth',
   'API & payments integration',
   'Fix or modernise an existing app',
-  'UI/UX Design',
+  'UI/UX design',
+  'Cloud & DevOps',
   'Other / General enquiry',
 ]
 
@@ -28,8 +31,8 @@ const SERVICE_NEED: Record<string, string> = {
   'api-integrations': 'API & payments integration',
   'digital-transformation': 'Fix or modernise an existing app',
   'digital-marketing': 'Digital marketing & growth',
-  'ui-ux-design': 'UI/UX Design',
-  'cloud-devops': 'Cloud engineering & DevOps',
+  'ui-ux-design': 'UI/UX design',
+  'cloud-devops': 'Cloud & DevOps',
 }
 
 /** Short, natural service names for the popup heading ("Have a web app project in mind?"). */
@@ -41,8 +44,8 @@ const SERVICE_SHORT: Record<string, string> = {
   'enterprise-software': 'business software',
   'ui-ux-design': 'design',
   'api-integrations': 'integration',
-  'cloud-devops': 'cloud or DevOps',
-  'digital-transformation': 'modernisation',
+  'cloud-devops': 'cloud',
+  'digital-transformation': 'digital',
   'digital-marketing': 'marketing',
 }
 
@@ -71,7 +74,9 @@ export default function ServiceContactPopup() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FormError>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const fail = (id: string, text: string) => { setError({ id, text }); focusField(id) }
 
   // Scroll detection trigger
   useEffect(() => {
@@ -96,6 +101,9 @@ export default function ServiceContactPopup() {
 
       // Offer help once the visitor has read most of the page, not on the first scroll
       if (scrollY > 1200 && progress > 0.55) {
+        // Not while they are already at, or typing in, the estimate form on the page.
+        const form = document.getElementById('estimate')
+        if (form && (form.contains(document.activeElement) || form.getBoundingClientRect().top < window.innerHeight)) return
         triggered = true
         setIsOpen(true)
         window.removeEventListener('scroll', handleScroll)
@@ -118,14 +126,29 @@ export default function ServiceContactPopup() {
     }
   }
 
-  // Close on Escape key
+  // Move focus into the dialog, keep Tab inside it, close on Escape, and give focus back after
   useEffect(() => {
     if (!isOpen) return
+    const before = document.activeElement as HTMLElement | null
+    dialogRef.current?.focus({ preventScroll: true })
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose()
+      if (e.key === 'Escape') return handleClose()
+      if (e.key !== 'Tab' || !dialogRef.current) return
+      const items = [...dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea')]
+      const first = items[0]
+      const last = items[items.length - 1]
+      const at = document.activeElement
+      if (e.shiftKey && (at === first || at === dialogRef.current)) { e.preventDefault(); last?.focus() }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first?.focus() }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = overflow
+      before?.focus?.({ preventScroll: true })
+    }
   }, [isOpen])
 
   const handleSubmit = async (e: FormEvent) => {
@@ -133,16 +156,16 @@ export default function ServiceContactPopup() {
     setError(null)
 
     if (!form.name.trim()) {
-      return setError('Please enter your name.')
+      return fail('popup-name', 'Please enter your name.')
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      return setError('Please enter a valid email address.')
+      return fail('popup-email', 'Please enter a valid email address.')
     }
     if (!form.phone.trim()) {
-      return setError('Please enter your phone or WhatsApp number.')
+      return fail('popup-phone', 'Please enter your phone or WhatsApp number.')
     }
     if (form.phone.replace(/\D/g, '').length < 7) {
-      return setError('Please enter a valid phone or WhatsApp number (with area/country code).')
+      return fail('popup-phone', 'Please enter a valid phone or WhatsApp number (with area/country code).')
     }
 
     setIsSubmitting(true)
@@ -171,7 +194,7 @@ export default function ServiceContactPopup() {
       }
     } catch (err) {
       console.error('Failed to submit popup contact enquiry', err)
-      setError(`Failed to send. Please WhatsApp us or email ${CONTACT.email} directly.`)
+      setError({ text: `Something went wrong sending this. Please email ${CONTACT.email} directly.` })
     } finally {
       setIsSubmitting(false)
     }
@@ -180,7 +203,7 @@ export default function ServiceContactPopup() {
   if (!isServicePage || !isOpen) return null
 
   const whatsappMessage = encodeURIComponent(
-    `Hi The Kada team, I was reviewing your ${serviceConfig?.eyebrowLabel ?? 'services'} on the website and would like to discuss a project.`
+    `Hi KadaVerse, I’d like to discuss a project (${serviceConfig?.eyebrowLabel ?? 'services'}).`
   )
 
   return (
@@ -207,230 +230,70 @@ export default function ServiceContactPopup() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-slate-100/80"
+          ref={dialogRef}
+          tabIndex={-1}
+          data-lenis-prevent
+          className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[16px] border border-[var(--kv-line)] bg-white shadow-2xl !outline-none"
         >
-          {/* Header Brand Accent Bar */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500" />
-
           {/* Close button */}
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close contact popup"
-            className="absolute right-3.5 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition"
+            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-[6px] text-slate-500 transition-colors hover:bg-[var(--kv-band)] hover:text-[var(--kv-ink)]"
           >
             <X className="h-5 w-5" />
           </button>
 
           <div className="p-6 sm:p-7">
             {isSuccess ? (
-              /* Success View */
               <div className="py-6 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-8 w-8" />
-                </div>
-                <h3 className="mt-4 text-2xl font-bold text-[var(--kv-ink)]">
-                  Thank you, {form.name}!
-                </h3>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600 leading-relaxed">
-                  We’ve received your enquiry. Our team will review your project and reply within one working day.
-                </p>
-
-                <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-                  <a
-                    href={`https://wa.me/${CONTACT.whatsapp}?text=${whatsappMessage}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm"
-                  >
-                    <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-                  >
-                    Done
-                  </button>
-                </div>
+                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+                <h2 id="service-contact-popup-title" className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Thanks — we’ve got it</h2>
+                <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-slate-600">We reply within one working day with questions, a call slot or a first estimate.</p>
+                <button type="button" onClick={handleClose} className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[var(--kv-ink)] px-5 text-[15px] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white">Close</button>
               </div>
             ) : (
-              /* Form View */
-              <>
-                <div className="pr-6">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    {serviceConfig ? serviceConfig.eyebrowLabel : 'Let’s Build Something Great'}
-                  </div>
+              <FieldErrorContext.Provider value={error}>
+                <h2 id="service-contact-popup-title" className="pr-10 text-2xl font-semibold leading-tight tracking-[-0.02em] text-[var(--kv-ink)]">
+                  {serviceConfig && SERVICE_SHORT[slug] ? `Have ${/^[aeiou]/i.test(SERVICE_SHORT[slug]) ? 'an' : 'a'} ${SERVICE_SHORT[slug]} project in mind?` : 'Have a project in mind?'}
+                </h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">Tell us what you need. We reply within one working day.</p>
 
-                  <h2
-                    id="service-contact-popup-title"
-                    className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight text-[var(--kv-ink)]"
-                  >
-                    {serviceConfig && SERVICE_SHORT[slug]
-                      ? `Have a ${SERVICE_SHORT[slug]} project in mind?`
-                      : 'Have a project in mind?'}
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                    Tell us what you need. A senior engineer reads it and replies within one working day with a free estimate.
+                {error && !error.id && (
+                  <p role="alert" className="mt-4 flex items-start gap-2 rounded-[6px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error.text}
                   </p>
-                </div>
-
-                {error && (
-                  <div
-                    role="alert"
-                    className="mt-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs sm:text-sm text-red-700"
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{error}</span>
-                  </div>
                 )}
 
-                <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="popup-name"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
-                      >
-                        Your Name <span className="text-blue-600">*</span>
-                      </label>
-                      <input
-                        id="popup-name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Your full name"
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-[var(--kv-ink)] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="popup-email"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
-                      >
-                        Email Address <span className="text-blue-600">*</span>
-                      </label>
-                      <input
-                        id="popup-email"
-                        type="email"
-                        required
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@company.com"
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-[var(--kv-ink)] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
-                      />
-                    </div>
+                <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <Field label="Your name *" htmlFor="popup-name">
+                    <input id="popup-name" className={INPUT} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your full name" />
+                  </Field>
+                  <Field label="Email *" htmlFor="popup-email">
+                    <input id="popup-email" type="email" className={INPUT} autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" />
+                  </Field>
+                  <Field label="Phone / WhatsApp *" htmlFor="popup-phone">
+                    <input id="popup-phone" type="tel" inputMode="tel" className={INPUT} autoComplete="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="With country code" />
+                  </Field>
+                  <Field label="What do you need?" htmlFor="popup-need">
+                    <select id="popup-need" className={INPUT} value={currentNeed} onChange={(e) => setSelectedNeed(e.target.value)}>
+                      {SERVICE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                  </Field>
+                  <div className="sm:col-span-2">
+                    <Field label="Tell us about it (optional)" htmlFor="popup-message">
+                      <textarea id="popup-message" rows={2} className={INPUT} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="What should it do, and who is it for?" />
+                    </Field>
                   </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="popup-phone"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
-                      >
-                        Phone / WhatsApp <span className="text-blue-600">*</span>
-                      </label>
-                      <input
-                        id="popup-phone"
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="+91 94964 91654"
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-[var(--kv-ink)] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="popup-need"
-                        className="block text-xs font-semibold text-slate-700 mb-1"
-                      >
-                        Service Needed
-                      </label>
-                      <select
-                        id="popup-need"
-                        value={currentNeed}
-                        onChange={(e) => setSelectedNeed(e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-[var(--kv-ink)] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
-                      >
-                        {SERVICE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="popup-message"
-                      className="block text-xs font-semibold text-slate-700 mb-1"
-                    >
-                      Project Details / Notes <span className="text-slate-400 font-normal">(optional)</span>
-                    </label>
-                    <textarea
-                      id="popup-message"
-                      rows={3}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Briefly tell us what you'd like to build, your goals, or any questions..."
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-[var(--kv-ink)] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15 resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-2.5 px-4 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:bg-blue-800 transition disabled:opacity-60 cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Sending enquiry…
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4" />
-                        Request Free Consultation & Estimate
-                      </>
-                    )}
+                  <button type="submit" disabled={isSubmitting} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[6px] bg-blue-600 px-6 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
+                    {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>Get a free estimate <ArrowRight className="h-4 w-4" /></>}
                   </button>
                 </form>
-
-                {/* Direct Contact Alternatives */}
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <p className="text-center text-xs text-slate-400 mb-2.5">
-                    Prefer talking directly? Reach us anytime:
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2">
-                    <a
-                      href={`https://wa.me/${CONTACT.whatsapp}?text=${whatsappMessage}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-600 transition"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-emerald-600" /> WhatsApp
-                    </a>
-                    <a
-                      href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-blue-500 hover:text-blue-600 transition"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-blue-600" /> {CONTACT.phone}
-                    </a>
-                    <a
-                      href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Service Enquiry: ${currentNeed}`)}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-slate-400 transition"
-                    >
-                      <Mail className="h-3.5 w-3.5 text-slate-500" /> Email
-                    </a>
-                  </div>
-                </div>
-              </>
+                <p className="mt-4 text-center text-sm text-slate-600">
+                  Prefer to talk? <a href={`https://wa.me/${CONTACT.whatsapp}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
+                </p>
+              </FieldErrorContext.Provider>
             )}
           </div>
         </motion.div>

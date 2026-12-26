@@ -5,6 +5,7 @@ import Seo from '../components/Seo'
 import { breadcrumbLd } from '../lib/schema'
 import { caseStudies } from '../data/caseStudies'
 import { productPages } from '../data/productPages'
+import { live } from '../data/liveLinks'
 import { WORK, WORK_CATEGORIES, type WorkCategory, type WorkItem } from '../data/work'
 import { PageIntro, Band, SplitFeature, DarkCTA, FadeIn } from '../components/site/kit'
 import { SiteShot, WorkShot, workShowcaseShade } from '../components/site/media'
@@ -16,15 +17,19 @@ const pointsFor = (slug: string) =>
   (caseStudies[slug]?.features ?? productPages[slug]?.features ?? []).map((f) => f.title)
 
 const BLURBS: Record<WorkCategory, string> = {
-  'Client software': 'Systems built for clients, with real back ends and people using them daily.',
+  'Client software': 'Systems built for clients, each with its own back end and admin.',
   'Kada platform': 'Products we build and run ourselves.',
   Products: 'Apps, games and tools from our team.',
   Websites: 'Business and brand websites for clients.',
 }
 
+/** Column counts that avoid one lonely card on the last row. */
+const GRID: Record<number, string> = { 4: 'lg:grid-cols-2', 7: 'lg:grid-cols-4' }
+
 function WorkCard({ item, i }: { item: WorkItem; i: number }) {
   const caseStudy = hasCaseStudy(item.slug) ? `/work/${item.slug}` : undefined
-  const primary = caseStudy ?? item.productPage ?? item.liveUrl
+  const liveUrl = live(item.liveUrl)
+  const primary = caseStudy ?? item.productPage ?? liveUrl
   const visual = <WorkShot item={{ ...item, points: pointsFor(item.slug) }} className="aspect-[4/3]" />
   const linkCls = 'inline-flex min-h-[44px] items-center gap-1 hover:text-blue-600'
   return (
@@ -35,16 +40,16 @@ function WorkCard({ item, i }: { item: WorkItem; i: number }) {
         ) : primary ? (
           <a href={primary} target="_blank" rel="noopener noreferrer" aria-label={item.name} className="block rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">{visual}</a>
         ) : visual}
-        <p className="mt-5 truncate text-[13px] font-medium text-slate-500">{item.client ?? item.industry} · {item.type}</p>
+        <p className="mt-5 text-[13px] font-medium text-slate-500">{item.client ?? item.industry} · {item.type}</p>
         <h3 className="mt-1 flex items-center gap-2 text-lg font-semibold text-[var(--kv-ink)]">
           {item.logo && <img src={item.logo} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 shrink-0 rounded-[6px] object-cover" />}
           {item.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{item.description}</p>
         <div className="mt-auto flex flex-wrap gap-x-5 pt-1 text-sm font-semibold text-[var(--kv-ink)]">
           {caseStudy && <Link to={caseStudy} className={linkCls}>Case study <ArrowRight className="h-4 w-4" /></Link>}
           {item.productPage && <Link to={item.productPage} className={linkCls}>Product <ArrowRight className="h-4 w-4" /></Link>}
-          {item.liveUrl && <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls} text-slate-500`}>Live site <ArrowUpRight className="h-4 w-4" /></a>}
+          {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls} text-slate-500`}>Live site <ArrowUpRight className="h-4 w-4" /></a>}
         </div>
       </article>
     </FadeIn>
@@ -60,7 +65,7 @@ export default function Work() {
     <main className="bg-[var(--kv-canvas)]">
       <Seo
         title="Our Work — Client Projects, Products & Websites"
-        description="Client software, websites and products built by KadaVerse — construction task management, catering quotations, event platforms, the Kada ordering and POS apps, and more."
+        description="Client software, websites and our own products: construction management, catering quotes, event platforms, food ordering and restaurant POS."
         path="/work"
         jsonLd={breadcrumbLd([
           { name: 'Home', path: '/' },
@@ -117,7 +122,7 @@ export default function Work() {
                 <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)] sm:text-[1.75rem]">{cat} <span className="text-slate-400">{items.length}</span></h2>
                 <p className="text-[15px] text-slate-600">{BLURBS[cat]}</p>
               </div>
-              <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={`grid gap-x-6 gap-y-12 sm:grid-cols-2 ${GRID[items.length] ?? 'lg:grid-cols-3'}`}>
                 {items.map((item, i) => <WorkCard key={item.slug} item={item} i={i} />)}
               </div>
             </div>

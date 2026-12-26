@@ -1,4 +1,5 @@
 import { puzlume } from './puzlume'
+import { live } from './liveLinks'
 /**
  * Copy for the client-facing (agency) side of the site: home, services, about.
  *
@@ -34,7 +35,7 @@ export const SERVICES: ServiceSummary[] = [
   {
     slug: 'saas-development',
     title: 'SaaS products',
-    outcome: 'Take an idea to a paid, multi-tenant product with subscriptions built in.',
+    outcome: 'Take an idea to a paid product, with accounts and subscriptions built in.',
     deliverables: ['MVP scoping and build', 'Plans, billing & invoices', 'Admin and analytics'],
     icon: 'saas',
   },
@@ -98,7 +99,7 @@ export const PROVEN_CAPABILITIES = [
 export const FEATURED_WORK = ['task-pilot', 'raman-caterings', 'the-kada', 'nexstep-europe']
 
 export const WHY_US = [
-  { title: 'We run what we build', desc: 'Our own delivery, POS, stays and rider apps are live, so every choice we make for you is already tested with real customers.' },
+  { title: 'We run what we build', desc: 'Our own delivery, POS, stays and rider apps are live, so the advice you get comes from running software, not only building it.' },
   { title: 'One team, start to finish', desc: 'Design, engineering, launch and marketing in one room. You talk to the people building it.' },
   { title: 'A fixed quote up front', desc: 'Written scope, milestones and price before you pay. If the scope changes, the quote changes in writing first.' },
   { title: 'You own everything', desc: 'Code, designs, store accounts, cloud and data are yours from day one. No lock-in.' },
@@ -182,10 +183,19 @@ export const PRODUCTS: ProductLink[] = [
   { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
 
+const chat = (text: string) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`
+
+/** Used on product pages too, while the sign-up sites are offline. */
+export const PARTNER_CHAT = {
+  restaurant: chat('Hi, I’d like to list my restaurant on Kada.'),
+  property: chat('Hi, I’d like to list my property on Kada Stay.'),
+  rider: chat('Hi, I’d like to ride with Kada.'),
+}
+
 export const PARTNER_LINKS = [
-  { name: 'List your restaurant', desc: 'POS, QR ordering & delivery', href: 'https://order.thekada.in/add-restaurant' },
-  { name: 'List your property', desc: 'Hotels, homestays & hostels', href: 'https://host.thekada.in/register' },
-  { name: 'Ride with Kada', desc: 'Flexible delivery earnings', href: 'https://partner.thekada.in/join' },
+  { name: 'List your restaurant', desc: 'POS, QR ordering & delivery', href: live('https://order.thekada.in/add-restaurant') ?? PARTNER_CHAT.restaurant },
+  { name: 'List your property', desc: 'Hotels, homestays & hostels', href: live('https://host.thekada.in/register') ?? PARTNER_CHAT.property },
+  { name: 'Ride with Kada', desc: 'Flexible delivery earnings', href: live('https://partner.thekada.in/join') ?? PARTNER_CHAT.rider },
 ]
 
 /** Real screenshots from our shipped products (public/shots). */

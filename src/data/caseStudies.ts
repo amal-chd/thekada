@@ -34,11 +34,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'Mobile apps · Web ordering · Operations',
     color: '#2563EB',
     challenge: 'Local restaurants needed a delivery and dining platform with terms they could read, and customers in smaller Kerala towns needed one app for ordering, booking a table and finding a stay.',
-    objective: 'Build the customer app, the ordering website, the rider app and the operations behind them — so an order can go from menu to doorstep with every step visible.',
-    solution: 'A customer app and website for delivery, table booking, stays and monthly mess plans, wired to a rider app with live tracking, server-verified Razorpay payments and an AI support assistant.',
+    objective: 'A customer app, an ordering website, a rider app and the operations behind them, so every order is visible from menu to doorstep.',
+    solution: 'A customer app and website for delivery, table booking and stays, wired to a rider app with live tracking, server-verified Razorpay payments and an AI support assistant.',
     features: [
-      { title: 'Customer app — iOS & Android', description: 'Delivery, dining and table booking, Kada Stay and Mess subscriptions in one app, live on the App Store and Google Play.' },
-      { title: 'Web ordering at order.thekada.in', description: 'Browse restaurants by area, open menus, build a cart and check out from any browser.' },
+      { title: 'Customer app — iOS & Android', description: 'Food delivery, table booking and Kada Stay in one app.' },
+      { title: 'Web ordering', description: 'Browse restaurants by area, open menus, build a cart and check out from any browser.' },
       { title: 'Live tracking & rider chat', description: 'The customer follows the rider on a map and can message them directly until the handover.' },
       { title: 'Server-verified payments', description: 'Razorpay checkout with prices and fees recalculated on the server, so an order is only confirmed once the payment is.' },
       { title: 'AI discovery & Kada Assist', description: 'Ask for food in plain words, and get help from an AI support assistant that hands over to the team when it needs to.' },
@@ -56,8 +56,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'SaaS · Restaurant POS & operations',
     color: '#FF6B2B',
     challenge: 'Restaurants ran on paper KOTs, a separate billing machine and a notebook for stock — and none of it talked to their delivery orders.',
-    objective: 'Give an outlet one app for the counter, the kitchen and the back office, connected to The Kada for online orders.',
-    solution: 'A cloud POS with GST billing, QR table ordering, a kitchen display, recipe-level stock, staff and reports — an app live on the App Store and Google Play, plus a web dashboard.',
+    objective: 'One app for the counter, the kitchen and the back office, connected to The Kada for online orders.',
+    solution: 'A cloud POS with GST billing, QR table ordering, a kitchen display, recipe-level stock, staff and reports, as a mobile app with a web dashboard.',
     features: [
       { title: 'POS & GST billing', description: 'Fast counter billing with GST and discounts, with KOTs sent to the kitchen as the order is placed.' },
       { title: 'QR menu & table ordering', description: 'Guests order from their table on their own phone; the order lands on the POS and in the kitchen.' },
@@ -79,7 +79,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'Marketplace · Host app · Guest services',
     color: '#247CFF',
     challenge: 'Smaller hotels, homestays and hostels depended on aggregators for bookings, then ran the stay itself on phone calls, paper registers and WhatsApp groups.',
-    objective: 'Give properties one system for both sides of a stay — direct bookings with verified payment, and the day-to-day running of rooms, guests and staff.',
+    objective: 'One system for both sides of a stay: direct bookings with verified payment, and the daily running of rooms, guests and staff.',
     solution: 'Stays inside The Kada app for guests, and a host app for properties: front desk and walk-ins, rooms and housekeeping, a hostel & PG manager for beds and rent, guest chat and QR room service.',
     features: [
       { title: 'Listings & direct bookings', description: 'Hosts publish rooms, rates and availability; a booking is confirmed only once payment is verified on the server.' },
@@ -100,7 +100,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'SaaS · Online storefronts',
     color: '#F59E0B',
     challenge: 'Small sellers took orders in WhatsApp chats and Instagram DMs, with no catalogue link to share and no record of who ordered what.',
-    objective: 'Let a seller launch a branded store in minutes and run every order — wherever it came from — from one dashboard, on a flat plan with no order commission.',
+    objective: 'A branded store a seller can launch in minutes, with every order in one dashboard, on a flat plan with no order commission.',
     solution: 'A storefront builder with templates and custom domains, and a seller dashboard for products, orders, customers, coupons, reviews, shipping and analytics.',
     features: [
       { title: 'Storefront templates', description: 'Pick a template, add your brand and products, and preview the store before it goes live.' },
@@ -124,7 +124,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'Client project · Web dashboard + mobile app',
     color: '#0D9488',
     challenge: 'A construction firm was running sites, crews and paperwork across WhatsApp groups and spreadsheets — nobody could say with confidence who owned a task, who was on site, or what had been spent.',
-    objective: 'Build one system for the office and the field: a company website, a web dashboard for management, and a mobile app for site teams, all on one backend.',
+    objective: 'One system for the office and the field: a company website, a web dashboard for managers and a mobile app for site teams.',
     solution: 'Task Pilot — a construction task management system with projects, tasks, attendance, site diaries, documents, leave, salary and expenses, plus live team chat and push notifications. Managers work on the web; crews use the Flutter app on site.',
     features: [
       { title: 'Projects & tasks', description: 'Projects broken into tasks with owners, due dates, subtasks and per-member progress.' },
@@ -190,7 +190,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     type: 'Client project · Event platform',
     color: '#B91C1C',
     challenge: 'A college IT fest handled registrations, payments, check-in and results on paper and spreadsheets, with queues at every desk.',
-    objective: 'One themed event site where participants register, pay and get a pass — and organisers check people in and publish results from their phones.',
+    objective: 'One event site where participants register, pay and get a pass, and organisers check people in and publish results from their phones.',
     solution: 'An event platform with registration and payment tracking, QR passes scanned at the door, attendance per event, a live schedule, results and champions pages, PDF exports and certificates.',
     features: [
       { title: 'Registration & payments', description: 'Participants register for events and their payment status is tracked by organisers.' },

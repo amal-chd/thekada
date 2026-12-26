@@ -1,4 +1,4 @@
-import { ClipboardCheck, FileSignature, Store, BadgeIndianRupee, Rocket, Smartphone } from 'lucide-react'
+import { ClipboardCheck, FileSignature, Store, BadgeIndianRupee, Rocket } from 'lucide-react'
 import Seo from '../components/Seo'
 import { PageIntro, Band, SectionHead, CardGrid, FaqList, DarkCTA } from '../components/site/kit'
 import { PartnerApplicationForm, PARTNER_PRODUCTS } from '../components/site/ApplicationForms'
@@ -13,7 +13,7 @@ import { PartnerApplicationForm, PARTNER_PRODUCTS } from '../components/site/App
 const STEPS = [
   { title: 'Apply', desc: 'Tell us who you are and the area you know. Our partnerships team calls you.', icon: <ClipboardCheck /> },
   { title: 'Sign the agreement', desc: 'Approved partners get the Kada Verse app, accept the partner agreement in it, and can add their own field agents.', icon: <FileSignature /> },
-  { title: 'Register businesses', desc: 'Register a restaurant, stay or kitchen in the app. It is protected for you for 60 days while you onboard them.', icon: <Store /> },
+  { title: 'Register businesses', desc: 'Register a restaurant or stay in the app. It is protected for you for 60 days while you onboard them.', icon: <Store /> },
   { title: 'Earn', desc: 'Commission accrues when the business goes live, and is paid once it has stayed live for 90 days, less TDS.', icon: <BadgeIndianRupee /> },
 ]
 
@@ -39,13 +39,13 @@ export default function BecomePartner() {
     <main className="bg-[var(--kv-canvas)]">
       <Seo
         title="Become a Kada Partner"
-        description="Introduce restaurants and stays in your area to Kada's products and earn a commission on each one that goes live. Apply to the Kada partner programme."
+        description="Introduce restaurants and stays in your area to Kada’s products and earn a commission on each one that goes live. No fee to apply."
         path="/become-a-partner"
       />
       <PageIntro
         eyebrow="Partner programme"
         title={<>Sell Kada <span className="text-blue-600">in your town</span></>}
-        subtitle="Introduce local restaurants, stays and kitchens to Kada’s products, onboard them from the Kada Verse app, and earn on every business that goes live."
+        subtitle="Introduce local restaurants and stays to Kada’s products, onboard them from the Kada Verse app, and earn on every business that goes live."
         actions={[{ label: 'Apply now', to: '/become-a-partner#apply' }]}
       />
       <Band tone="canvas">
@@ -61,7 +61,7 @@ export default function BecomePartner() {
               const logo = PRODUCT_LOGOS[key]
               return {
                 title: name,
-                desc: rest ? rest.replace(/\)$/, '') : undefined,
+                desc: rest ? rest.charAt(0).toUpperCase() + rest.slice(1).replace(/\)$/, '') : undefined,
                 icon: logo ? <img src={logo} alt="" width={40} height={40} className="rounded-[8px]" /> : <Store />,
               }
             }),
@@ -80,7 +80,7 @@ export default function BecomePartner() {
       </Band>
       <DarkCTA
         title={<>Run your partner business <span className="text-blue-400">from your phone</span></>}
-        subtitle={<><Smartphone className="mr-1 inline h-4 w-4" /> Leads, onboarding, referrals and earnings — all in the Kada Verse app once you are approved.</>}
+        subtitle="Leads, onboarding, referrals and earnings — all in the Kada Verse app once you are approved."
         primary={{ label: 'Apply now', to: '/become-a-partner#apply' }}
         secondary={{ label: 'Talk to us', to: '/contact' }}
       />

@@ -1,8 +1,10 @@
 import { useParams, Navigate, Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
+import { live } from '../data/liveLinks'
 import Seo, { SITE_URL } from '../components/Seo'
 import { breadcrumbLd } from '../lib/schema'
+import { metaDescription } from '../lib/seoText'
 import { PageIntro, Band, Container, Eyebrow, SectionTitle, CardGrid, DarkCTA, FadeIn, SectionHead } from '../components/site/kit'
 import { ProductShot, SiteShot, WebShot, workShowcaseShade } from '../components/site/media'
 
@@ -16,6 +18,9 @@ export default function CaseStudy() {
     .filter((c) => c.slug !== slug)
     .sort((a, b) => Number(!!b.client) - Number(!!a.client))
     .slice(0, 3)
+  const liveUrl = live(study.liveUrl)
+  const kind = study.type.replace(/^(Client project|Product) · /, '')
+  const seoTitle = `${study.name} case study: ${kind}`
   const host = (study.liveUrl ?? '').replace(/^https?:\/\//, '').replace(/\/$/, '')
   const heroShot = study.shots?.web?.[0]
     ? <SiteShot web={study.shots.web[0]} mobile={study.shots.mobile} url={host} alt={`${study.name} — real screenshot`} shade={workShowcaseShade(study.slug)} className="aspect-square sm:aspect-[16/9]" />
@@ -25,15 +30,15 @@ export default function CaseStudy() {
   return (
     <main className="bg-[var(--kv-canvas)]">
       <Seo
-        title={`${study.name} — ${study.type} Case Study`}
-        description={study.objective}
+        title={seoTitle}
+        description={metaDescription(study.objective)}
         type="article"
         path={`/work/${study.slug}`}
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Article',
-            headline: `${study.name} — ${study.type} Case Study`,
+            headline: seoTitle,
             description: study.objective,
             publisher: { '@type': 'Organization', name: 'KadaVerse', url: SITE_URL },
           },
@@ -50,7 +55,7 @@ export default function CaseStudy() {
         subtitle={study.objective}
         actions={[
           { label: 'Start a similar project', to: '/start-project' },
-          ...(study.liveUrl ? [{ label: 'Visit live site', to: study.liveUrl }] : study.productLink ? [{ label: 'View the product', to: study.productLink }] : []),
+          ...(liveUrl ? [{ label: 'Visit live site', to: liveUrl }] : study.productLink ? [{ label: 'View the product', to: study.productLink }] : [{ label: 'All our work', to: '/work' }]),
         ]}
       >
         <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
@@ -63,7 +68,7 @@ export default function CaseStudy() {
         <Container className="grid grid-cols-1 divide-y divide-[var(--kv-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             { k: study.client ? 'Client' : 'Industry', v: study.client ?? study.industry },
-            { k: 'What we built', v: study.type.replace(/^Client project · /, '') },
+            { k: 'What we built', v: kind },
             { k: 'Stack', v: study.technology.slice(0, 3).join(' · ') },
           ].map((f) => (
             <div key={f.k} className="py-6 sm:px-6 first:sm:pl-0">
@@ -101,7 +106,7 @@ export default function CaseStudy() {
             ))}
             {study.productLink && (
               <Link to={study.productLink} className="group flex flex-col justify-center border border-[var(--kv-line)] bg-[var(--kv-band)] p-8">
-                <p className="font-serif-display text-3xl text-[var(--kv-ink)]">See {study.name} as a product</p>
+                <p className="text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">See {study.name} as a product</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">Product page <ArrowRight className="h-4 w-4" /></span>
               </Link>
             )}
@@ -118,7 +123,7 @@ export default function CaseStudy() {
         <Band tone="canvas">
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
             <SectionTitle>More of our work</SectionTitle>
-            <Link to="/work" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline sm:text-[var(--kv-ink)] sm:hover:text-blue-600">
+            <Link to="/work" className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-blue-600 sm:self-auto hover:underline sm:text-[var(--kv-ink)] sm:hover:text-blue-600">
               All work <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

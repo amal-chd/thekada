@@ -5,7 +5,7 @@ import { SHOTS, WHY_US } from '../data/agency'
 
 const STORY = [
   { year: '2023', text: 'Founded in Kannur, Kerala' },
-  { year: '2024', text: 'Kada Dine and Kada Ledger launch' },
+  { year: '2024', text: 'First versions of Kada Dine and Kada Ledger' },
   { year: '2024', text: 'Client software practice opens' },
   { year: '2025', text: 'Sellix and Kada Stay join the lineup' },
 ]

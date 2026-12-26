@@ -3,10 +3,11 @@ import {
   Receipt, QrCode, MonitorSmartphone, Boxes, MessageSquare,
   Zap, Wallet, Truck, BarChart3, ShieldCheck, Building2,
   Users, ShoppingBag, Rocket, Hotel, Briefcase, Bike, MapPin, Gift, Clock,
-  Route, Navigation, CalendarCheck, UtensilsCrossed, ClipboardList, BadgeCheck,
+  Route, Navigation, CalendarCheck, ClipboardList, BadgeCheck,
   HardHat, ListChecks, Paintbrush,
 } from 'lucide-react'
 import type { ProductConfig } from '../components/products/ProductLayout'
+import { PARTNER_CHAT } from './agency'
 
 /**
  * Product copy.
@@ -23,7 +24,7 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/kada-dine-logo.png',
     EyebrowIcon: Utensils, eyebrowLabel: 'Kada Dine · Restaurant POS',
     title: { pre: 'Restaurant POS that just', accent: 'works.' },
-    subtitle: 'A cloud restaurant management system for cafés, QSRs, and food outlets — billing, QR table ordering, kitchen displays, and recipe-level inventory in one fast, reliable place.',
+    subtitle: 'Restaurant software for cafés, QSRs and food outlets: billing, QR table ordering, a kitchen display and recipe-level stock in one place.',
     primaryCta: { label: 'See plans & sign up', href: 'https://kadadine.thekada.in' },
     secondaryCta: { label: 'See our work', to: '/work' },
     appStore: 'https://apps.apple.com/in/app/kada-dine-pos-qr/id6761130503',
@@ -55,9 +56,9 @@ export const productPages: Record<string, ProductConfig> = {
     ],
     audiencesHeading: 'Built for every kind of food business.',
     audiences: [
-      { Icon: Utensils, label: 'Cafés & bistros', desc: 'Fast table service with QR ordering and tab management.' },
-      { Icon: Zap, label: 'QSR & fast food', desc: 'High-volume counters with rapid billing and token flow.' },
-      { Icon: Store, label: 'Fine-dine restaurants', desc: 'Course-wise KOTs, table maps, and detailed analytics.' },
+      { Icon: Utensils, label: 'Cafés & bistros', desc: 'Table service with QR ordering and open tabs.' },
+      { Icon: Zap, label: 'QSR & fast food', desc: 'Busy counters with quick billing and tokens.' },
+      { Icon: Store, label: 'Fine-dine restaurants', desc: 'Course-wise KOTs, table maps and sales reports.' },
       { Icon: Boxes, label: 'Cloud kitchens', desc: 'Delivery-first kitchens running online orders from one screen.' },
     ],
     pricing: {
@@ -78,16 +79,16 @@ export const productPages: Record<string, ProductConfig> = {
       points: ['Live stock and wastage tracking', 'GST reports for your accountant', 'Your printed menu imported by AI', 'Every outlet on one dashboard'],
     },
     faqs: [
-      { q: 'What is Kada Dine?', a: 'Kada Dine is a cloud restaurant POS and management app for restaurants, cafés, QSRs and food outlets — GST billing, QR table ordering, a kitchen display, tables and reservations, recipe-level stock, staff, loyalty and reports in one system. It is on the App Store and Google Play, with a web dashboard.' },
+      { q: 'What is Kada Dine?', a: 'Kada Dine is a cloud restaurant POS and management app for restaurants, cafés, QSRs and food outlets — GST billing, QR table ordering, a kitchen display, tables and reservations, recipe-level stock, staff, loyalty and reports in one system. It runs as a mobile app, with a web dashboard.' },
       { q: 'Does Kada Dine support GST billing?', a: 'Yes. Invoices carry the CGST/SGST breakdown, items can have their own tax rate, and sales reports are ready to hand to your accountant.' },
       { q: 'Can I bring my existing menu?', a: 'Yes. Take a photo of your printed menu or upload it as a PDF, and Kada Dine drafts the digital menu — items, sections and prices — for you to check before it goes live.' },
-      { q: 'How does the QR table ordering work?', a: 'Guests scan a QR code at their table, browse your digital menu with photos, and place orders directly from their phone — reducing waiter dependency and speeding up table turnaround.' },
+      { q: 'How does the QR table ordering work?', a: 'Guests scan a QR code at their table, browse your digital menu with photos, and place orders directly from their phone. The order goes to the POS and the kitchen.' },
       { q: 'Can I manage multiple branches?', a: 'Yes. Each outlet has its own menu, staff and stock, and the owner sees every outlet from one dashboard.' },
       { q: 'What does Kada Dine cost?', a: 'Kada Dine is sold on monthly or annual plans — Starter at ₹499/month (₹399/month billed annually) and Growth at ₹899/month (₹699/month billed annually), with a custom Enterprise tier for larger groups. Restaurants that prefer it can run on a commission model instead of a subscription. Current plans and signup are on the Kada Dine site.' },
     ],
     faqTitle: 'Everything restaurants ask, answered.',
     faqSubtitle: 'Common questions from restaurants running on Kada Dine.',
-    ctaTitle: 'Upgrade your restaurant POS in a day.',
+    ctaTitle: 'Move your restaurant to one system.',
     ctaSub: 'Billing, QR menus, kitchen displays, and inventory — set up with your menu and your outlets.',
   },
 
@@ -97,8 +98,8 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/kada-stay-logo.png',
     EyebrowIcon: BedDouble, eyebrowLabel: 'Kada Stay · Stays & guest services',
     title: { pre: 'Take bookings. Serve guests.', accent: 'One system.' },
-    subtitle: 'A stays platform for hotels, homestays, hostels and PGs — take direct bookings through The Kada app, then run the property from one host app: front desk, rooms, residents, rent and QR guest services.',
-    primaryCta: { label: 'List your property', href: 'https://host.thekada.in/register' },
+    subtitle: 'Take direct bookings through The Kada app, then run your hotel, homestay, hostel or PG from one host app: front desk, rooms, rent and guest requests.',
+    primaryCta: { label: 'List your property', href: 'https://host.thekada.in/register', fallback: { label: 'List your property', href: PARTNER_CHAT.property } },
     secondaryCta: { label: 'See the case study', to: '/work/kada-stay' },
     stats: [
       { value: 'Direct', label: 'Bookings & guest payments' },
@@ -125,11 +126,11 @@ export const productPages: Record<string, ProductConfig> = {
       { Icon: Building2, title: 'Hostel & PG manager', desc: 'Rooms and beds, residents, notice periods and monthly rent — with dues carried forward and the month’s bills raised in one go.' },
       { Icon: MessageSquare, title: 'Guest chat, payouts & reviews', desc: 'Message guests about their booking, get paid to your verified bank account, and collect reviews after checkout.' },
     ],
-    audiencesHeading: 'Tailored to every hospitality model.',
+    audiencesHeading: 'For every kind of stay.',
     audiences: [
-      { Icon: Hotel, label: 'Boutique hotels', desc: 'Full-service properties elevating guest convenience.' },
-      { Icon: Building2, label: 'Resorts & retreats', desc: 'Eco-resorts, wellness, and leisure properties.' },
-      { Icon: BedDouble, label: 'Homestays & villas', desc: 'Boutique rentals and heritage homestays going digital.' },
+      { Icon: Hotel, label: 'Boutique hotels', desc: 'Room service and requests without the phone calls.' },
+      { Icon: Building2, label: 'Resorts & retreats', desc: 'Eco-resorts, wellness and leisure properties.' },
+      { Icon: BedDouble, label: 'Homestays & villas', desc: 'Direct bookings without an aggregator in between.' },
       { Icon: Users, label: 'Hostels & PGs', desc: 'Monthly residents, beds and rent tracked properly.' },
     ],
     pricing: {
@@ -145,8 +146,8 @@ export const productPages: Record<string, ProductConfig> = {
       footnote: 'Prices are per property and exclude GST. Your plan is managed from the Kada Stay host tools once your property is verified.',
     },
     highlight: {
-      heading: 'A five-star digital experience, on any budget.',
-      text: 'Replace printed directories and front-desk phone tag with instant QR services, and keep the booking, the stay and the payout in one place instead of three.',
+      heading: 'Good service, without the phone tag.',
+      text: 'Guests ask for what they need by scanning a QR code. You keep the booking, the stay and the payout in one place instead of three.',
       points: ['Direct bookings with payment verified up front', 'No printed directories or guest apps', 'Monthly and yearly stays listed alongside nightly rooms', 'Rent, dues and residents for hostels and PGs'],
     },
     faqs: [
@@ -159,8 +160,8 @@ export const productPages: Record<string, ProductConfig> = {
     ],
     faqTitle: 'Property operations, answered.',
     faqSubtitle: 'Common questions from hospitality operators using Kada Stay.',
-    ctaTitle: 'Give guests a five-star digital welcome.',
-    ctaSub: 'List your property, take direct bookings, and replace printed directories with clean QR guest portals.',
+    ctaTitle: 'Bring your property onto Kada Stay.',
+    ctaSub: 'List your property, take direct bookings, and let guests order and ask for help from their own phone.',
   },
 
   // ─────────────────────────── KADA DELIVERY ───────────────────────────
@@ -169,8 +170,8 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/kada-delivery-logo.png',
     EyebrowIcon: Bike, eyebrowLabel: 'Kada Delivery · Rider platform',
     title: { pre: 'The fleet side of', accent: 'every order.' },
-    subtitle: 'The rider app and dispatch engine behind The Kada — zone-based offers, turn-by-turn pickup and drop, verified handover, and earnings a rider can actually check.',
-    primaryCta: { label: 'Apply to ride', href: 'https://partner.thekada.in/join' },
+    subtitle: 'The rider app and dispatch behind The Kada: offers by zone, navigation to pickup and drop, verified handover, and earnings a rider can check.',
+    primaryCta: { label: 'Apply to ride', href: 'https://partner.thekada.in/join', fallback: { label: 'Apply to ride', href: PARTNER_CHAT.rider } },
     secondaryCta: { label: 'See The Kada', to: '/products/the-kada' },
     stats: [
       { value: 'Zone-based', label: 'Offers matched to riders' },
@@ -213,7 +214,7 @@ export const productPages: Record<string, ProductConfig> = {
       { q: 'What is Kada Delivery?', a: 'Kada Delivery is the rider side of The Kada — the app riders use to receive offers, navigate pickups and drops, confirm handover, and track their earnings, together with the dispatch engine that decides who gets each order.' },
       { q: 'How are orders assigned?', a: 'Orders are offered to riders who are online in the order’s service zone, resolved from the rider’s real location. Riders accept or decline, and an unanswered offer moves on to the next rider.' },
       { q: 'How do riders get paid?', a: 'Each completed delivery credits the rider’s earnings ledger. Riders request a payout to their own verified bank account or UPI ID, and cash collected on delivery is reconciled against what they deposit.' },
-      { q: 'Where do I get the rider app?', a: 'The Kada Rider app is being rolled out to approved riders. Apply on the rider site and our team will onboard you and share the app.' },
+      { q: 'Where do I get the rider app?', a: 'The Kada Rider app is being rolled out to approved riders. Apply to ride and our team will onboard you and share the app.' },
       { q: 'What documents does a rider need?', a: 'Identity and address proof, and — for motorised vehicles — driving licence, registration certificate, insurance and PUC. Documents with expiry dates are tracked, and dispatch pauses if a mandatory one lapses.' },
     ],
     faqTitle: 'Riding with Kada, answered.',
@@ -229,13 +230,13 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/sitecommons-logo.svg',
     EyebrowIcon: HardHat, eyebrowLabel: 'SiteCommons · Construction management · Early access',
     title: { pre: 'Every project.', accent: 'One workspace.' },
-    subtitle: 'Tasks with sign-offs, GPS attendance, daily site diaries, BOQ cost control, materials and labour — one app for the office and every site, in place of WhatsApp groups and paper registers.',
+    subtitle: 'Tasks, GPS attendance, site diaries, BOQ costs, materials and labour in one app for the office and every site, in place of WhatsApp groups and registers.',
     primaryCta: { label: 'Book a walkthrough', to: '/contact' },
     secondaryCta: { label: 'See Task Pilot', to: '/work/task-pilot' },
     stats: [
       { value: 'Web + apps', label: 'Dashboard, iOS and Android' },
       { value: '8 roles', label: 'Director to site labour' },
-      { value: '14 days', label: 'Free trial, no card' },
+      { value: 'BOQ', label: 'Imported from Excel' },
       { value: 'Flat', label: 'Team pricing, not per seat' },
     ],
     preview: {
@@ -266,7 +267,7 @@ export const productPages: Record<string, ProductConfig> = {
     ],
     pricing: {
       heading: 'One flat price for the whole team.',
-      subtitle: 'Plans include a set number of team members and projects, so adding a site engineer never costs extra.',
+      subtitle: 'Each plan covers a set number of people and projects, so you can add a site engineer without paying per seat.',
       tiers: [
         { name: 'Starter', monthly: 1499, annual: 1249, note: 'Up to 10 people and 5 projects.', features: ['Tasks & projects', 'GPS attendance', 'Daily site diary', 'Documents & chat'] },
         { name: 'Professional', monthly: 3999, annual: 3333, popular: true, note: 'Up to 40 people and 25 projects.', features: ['Everything in Starter', 'Materials & labour', 'Inspections', 'Expenses & leave', 'Reports'] },
@@ -275,11 +276,11 @@ export const productPages: Record<string, ProductConfig> = {
       ],
       ctaLabel: 'Ask about early access',
       ctaHref: '/contact',
-      footnote: 'Every plan starts with a 14-day free trial, no card needed. Prices are per organisation, not per user.',
+      footnote: 'Prices are per organisation, not per user. SiteCommons is in early access; we confirm your plan and start date on the walkthrough.',
     },
     highlight: {
       heading: 'Built on a system already running on real sites.',
-      text: 'SiteCommons grew out of Task Pilot, the construction system we built for Kurickal Developers. Field teams wanted something simple on a phone; the office wanted proof. SiteCommons gives both, for any builder.',
+      text: 'SiteCommons grew out of Task Pilot, the construction system we built for Kurickal Developers. It takes the same idea, one record of who did what on site, and makes it available to any builder.',
       points: ['Work closes only after sign-off', 'Attendance verified at the site', 'A diary for every site, every day', 'Costs tracked against the BOQ'],
     },
     faqs: [
@@ -288,7 +289,7 @@ export const productPages: Record<string, ProductConfig> = {
       { q: 'How does GPS attendance stop fake check-ins?', a: 'When someone checks in or out, the phone records its location at that moment and SiteCommons checks it is inside the site’s geofence. Location is never tracked continuously.' },
       { q: 'Can we bring our BOQ and staff lists?', a: 'Yes. BOQ line items import from Excel, and team members join by email invite.' },
       { q: 'Why flat pricing instead of per user?', a: 'Per-seat pricing stops firms adding foremen and supervisors. Each plan includes a set team size for one price.' },
-      { q: 'Is there a free trial?', a: 'Every plan starts with a 14-day free trial with full access and no card. SiteCommons is in early access; book a walkthrough and we will set you up.' },
+      { q: 'Is it available now?', a: 'SiteCommons is in early access. Book a walkthrough and we will show it to you, then agree a plan and a start date.' },
     ],
     faqTitle: 'SiteCommons, answered.',
     faqSubtitle: 'What builders ask before moving their sites over.',
@@ -302,7 +303,7 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/sellix-logo.png',
     EyebrowIcon: Store, eyebrowLabel: 'Sellix · Online storefronts',
     title: { pre: 'Your shop,', accent: 'online in minutes.' },
-    subtitle: 'Launch a branded online store in minutes, share it on WhatsApp and Instagram, and run every order — from the store, WhatsApp or the counter — in one dashboard. Flat plan, no order commission.',
+    subtitle: 'Launch a branded online store, share it on WhatsApp and Instagram, and run every order from one dashboard. A flat plan, with no commission on orders.',
     primaryCta: { label: 'Create your store', href: 'https://sellix.thekada.in' },
     secondaryCta: { label: 'See the case study', to: '/work/sellix' },
     stats: [
@@ -334,7 +335,7 @@ export const productPages: Record<string, ProductConfig> = {
     audiences: [
       { Icon: ShoppingBag, label: 'Boutiques & apparel', desc: 'Showcase collections and take orders online.' },
       { Icon: Store, label: 'Grocery & kirana', desc: 'A catalogue link regulars can order from.' },
-      { Icon: Boxes, label: 'Home & décor', desc: 'Rich product catalogs that sell on WhatsApp.' },
+      { Icon: Boxes, label: 'Home & décor', desc: 'Product catalogues you can share on WhatsApp.' },
       { Icon: Rocket, label: 'D2C brands', desc: 'Launch fast and keep your margins.' },
     ],
     highlight: {
@@ -360,7 +361,7 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/kada-ledger-logo.svg',
     EyebrowIcon: BookText, eyebrowLabel: 'Kada Ledger · Early access',
     title: { pre: 'The digital khata for', accent: 'your shop.' },
-    subtitle: 'Replace the paper khata with a digital credit book — record udhaar, see who owes what, share a balance on WhatsApp in one tap, and back your books up to Google Drive. Now in early access.',
+    subtitle: 'Replace the paper khata: record udhaar, see who owes what, send a balance on WhatsApp in one tap and back up to Google Drive. Now in early access.',
     primaryCta: { label: 'Join early access', to: '/contact' },
     secondaryCta: { label: 'See our work', to: '/work' },
     stats: [
@@ -388,7 +389,7 @@ export const productPages: Record<string, ProductConfig> = {
       { Icon: BarChart3, title: 'Reports & analytics', desc: 'See dues and collections over time, and export reports as PDF.' },
       { Icon: ShieldCheck, title: 'Backup & export', desc: 'Back your books up to your own Google Drive, and export or import your data.' },
     ],
-    audiencesHeading: 'Made for credit-based businesses.',
+    audiencesHeading: 'Made for shops that sell on credit.',
     audiences: [
       { Icon: Store, label: 'Kirana & general stores', desc: 'Track daily customer credit with zero paper.' },
       { Icon: Truck, label: 'Wholesalers & distributors', desc: 'Manage large ledgers and recurring dues.' },
@@ -398,7 +399,7 @@ export const productPages: Record<string, ProductConfig> = {
     highlight: {
       heading: 'Know who owes what, at a glance.',
       text: 'Kada Ledger is in early access with a first group of merchants. It covers the everyday khata — credit, payments, balances and reminders — and grows with the shops using it.',
-      points: ['Real-time clarity on who owes what', 'Balance messages on WhatsApp in one tap', 'PDF statements and reports', 'Backup to your own Google Drive'],
+      points: ['Every balance up to date', 'Balance messages on WhatsApp in one tap', 'PDF statements and reports', 'Backup to your own Google Drive'],
     },
     faqs: [
       { q: 'What is Kada Ledger?', a: 'Kada Ledger is a digital khata for shops and small businesses: record credit and payments, see every customer’s balance, send balances on WhatsApp and keep reports — instead of a paper book.' },
@@ -406,7 +407,7 @@ export const productPages: Record<string, ProductConfig> = {
       { q: 'Is my data safe if I lose my phone?', a: 'Your records are stored in the cloud, not just on the phone, and you can back them up to your own Google Drive or export them.' },
       { q: 'Can I send reminders on WhatsApp?', a: 'Yes. One tap opens WhatsApp with the customer’s balance already written, ready to send.' },
     ],
-    faqTitle: 'Questions from local entrepreneurs.',
+    faqTitle: 'Questions shop owners ask.',
     faqSubtitle: 'What merchants ask before moving their khata to Kada Ledger.',
     ctaTitle: 'Run your business credit with clarity.',
     ctaSub: 'Track credit, see every balance, and follow up on dues — join the early-access group.',
@@ -418,8 +419,8 @@ export const productPages: Record<string, ProductConfig> = {
     logoSrc: '/products/the-kada-logo.png',
     EyebrowIcon: Bike, eyebrowLabel: 'The Kada · Delivery, dining & stays',
     title: { pre: 'Order, dine and stay —', accent: 'one app.' },
-    subtitle: 'The Kada connects people with local restaurants, cafés and stays — order food with live tracking, book a table, find a room or a monthly mess plan, from the app or order.thekada.in.',
-    primaryCta: { label: 'Order on the web', href: 'https://order.thekada.in' },
+    subtitle: 'Order from local restaurants with live tracking, book a table, or find a room for a night or a month. All in one app.',
+    primaryCta: { label: 'Order on the web', href: 'https://order.thekada.in', fallback: { label: 'Get the Android app', href: 'https://play.google.com/store/apps/details?id=com.thekada.app' } },
     secondaryCta: { label: 'See the case study', to: '/work/the-kada' },
     appStore: 'https://apps.apple.com/in/app/the-kada/id6754100479',
     playStore: 'https://play.google.com/store/apps/details?id=com.thekada.app',
@@ -439,16 +440,16 @@ export const productPages: Record<string, ProductConfig> = {
       ],
     },
     featuresHeading: 'Everything local, in one app.',
-    featuresSub: 'Delivery, dining, stays and mess plans — with tracking, chat and support built in.',
+    featuresSub: 'Delivery, dining and stays, with tracking, chat and support built in.',
     features: [
       { Icon: MapPin, title: 'Food delivery', desc: 'Restaurants and cafés near you, by cuisine and area, with menus, offers and a veg filter.' },
       { Icon: Truck, title: 'Live tracking & rider chat', desc: 'Follow your rider on the map and message them until the order is in your hands.' },
       { Icon: CalendarCheck, title: 'Dining & table booking', desc: 'Find places to eat out and book a table ahead.' },
       { Icon: BedDouble, title: 'Kada Stay', desc: 'Book hotels, homestays and monthly stays, and chat with the host about your booking.' },
-      { Icon: UtensilsCrossed, title: 'Mess plans', desc: 'Subscribe to a monthly meal plan from a mess kitchen near you.' },
+      { Icon: Gift, title: 'Offers & referrals', desc: 'Restaurant offers, coupon codes and referral rewards, applied at checkout.' },
       { Icon: MessageSquare, title: 'Kada Assist', desc: 'An AI support assistant for orders and payments, handing over to our team when needed.' },
     ],
-    audiencesHeading: 'For everyone who loves great food.',
+    audiencesHeading: 'Who uses The Kada.',
     audiences: [
       { Icon: Users, label: 'Families', desc: 'Order dinner for the whole family in minutes.' },
       { Icon: Briefcase, label: 'Professionals', desc: 'Quick office lunches and late-night work fuel.' },
@@ -461,15 +462,15 @@ export const productPages: Record<string, ProductConfig> = {
       points: ['No menu price inflation — pay what the restaurant charges', 'Live order tracking from kitchen to your door', 'Transparent delivery fee based on distance', 'Commission terms partners can see up front'],
     },
     faqs: [
-      { q: 'What is The Kada?', a: 'The Kada is a local app for food delivery, dining and stays. Order from nearby restaurants with live tracking, book a table, find a hotel or a monthly stay, or subscribe to a mess plan — on iOS, Android and order.thekada.in.' },
+      { q: 'What is The Kada?', a: 'The Kada is a local app for food delivery, dining and stays. Order from nearby restaurants with live tracking, book a table, or find a hotel or a monthly stay.' },
       { q: 'Are there hidden charges?', a: 'No. The menu price you see is what the restaurant charges, plus a delivery fee based on distance and any taxes — all shown before you pay.' },
       { q: 'Can I schedule orders in advance?', a: 'Yes. You can schedule orders for a specific date and time — ideal for meal planning, parties, or office events.' },
       { q: 'Is The Kada available in my area?', a: 'The Kada is live in select cities across Kerala and expanding. Download the app to check availability at your address.' },
       { q: 'How do restaurants join?', a: 'Restaurants onboard through Kada Dine, which covers KYC, menu setup, and going live. Get in touch and our team will walk you through it.' },
     ],
-    faqTitle: 'Questions about The Kada delivery.',
+    faqTitle: 'Questions about The Kada.',
     faqSubtitle: 'Everything you need to know about ordering food on The Kada.',
     ctaTitle: 'Get The Kada.',
-    ctaSub: 'Order from restaurants near you on the app or at order.thekada.in.',
+    ctaSub: 'Order from restaurants near you, book a table or find a stay.',
   },
 }
