@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
 import { live } from '../data/liveLinks'
+import AppDownload from '../components/shared/AppDownload'
 import Seo, { SITE_URL } from '../components/Seo'
 import { breadcrumbLd } from '../lib/schema'
 import { metaDescription } from '../lib/seoText'
@@ -58,6 +59,7 @@ export default function CaseStudy() {
           ...(liveUrl ? [{ label: 'Visit live site', to: liveUrl }] : study.productLink ? [{ label: 'View the product', to: study.productLink }] : [{ label: 'All our work', to: '/work' }]),
         ]}
       >
+        <AppDownload app={study.slug} className="mt-5 justify-center" />
         <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
           {heroShot}
         </FadeIn>

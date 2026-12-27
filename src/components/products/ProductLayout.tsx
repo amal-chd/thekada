@@ -10,6 +10,7 @@ import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
 import { heading } from '../../lib/heading'
 import { live } from '../../data/liveLinks'
+import { STORE_APPS } from '../../data/storeLinks'
 import { PageIntro, Band, Container, SectionHead, SectionTitle, Eyebrow, CardGrid, FaqList, DarkCTA, FadeIn, Btn } from '../site/kit'
 import { ProductShot, ScreenGallery } from '../site/media'
 import { PRODUCT_SCREENS } from '../../data/agency'
@@ -44,8 +45,6 @@ export type ProductConfig = {
   faqSubtitle: string
   ctaTitle: string
   ctaSub: string
-  appStore?: string
-  playStore?: string
   /** Overrides for the search snippet when the hero copy does not read well as one. */
   seo?: { title?: string; description?: string }
 }
@@ -118,8 +117,10 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
     : primaryCta.fallback
       ? { label: primaryCta.fallback.label, to: primaryCta.fallback.href }
       : { label: primaryCta.label, to: primaryCta.to ?? '/contact' }
-  const appStore = live(config.appStore)
-  const playStore = live(config.playStore)
+  const app = STORE_APPS[slug]
+  // When the main button is just the Google Play link, the badges replace it.
+  const badgesOnly = !!app && primary.to === app.playStore
+  const secondary = { label: config.secondaryCta.label, to: config.secondaryCta.to }
 
   return (
     <main className="bg-[var(--kv-canvas)]">
@@ -148,16 +149,10 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
         eyebrow={<>{config.logoSrc ? <img src={config.logoSrc} alt="" className="rounded" /> : <config.EyebrowIcon size={14} />} {config.eyebrowLabel}</>}
         title={<>{config.title.pre} <span className="text-blue-600">{heading(config.title.accent, config.title.pre)}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
         subtitle={config.subtitle}
-        actions={[
-          primary,
-          { label: config.secondaryCta.label, to: config.secondaryCta.to },
-        ]}
+        actions={badgesOnly ? [] : [primary, secondary]}
       >
-        {(appStore || playStore) && (
-          <div className="mt-6 flex justify-center">
-            <AppDownload appStore={appStore} playStore={playStore} size="sm" align="center" />
-          </div>
-        )}
+        {app && <AppDownload app={slug} className={`${badgesOnly ? 'mt-8' : 'mt-5'} justify-center`} />}
+        {badgesOnly && <div className="mt-4 flex justify-center"><Btn to={secondary.to} variant="outline">{secondary.label}</Btn></div>}
         <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
           <ProductShot slug={slug} name={name} logo={config.logoSrc} points={config.features.map((f) => f.title)} className="aspect-square sm:aspect-[16/9]" />
         </FadeIn>
@@ -243,9 +238,11 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
       <DarkCTA
         title={config.ctaTitle}
         subtitle={config.ctaSub}
-        primary={primary}
+        primary={badgesOnly ? null : primary}
         secondary={{ label: 'Build your own', to: '/start-project' }}
-      />
+      >
+        {app && <AppDownload app={slug} theme="light" className="mt-9 justify-center" />}
+      </DarkCTA>
     </main>
   )
 }

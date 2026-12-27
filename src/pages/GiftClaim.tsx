@@ -1,10 +1,7 @@
 import { useState } from 'react'
 import Seo from '../components/Seo'
 import { PageIntro as PageHeader } from '../components/site/kit'
-import { live } from '../data/liveLinks'
-
-const APP_STORE = live('https://apps.apple.com/in/app/the-kada/id6754100479')
-const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.thekada.app'
+import AppDownload from '../components/shared/AppDownload'
 
 /**
  * Landing page for a shared Kada Gift Card link (thekada.in/gift/CODE-PIN).
@@ -34,32 +31,16 @@ export default function GiftClaim() {
         title="You’ve received a gift card"
         subtitle="Claim it in The Kada app: open Profile → Gift Cards → Claim, then paste this link."
       />
-      <div className="mx-auto flex max-w-md flex-col items-stretch gap-3 px-4">
+      <div className="mx-auto flex max-w-md flex-col items-stretch gap-3 px-5 pt-10">
         <button
           type="button"
           onClick={copy}
-          className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 transition-colors"
+          className="min-h-[48px] !rounded-[6px] bg-blue-600 px-5 text-base font-semibold text-white hover:bg-blue-700 transition-colors"
         >
           {copied ? 'Link copied — paste it in the app' : 'Copy claim link'}
         </button>
-        <div className="flex gap-3">
-          {APP_STORE && <a
-            href={APP_STORE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-bold text-slate-700 hover:border-blue-300"
-          >
-            App Store
-          </a>}
-          <a
-            href={PLAY_STORE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-bold text-slate-700 hover:border-blue-300"
-          >
-            Google Play
-          </a>
-        </div>
+        <p className="mt-3 text-center text-sm text-slate-600">Don’t have the app yet?</p>
+        <AppDownload app="the-kada" className="justify-center" />
       </div>
     </main>
   )

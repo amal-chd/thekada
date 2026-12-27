@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import type { ProductConfig } from '../components/products/ProductLayout'
 import { PARTNER_CHAT } from './agency'
+import { STORE_APPS } from './storeLinks'
 
 /**
  * Product copy.
@@ -27,8 +28,6 @@ export const productPages: Record<string, ProductConfig> = {
     subtitle: 'Restaurant software for cafés, QSRs and food outlets: billing, QR table ordering, a kitchen display and recipe-level stock in one place.',
     primaryCta: { label: 'See plans & sign up', href: 'https://kadadine.thekada.in' },
     secondaryCta: { label: 'See our work', to: '/work' },
-    appStore: 'https://apps.apple.com/in/app/kada-dine-pos-qr/id6761130503',
-    playStore: 'https://play.google.com/store/apps/details?id=com.kada.restaurant_os.vendor',
     stats: [
       { value: 'GST-ready', label: 'Invoices & filing reports' },
       { value: 'KDS', label: 'Kitchen display built in' },
@@ -420,10 +419,8 @@ export const productPages: Record<string, ProductConfig> = {
     EyebrowIcon: Bike, eyebrowLabel: 'The Kada · Delivery, dining & stays',
     title: { pre: 'Order, dine and stay —', accent: 'one app.' },
     subtitle: 'Order from local restaurants with live tracking, book a table, or find a room for a night or a month. All in one app.',
-    primaryCta: { label: 'Order on the web', href: 'https://order.thekada.in', fallback: { label: 'Get the Android app', href: 'https://play.google.com/store/apps/details?id=com.thekada.app' } },
+    primaryCta: { label: 'Order on the web', href: 'https://order.thekada.in', fallback: { label: 'Get the Android app', href: STORE_APPS['the-kada'].playStore! } },
     secondaryCta: { label: 'See the case study', to: '/work/the-kada' },
-    appStore: 'https://apps.apple.com/in/app/the-kada/id6754100479',
-    playStore: 'https://play.google.com/store/apps/details?id=com.thekada.app',
     stats: [
       { value: 'Live tracking', label: 'Kitchen to doorstep' },
       { value: 'UPI & cards', label: 'Or cash on delivery' },

@@ -7,6 +7,8 @@ import {
 } from '../site/kit'
 import { PRODUCTS, SHOTS } from '../../data/agency'
 import { PhoneShots, PhonesLayout, SiteLayout, SiteShot, WebShot, WorkShot } from '../site/media'
+import AppDownload from '../shared/AppDownload'
+import { STORE_APPS } from '../../data/storeLinks'
 import { WORK, type WorkItem } from '../../data/work'
 import { caseStudies } from '../../data/caseStudies'
 import HRail from '../site/HRail'
@@ -342,6 +344,22 @@ export function ProductsWeRun() {
                   <span className="block text-[13px] leading-snug text-slate-500 sm:text-sm">{p.desc}</span>
                 </span>
               </Link>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mt-14 text-xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Try them on your phone</h3>
+        <ul className="mt-5 grid gap-3 lg:grid-cols-3">
+          {Object.entries(STORE_APPS).map(([slug, a]) => (
+            <li key={slug} className="flex flex-col gap-5 rounded-[14px] border border-[var(--kv-line)] bg-[var(--kv-canvas)] p-5">
+              <div className="flex items-center gap-4">
+                <img src={a.logo} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded-[12px] object-cover" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[var(--kv-ink)]">{a.name}</p>
+                  <p className="text-sm leading-snug text-slate-600">{a.desc}</p>
+                </div>
+              </div>
+              <AppDownload app={slug} className="mt-auto" />
             </li>
           ))}
         </ul>

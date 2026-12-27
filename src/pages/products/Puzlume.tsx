@@ -1,6 +1,7 @@
 import Seo, { SITE_URL } from '../../components/Seo'
-import { Band, DarkCTA, PageIntro, SectionHead } from '../../components/site/kit'
+import { Band, Btn, DarkCTA, PageIntro, SectionHead } from '../../components/site/kit'
 import { PuzlumeShot } from '../../components/site/media'
+import AppDownload from '../../components/shared/AppDownload'
 import { puzlume } from '../../data/puzlume'
 import { breadcrumbLd } from '../../lib/schema'
 
@@ -23,11 +24,10 @@ export default function Puzlume() {
           </span>
         }
         subtitle={puzlume.description}
-        actions={[
-          { label: 'Get it on Google Play', to: puzlume.playStore },
-          { label: 'See more products', to: '/work#products' },
-        ]}
-      />
+      >
+        <AppDownload app="puzlume" className="mt-8 justify-center" />
+        <div className="mt-4 flex justify-center"><Btn to="/work#products" variant="outline">See more products</Btn></div>
+      </PageIntro>
       <Band tone="band">
         <div className="mx-auto max-w-[900px]">
           <SectionHead eyebrow="Game modes" title="Three ways to play" />

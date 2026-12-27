@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { SERVICES, PRODUCTS, PARTNER_LINKS, FEATURED_WORK, CONTACT } from '../../data/agency'
 import { caseStudies } from '../../data/caseStudies'
+import { STORE_APPS } from '../../data/storeLinks'
+import AppDownload from '../shared/AppDownload'
 
 type FooterLink = { label: string; to: string }
 
@@ -52,7 +54,15 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[15px] font-semibold text-[var(--kv-ink)]">Get The Kada app</p>
+            <p className="mt-0.5 text-sm text-slate-500">{STORE_APPS['the-kada'].desc}</p>
+          </div>
+          <AppDownload app="the-kada" />
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
             <span className="text-slate-500">Talk to us</span>
             <FLink to={`mailto:${CONTACT.email}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.email}</FLink>

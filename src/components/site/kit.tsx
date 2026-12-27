@@ -289,12 +289,15 @@ export function PageIntro({
 /* ─────────────── Closing CTA ─────────────── */
 
 export function DarkCTA({
-  title, subtitle, primary = { label: 'Start a project', to: '/start-project' }, secondary = { label: 'Talk to us', to: '/contact' },
+  title, subtitle, primary = { label: 'Start a project', to: '/start-project' }, secondary = { label: 'Talk to us', to: '/contact' }, children,
 }: {
   title: ReactNode
   subtitle?: ReactNode
-  primary?: { label: string; to: string }
+  /** null leaves only the secondary button, for when `children` holds the main action. */
+  primary?: { label: string; to: string } | null
   secondary?: { label: string; to: string }
+  /** Shown above the buttons, e.g. app store badges. */
+  children?: ReactNode
 }) {
   return (
     <section className="relative overflow-hidden bg-[var(--kv-ink)] py-20 text-center sm:py-28">
@@ -302,8 +305,9 @@ export function DarkCTA({
       <Container className="relative">
         <h2 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.4rem] text-balance">{typeof title === 'string' ? heading(title) : title}</h2>
         {subtitle && <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>}
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Btn to={primary.to} variant="primary" size="lg">{primary.label}</Btn>
+        {children}
+        <div className={`${children ? 'mt-5' : 'mt-9'} flex flex-wrap justify-center gap-3`}>
+          {primary && <Btn to={primary.to} variant="primary" size="lg">{primary.label}</Btn>}
           <Btn to={secondary.to} variant="outline-light" size="lg">{secondary.label}</Btn>
         </div>
       </Container>
