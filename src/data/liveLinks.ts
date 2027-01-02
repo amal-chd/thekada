@@ -14,7 +14,6 @@ const OFFLINE = [
   'https://inspiro26itfest.vercel.app',
   'https://whichott.vercel.app',
   'https://devflow-web-puce.vercel.app',
-  'https://lunoo-two.vercel.app',
   'https://achuvijayan.vercel.app',
   'https://pranaroots.vercel.app',
   'https://elitecare-ten.vercel.app',

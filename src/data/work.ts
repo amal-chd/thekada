@@ -206,10 +206,10 @@ export const WORK: WorkItem[] = [
     category: 'Products',
     industry: 'Wellness & Finance',
     type: 'App landing site',
-    description: 'Landing site for Lunoo, an app for habits, personal finance and wellness — dark, motion-led design with product sections and newsletter signup.',
-    stack: ['React', 'Framer Motion'],
+    description: 'Landing site for Lunoo, an app that keeps habits, tasks, water, mood, sleep and money in one place. Each thing you log lights up more of the day’s moon.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
     image: '/shots/work/lunoo.webp',
-    liveUrl: 'https://lunoo-two.vercel.app',
+    liveUrl: 'https://lunoo.thekada.in',
   },
 
   // ── Websites
