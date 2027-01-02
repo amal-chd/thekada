@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import "./kada-kit.css";
 
 /**
@@ -11,28 +11,37 @@ import "./kada-kit.css";
 export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones and tablets scroll natively, so they never download this.
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    const lenis = new Lenis({
-      // Follow-the-wheel smoothing (lerp) rather than a fixed 1.1s glide: still
-      // eased, but the page settles within ~0.5s of the last wheel tick
-      // instead of drifting on for well over a second.
-      lerp: 0.14,
-      smoothWheel: true,
-      allowNestedScroll: true,
-      // Ease to in-page anchors ("#contact-sales") instead of jumping.
-      anchors: { offset: -72 },
-      autoRaf: true,
-    });
-    (window as unknown as { lenis?: Lenis }).lenis = lenis;
-
+    const win = window as unknown as { lenis?: Lenis };
+    let lenis: Lenis | undefined;
+    let gone = false;
     // Re-measure as lazy routes and images change the page height.
-    const ro = new ResizeObserver(() => lenis.resize());
-    ro.observe(document.body);
+    const ro = new ResizeObserver(() => lenis?.resize());
+
+    import("lenis").then(({ default: SmoothScroll }) => {
+      if (gone) return;
+      lenis = new SmoothScroll({
+        // Follow-the-wheel smoothing (lerp) rather than a fixed 1.1s glide: still
+        // eased, but the page settles within ~0.5s of the last wheel tick
+        // instead of drifting on for well over a second.
+        lerp: 0.14,
+        smoothWheel: true,
+        allowNestedScroll: true,
+        // Ease to in-page anchors ("#contact-sales") instead of jumping.
+        anchors: { offset: -72 },
+        autoRaf: true,
+      });
+      win.lenis = lenis;
+      ro.observe(document.body);
+    });
 
     return () => {
+      gone = true;
       ro.disconnect();
-      lenis.destroy();
-      delete (window as unknown as { lenis?: Lenis }).lenis;
+      lenis?.destroy();
+      delete win.lenis;
     };
   }, []);
 }

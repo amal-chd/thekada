@@ -47,7 +47,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     technology: ['Flutter', 'React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Google Maps Platform', 'Razorpay', 'Gemini'],
     liveUrl: 'https://order.thekada.in',
     productLink: '/products/the-kada',
-    logo: '/products/the-kada-logo.png',
+    logo: '/products/the-kada-logo.webp',
   },
   'kada-dine': {
     slug: 'kada-dine',
@@ -69,8 +69,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     technology: ['Flutter', 'React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Razorpay', 'Gemini'],
     liveUrl: 'https://kadadine.thekada.in',
     productLink: '/products/kada-dine',
-    logo: '/products/kada-dine-logo.png',
-    shots: { web: ['/shots/work/kadadine-web.webp'] },
+    logo: '/products/kada-dine-logo.webp',
   },
   'kada-stay': {
     slug: 'kada-stay',
@@ -91,7 +90,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     technology: ['Flutter', 'React', 'TypeScript', 'Firebase', 'Cloud Functions', 'Razorpay'],
     productLink: '/products/kada-stay',
-    logo: '/products/kada-stay-logo.png',
+    logo: '/products/kada-stay-logo.webp',
   },
   'sellix': {
     slug: 'sellix',
@@ -113,8 +112,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     technology: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Vercel'],
     liveUrl: 'https://sellix.thekada.in',
     productLink: '/products/sellix',
-    logo: '/products/sellix-logo.png',
-    shots: { web: ['/shots/work/sellix.webp'] },
+    logo: '/products/sellix-logo.webp',
   },
   'task-pilot': {
     slug: 'task-pilot',

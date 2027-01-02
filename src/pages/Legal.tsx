@@ -205,7 +205,6 @@ export default function Legal() {
         eyebrow="Legal"
         title={<>{content.title}</>}
         subtitle={<>{content.updated}</>}
-        topOffset={72}
       />
 
       {/* Content */}

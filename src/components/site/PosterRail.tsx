@@ -36,7 +36,7 @@ export default function PosterRail({
 
   if (posters.length > 4) {
     return (
-      <HRail eyebrow={eyebrow} title={title} subtitle={subtitle} tone={tone} label="Campaign posters" itemClassName="w-[72vw] max-w-[300px] sm:w-[280px] sm:max-w-none">
+      <HRail eyebrow={eyebrow} title={title} subtitle={subtitle} tone={tone} label="Campaign posters" itemClassName="w-[72vw] max-w-[18.75rem] sm:w-[17.5rem] sm:max-w-none">
         {posters.map((poster) => <PosterCard key={poster.src} poster={poster} />)}
       </HRail>
     )
@@ -49,11 +49,11 @@ export default function PosterRail({
         <FadeIn className="max-w-2xl">
           <Eyebrow block>{eyebrow}</Eyebrow>
           <SectionTitle className="mt-4">{title}</SectionTitle>
-          {subtitle && <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">{subtitle}</p>}
         </FadeIn>
         <ul className={`no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 ${posters.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
           {posters.map((poster) => (
-            <li key={poster.src} className="w-[72vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none"><PosterCard poster={poster} /></li>
+            <li key={poster.src} className="w-[72vw] max-w-[18.75rem] shrink-0 snap-start sm:w-auto sm:max-w-none"><PosterCard poster={poster} /></li>
           ))}
         </ul>
       </Container>

@@ -1,18 +1,20 @@
-import type { ComponentType, ReactNode } from 'react'
+import type { ComponentType, CSSProperties } from 'react'
 import { type FAQItem } from '../shared/FAQ'
 import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
 import { heading } from '../../lib/heading'
-import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, SplitFeature, FaqList, Eyebrow, FadeIn } from '../site/kit'
+import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, FaqList, Eyebrow, FadeIn, Btn } from '../site/kit'
 import HowWeWork from '../site/HowWeWork'
-import { WebShot, PhoneShots, WorkShot } from '../site/media'
+import { WorkShot } from '../site/media'
+import ServiceMedia from './ServiceMedia'
 import { Link } from 'react-router-dom'
 import { WORK } from '../../data/work'
 import { caseStudies } from '../../data/caseStudies'
-import { SHOTS, SERVICE_WORK, CONTACT } from '../../data/agency'
+import { SERVICE_WORK, CONTACT } from '../../data/agency'
 import ProjectForm from '../site/ProjectForm'
 import PosterRail from '../site/PosterRail'
+import ActionBar from '../site/ActionBar'
 import { SERVICE_POSTERS } from '../../data/campaigns'
 
 type IconType = ComponentType<{ size?: number; color?: string }>
@@ -39,26 +41,6 @@ export type ServiceConfig = {
   ctaSub: string
   /** Overrides for the search snippet when the hero copy does not read well as one. */
   seo?: { title?: string; description?: string }
-}
-
-/** The real product shot that best shows each practice. */
-function serviceMedia(slug: string): ReactNode {
-  switch (slug) {
-    case 'mobile-development':
-      return <PhoneShots shots={[{ src: SHOTS.customerHome, alt: 'The Kada customer app' }, { src: SHOTS.riderLogin, alt: 'Kada Rider app' }, { src: SHOTS.hostDark, alt: 'Kada Stay Host, dark mode' }]} />
-    case 'enterprise-software':
-    case 'business-automation':
-    case 'saas-development':
-      return <PhoneShots shade="sky" shots={[{ src: SHOTS.hostRooms, alt: 'Rooms and beds' }, { src: SHOTS.hostResidents, alt: 'Residents' }, { src: SHOTS.hostRent, alt: 'Monthly rent' }]} />
-    case 'ui-ux-design':
-      return <PhoneShots shade="sky" shots={[{ src: SHOTS.hostToday, alt: 'Light mode design' }, { src: SHOTS.hostDark, alt: 'Dark mode design' }, { src: SHOTS.hostLogin, alt: 'Sign-in design' }]} />
-    case 'digital-marketing':
-      return <WebShot src="/shots/work/nexstep-dest.webp" url="nexstep-gilt.vercel.app/destinations" alt="NexStep Europe — a content page built to rank and convert" />
-    case 'web-development':
-      return <WebShot src="/shots/work/raman-quote.webp" url="ramancatering.vercel.app/request-quote" alt="Raman Caterings — quotation request" />
-    default:
-      return <WebShot src={SHOTS.webRestaurant} url="order.thekada.in/restaurant" alt="The Kada restaurant page" />
-  }
 }
 
 /** Which "What do you need?" option each service page pre-ticks. */
@@ -107,22 +89,26 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         title={<>{config.title.pre} <span className="text-blue-600">{heading(config.title.accent, config.title.pre)}</span>{config.title.post ? <> {config.title.post}</> : null}</>}
         subtitle={config.subtitle}
         actions={[{ label: 'Get a free estimate', to: `/services/${config.slug}#estimate` }, { label: 'All services', to: '/services' }]}
-      />
+      >
+        <div className="kv-lift mt-12 sm:mt-16" style={{ '--d': '200ms' } as CSSProperties}><ServiceMedia eager hero slug={config.slug} className="aspect-[4/5] sm:aspect-[16/9]" /></div>
+      </PageIntro>
 
-      <Band tone="band">
-        <SplitFeature
-          eyebrow="Overview"
-          title="What this looks like when we build it"
-          body={config.intro}
-          actions={[
-            { label: 'Request a proposal', to: `/services/${config.slug}#estimate` },
-            ...(config.related?.[0] ? [{ label: `See it in ${config.related[0].name}`, to: config.related[0].path }] : []),
-          ]}
-          media={serviceMedia(config.slug)}
-        />
-      </Band>
+      <ActionBar title="Get a fixed quote" note="We reply in one working day" action={{ label: 'Free estimate', to: `/services/${config.slug}#estimate` }} until="estimate" />
 
       <Band tone="canvas">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <FadeIn className="lg:col-span-5"><SectionTitle>What this looks like when we build it</SectionTitle></FadeIn>
+          <FadeIn className="lg:col-span-7">
+            <p className="text-lg leading-relaxed text-slate-700 text-pretty sm:text-[1.35rem] sm:leading-[1.6]">{config.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Btn to={`/services/${config.slug}#estimate`} size="lg">Request a proposal</Btn>
+              {config.related?.[0] && <Btn to={config.related[0].path} variant="outline" size="lg">See it in {config.related[0].name}</Btn>}
+            </div>
+          </FadeIn>
+        </div>
+      </Band>
+
+      <Band tone="band">
         <SectionHead eyebrow="What you get" title="Included in this service" />
         <CardGrid
           cols={config.offerings.length === 4 ? 2 : 3}
@@ -140,7 +126,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
 
       {SERVICE_POSTERS[config.slug] && (
         <PosterRail
-          tone="band"
+          tone="white"
           posters={SERVICE_POSTERS[config.slug]}
           eyebrow="Problems we solve"
           title="Sound familiar?"
@@ -160,7 +146,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
                 return (
                   <Link key={w.slug} to={to} className="group min-w-0">
                     <WorkShot item={{ ...w, points: (caseStudies[w.slug]?.features ?? []).map((f) => f.title) }} className="aspect-[4/3]" />
-                    <p className="mt-4 text-[13px] font-medium text-slate-500">{w.client ?? w.type}</p>
+                    <p className="mt-4 text-[0.8125rem] font-medium text-slate-500">{w.client ?? w.type}</p>
                     <p className="mt-1 text-lg font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{w.name}</p>
                   </Link>
                 )
@@ -181,7 +167,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
           <div className="min-w-0">
             <Eyebrow block>Free estimate</Eyebrow>
             <SectionTitle className="mt-4">{heading(config.ctaTitle)}</SectionTitle>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
               A sentence is enough. Someone on the team replies within one working day with questions, a call slot or a first estimate.
             </p>
             <p className="mt-6 text-sm text-slate-600">

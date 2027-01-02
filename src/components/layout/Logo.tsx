@@ -13,12 +13,12 @@ export default function Logo({
   variant?: 'dark' | 'light'
 }) {
   const primaryText = variant === 'light' ? '#FFFFFF' : '#0B1B33'
-  const accentColor = variant === 'light' ? '#60A5FA' : '#2563EB'
+  const accentColor = variant === 'light' ? '#BFD6FF' : '#2563EB'
 
   return (
     <Link
       to="/"
-      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', textDecoration: 'none' }}
+      style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, gap: '0.55rem', textDecoration: 'none' }}
       aria-label="KadaVerse — home"
     >
       <img

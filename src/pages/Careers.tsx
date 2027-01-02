@@ -54,7 +54,7 @@ export default function Careers() {
         <CardGrid cards={PERKS} />
       </Band>
       <DarkCTA
-        title={<>Don’t see your role? <span className="text-blue-400">Apply anyway.</span></>}
+        title={<>Don’t see your role? <span className="text-white/70">Apply anyway.</span></>}
         primary={{ label: 'Apply now', to: '/careers#apply' }}
         secondary={{ label: 'About us', to: '/about' }}
       />

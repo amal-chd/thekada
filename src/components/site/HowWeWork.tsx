@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Check } from 'lucide-react'
 import { Container, Eyebrow, SectionTitle, FadeIn } from './kit'
 import { INCLUDED, PROCESS } from '../../data/agency'
@@ -13,25 +14,31 @@ export default function HowWeWork({ tone = 'white' }: { tone?: 'white' | 'canvas
             <Eyebrow block>How we work</Eyebrow>
             <SectionTitle className="mt-4">From first call to launch</SectionTitle>
           </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-slate-600">A fixed price before you pay, and a working build you can click through every week.</p>
+          <p className="max-w-md text-[0.9375rem] leading-relaxed text-slate-600">A fixed price before you pay, and a working build you can click through every week.</p>
         </FadeIn>
 
-        <FadeIn delay={0.05}>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-[16px] border border-[var(--kv-line)] bg-[var(--kv-line)] sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((step, i) => (
-              <li key={step.title} className="flex flex-col bg-white p-6 sm:p-7">
-                <span className="text-sm font-semibold tabular-nums text-blue-600">0{i + 1}</span>
-                <h3 className="mt-5 text-lg font-semibold text-[var(--kv-ink)]">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{step.desc}</p>
-                <p className="mt-auto pt-6 text-[13px] text-slate-500">You get <span className="font-medium text-[var(--kv-ink)]">{step.output.charAt(0).toLowerCase() + step.output.slice(1)}</span></p>
-              </li>
-            ))}
+        {/* The line draws itself and the steps light up as the section scrolls by. */}
+        <div className="kv-process relative mt-12 sm:mt-16">
+          <div aria-hidden className="absolute bottom-10 left-[19px] top-5 w-[2px] bg-[var(--kv-line)] lg:bottom-auto lg:left-0 lg:right-0 lg:top-[19px] lg:h-[2px] lg:w-auto">
+            <span className="kv-line block h-full w-full bg-blue-600" />
+          </div>
+          <ol className="grid gap-10 lg:grid-cols-4 lg:gap-8">
+          {PROCESS.map((step, i) => (
+            <li key={step.title} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-x-5 lg:block">
+              <span className="kv-node flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-600 bg-blue-600 text-[0.9375rem] font-semibold tabular-nums text-white" style={{ '--i': i } as CSSProperties}>{i + 1}</span>
+              <div className="pt-1.5 lg:pr-4 lg:pt-7">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">{step.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">{step.desc}</p>
+                <p className="mt-4 text-[0.9375rem] text-slate-600">You get <span className="font-semibold text-[var(--kv-ink)]">{step.output.charAt(0).toLowerCase() + step.output.slice(1)}</span></p>
+              </div>
+            </li>
+          ))}
           </ol>
-        </FadeIn>
+        </div>
 
-        <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3" aria-label="Included in every project">
+        <ul className="mt-14 flex flex-wrap border-t border-[var(--kv-line)] pt-7 gap-x-7 gap-y-3" aria-label="Included in every project">
           {INCLUDED.map((item) => (
-            <li key={item.title} className="flex items-center gap-2 text-[15px] font-medium text-[var(--kv-ink)]">
+            <li key={item.title} className="flex items-center gap-2 text-[0.9375rem] font-medium text-[var(--kv-ink)]">
               <Check className="h-4 w-4 text-blue-600" aria-hidden /> {item.title}
             </li>
           ))}

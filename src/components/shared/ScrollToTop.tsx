@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronUp } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 
@@ -67,40 +66,24 @@ export function ScrollToTopButton() {
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 600)
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          onClick={() => {
-            const win = window as unknown as { lenis?: { scrollTo: (target: number) => void } }
-            if (win.lenis) {
-              win.lenis.scrollTo(0)
-            } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }
-          }}
-          style={{
-            position: 'fixed', bottom: '2rem', right: '2rem',
-            width: '46px', height: '46px', borderRadius: '50%',
-            background: '#2563EB',
-            border: 'none', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', zIndex: 90,
-            boxShadow: '0 10px 28px -6px rgba(37,99,235,0.5)',
-          }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-        >
-          <ChevronUp size={20} />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      aria-label="Back to top"
+      data-show={visible}
+      inert={!visible}
+      onClick={() => {
+        const win = window as unknown as { lenis?: { scrollTo: (target: number) => void } }
+        if (win.lenis) win.lenis.scrollTo(0)
+        else window.scrollTo({ top: 0, behavior: 'smooth' })
+      }}
+      className="kv-to-top fixed z-[90] flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_10px_28px_-6px_rgba(37,99,235,.5)] hover:bg-blue-700"
+    >
+      <ChevronUp size={20} />
+    </button>
   )
 }

@@ -32,7 +32,7 @@ export default function StartProject() {
                 <li key={p.title} className="flex gap-4 border-b border-[var(--kv-line)] py-4">
                   <span className="text-sm font-semibold text-blue-600">0{i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-[var(--kv-ink)]">{p.title}</span>
+                    <span className="block text-[0.9375rem] font-semibold text-[var(--kv-ink)]">{p.title}</span>
                     <span className="block text-sm text-slate-600">{p.desc}</span>
                   </span>
                 </li>

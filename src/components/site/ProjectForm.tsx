@@ -11,7 +11,7 @@ export const NEEDS = [
 ]
 const TIMELINES = ['As soon as possible', '1–2 months', '3–6 months', 'Flexible / not sure']
 
-export const INPUT = 'w-full rounded-[6px] border border-[var(--kv-line)] bg-white px-3.5 py-3 text-base sm:text-[15px] text-[var(--kv-ink)] placeholder:text-slate-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 min-h-[48px] aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15'
+export const INPUT = 'w-full rounded-[6px] border border-[var(--kv-line)] bg-white px-3.5 py-3 text-base sm:text-[0.9375rem] text-[var(--kv-ink)] placeholder:text-slate-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 min-h-[3rem] aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/15'
 
 /** A labelled input. When the form reports a problem with `htmlFor`, it is shown under that input. */
 export function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactElement<{ 'aria-invalid'?: boolean; 'aria-describedby'?: string }> }) {
@@ -67,7 +67,7 @@ export default function ProjectForm({ page, defaultNeeds = [] }: { page: string;
       <div className="border border-[var(--kv-line)] bg-white p-8 text-center sm:p-12">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
         <p className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Thanks — we’ve got it</p>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
+        <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-slate-600">
           We reply within one working day with questions, a call slot or a first estimate. For international projects, we agree on call times that work across time zones.
         </p>
         <div className="mt-8 flex justify-center gap-3">
@@ -104,7 +104,7 @@ export default function ProjectForm({ page, defaultNeeds = [] }: { page: string;
                 type="button"
                 onClick={() => toggle(n)}
                 aria-pressed={on}
-                className={`min-h-[42px] rounded-[6px] border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
+                className={`min-h-[2.625rem] rounded-[6px] border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
               >
                 {n}
               </button>

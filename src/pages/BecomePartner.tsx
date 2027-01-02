@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react'
 import { ClipboardCheck, FileSignature, Store, BadgeIndianRupee, Rocket } from 'lucide-react'
 import Seo from '../components/Seo'
+import ProductMedia from '../components/site/ProductMedia'
+import { SHOTS } from '../data/agency'
 import { PageIntro, Band, SectionHead, CardGrid, FaqList, DarkCTA } from '../components/site/kit'
 import { PartnerApplicationForm, PARTNER_PRODUCTS } from '../components/site/ApplicationForms'
 
@@ -28,10 +31,19 @@ const FAQS = [
 
 /** Real app icons for each product a partner can sell. */
 const PRODUCT_LOGOS: Record<string, string> = {
-  dine: '/products/kada-dine-logo.png',
-  kada: '/products/the-kada-logo.png',
-  stay: '/products/kada-stay-logo.png',
-  rider: '/products/kada-delivery-logo.png',
+  dine: '/products/kada-dine-logo.webp',
+  kada: '/products/the-kada-logo.webp',
+  stay: '/products/kada-stay-logo.webp',
+  rider: '/products/kada-delivery-logo.webp',
+}
+
+const SHOWN = {
+  alt: 'Three of the products partners sell',
+  phones: [
+    { src: SHOTS.dineHome, alt: 'Kada Dine, for restaurants' },
+    { src: SHOTS.hostToday, alt: 'Kada Stay, for hotels and homestays' },
+    { src: '/shots/products/sellix/phone-storefront.webp', alt: 'A Sellix shop, for local sellers' },
+  ],
 }
 
 export default function BecomePartner() {
@@ -47,7 +59,11 @@ export default function BecomePartner() {
         title={<>Sell Kada <span className="text-blue-600">in your town</span></>}
         subtitle="Introduce local restaurants and stays to Kada’s products, onboard them from the Kada Verse app, and earn on every business that goes live."
         actions={[{ label: 'Apply now', to: '/become-a-partner#apply' }]}
-      />
+      >
+        <div className="kv-lift mt-12 sm:mt-16" style={{ '--d': '200ms' } as CSSProperties}>
+          <ProductMedia visual={SHOWN} accent="#2563EB" className="aspect-[4/5] sm:aspect-[16/9]" />
+        </div>
+      </PageIntro>
       <Band tone="canvas">
         <SectionHead eyebrow="How it works" title="From application to payout" />
         <CardGrid cols={4} cards={STEPS} />
@@ -79,7 +95,7 @@ export default function BecomePartner() {
         <FaqList items={FAQS} />
       </Band>
       <DarkCTA
-        title={<>Run your partner business <span className="text-blue-400">from your phone</span></>}
+        title={<>Run your partner business <span className="text-white/70">from your phone</span></>}
         subtitle="Leads, onboarding, referrals and earnings — all in the Kada Verse app once you are approved."
         primary={{ label: 'Apply now', to: '/become-a-partner#apply' }}
         secondary={{ label: 'Talk to us', to: '/contact' }}

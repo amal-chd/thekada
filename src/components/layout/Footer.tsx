@@ -1,4 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
+import Fold from '../site/Fold'
+import { useMedia } from '../site/hooks'
 import Logo from './Logo'
 import { SERVICES, PRODUCTS, PARTNER_LINKS, FEATURED_WORK, CONTACT } from '../../data/agency'
 import { caseStudies } from '../../data/caseStudies'
@@ -32,38 +36,50 @@ const LEGAL: FooterLink[] = [
 ]
 
 function FLink({ to, children, className = '' }: { to: string; children: string; className?: string }) {
-  const cls = `inline-block py-1 text-[15px] text-slate-600 hover:text-blue-600 hover:underline underline-offset-4 transition-colors ${className}`
+  const cls = `inline-flex min-h-[2.75rem] items-center py-1 text-[0.9375rem] leading-snug md:min-h-0 text-slate-600 hover:text-blue-600 hover:underline underline-offset-4 transition-colors ${className}`
   return to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('tel:')
     ? <a href={to} className={cls} target={to.startsWith('http') ? '_blank' : undefined} rel={to.startsWith('http') ? 'noopener noreferrer' : undefined}>{children}</a>
     : <Link to={to} className={cls}>{children}</Link>
+}
+
+/** A list of links. On phones it folds up, so the footer is a short list of headings. */
+function Column({ title, links, id }: { title: string; links: FooterLink[]; id: string }) {
+  const [open, setOpen] = useState(false)
+  const wide = useMedia('(min-width: 768px)')
+  return (
+    <div className="min-w-0 border-b border-[var(--kv-line)] md:border-0">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={id} className="flex min-h-[3.5rem] w-full items-center justify-between text-left text-base font-semibold text-[var(--kv-ink)] md:hidden">
+        {title}<ChevronDown className={`h-5 w-5 text-slate-400 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden />
+      </button>
+      <p className="hidden text-[0.9375rem] font-semibold text-[var(--kv-ink)] md:block">{title}</p>
+      <Fold open={open || wide} id={id} className="kv-fold-wide">
+        <ul className="grid grid-cols-2 gap-x-6 pb-4 md:mt-3.5 md:block md:space-y-1.5 md:pb-0">
+          {links.map((l) => <li key={l.label}><FLink to={l.to}>{l.label}</FLink></li>)}
+        </ul>
+      </Fold>
+    </div>
+  )
 }
 
 /** Directory-style footer, as on zapier.com. */
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--kv-line)] bg-[var(--kv-canvas)]">
-      <div className="mx-auto w-full max-w-[1200px] px-5 pb-12 pt-14 sm:px-8 sm:pt-16" style={{ paddingBottom: 'max(3rem, env(safe-area-inset-bottom))' }}>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
-          {COLUMNS.map((c) => (
-            <div key={c.title} className="min-w-0">
-              <p className="text-[15px] font-semibold text-[var(--kv-ink)]">{c.title}</p>
-              <ul className="mt-3.5 space-y-1.5">
-                {c.links.map((l) => <li key={l.label}><FLink to={l.to}>{l.label}</FLink></li>)}
-              </ul>
-            </div>
-          ))}
+      <div className="kv-gutter mx-auto w-full max-w-[75rem] pb-12 pt-6 md:pt-16" style={{ paddingBottom: 'max(3rem, env(safe-area-inset-bottom))' }}>
+        <div className="md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-5">
+          {COLUMNS.map((c, i) => <Column key={c.title} {...c} id={`footer-${i}`} />)}
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[15px] font-semibold text-[var(--kv-ink)]">Get The Kada app</p>
+            <p className="text-[0.9375rem] font-semibold text-[var(--kv-ink)]">Get The Kada app</p>
             <p className="mt-0.5 text-sm text-slate-500">{STORE_APPS['the-kada'].desc}</p>
           </div>
           <AppDownload app="the-kada" />
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+          <div className="flex flex-wrap items-center gap-x-6 text-[0.9375rem] md:gap-y-2">
             <span className="text-slate-500">Talk to us</span>
             <FLink to={`mailto:${CONTACT.email}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.email}</FLink>
             <FLink to={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.phone}</FLink>
@@ -76,7 +92,7 @@ export default function Footer() {
           <Logo size={28} />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-0 text-sm text-slate-500 md:gap-y-2">
             <span>© {new Date().getFullYear()} The Kada Digital Ventures Pvt Ltd</span>
-            {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-blue-600 md:min-h-0 md:py-1">{l.label}</Link>)}
+            {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-flex min-h-[2.75rem] items-center hover:text-blue-600 md:min-h-0 md:py-1">{l.label}</Link>)}
           </div>
         </div>
       </div>

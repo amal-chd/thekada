@@ -8,13 +8,13 @@ const APPLE = 'M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1
 
 function Badge({ href, theme, icon, top, store, label }: { href?: string; theme: Theme; icon: ReactNode; top: string; store: string; label: string }) {
   const skin = theme === 'dark' ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white' : 'border-white bg-white text-[var(--kv-ink)]'
-  const cls = `inline-flex h-[48px] w-[138px] items-center gap-2 rounded-[10px] border px-2.5 text-left sm:h-[50px] sm:w-[156px] sm:gap-2.5 sm:px-3.5 ${skin}`
+  const cls = `inline-flex h-[48px] w-[8.625rem] items-center gap-2 rounded-[10px] border px-2.5 text-left sm:h-[50px] sm:w-[9.75rem] sm:gap-2.5 sm:px-3.5 ${skin}`
   const body = (
     <>
       {icon}
       <span className="min-w-0">
-        <span className={`block whitespace-nowrap text-[11px] font-medium leading-none ${theme === 'dark' ? 'text-white/80' : 'text-slate-600'}`}>{top}</span>
-        <span className="mt-1 block whitespace-nowrap text-[15px] font-semibold sm:text-[17px] leading-none tracking-[-0.01em]">{store}</span>
+        <span className={`block whitespace-nowrap text-[0.6875rem] font-medium leading-none ${theme === 'dark' ? 'text-white/80' : 'text-slate-600'}`}>{top}</span>
+        <span className="mt-1 block whitespace-nowrap text-[0.9375rem] font-semibold sm:text-[1.0625rem] leading-none tracking-[-0.01em]">{store}</span>
       </span>
     </>
   )

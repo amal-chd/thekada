@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react'
 import Seo from '../components/Seo'
-import { PageIntro, Band, SplitFeature, DarkCTA, Container, SectionHead, FadeIn } from '../components/site/kit'
+import { PageIntro, Band, SplitFeature, DarkCTA, SectionHead, FadeIn } from '../components/site/kit'
 import { WebShot } from '../components/site/media'
 import { SHOTS, WHY_US } from '../data/agency'
 
@@ -40,27 +41,32 @@ export default function About() {
         />
       </Band>
 
-      <section className="border-y border-[var(--kv-line)] bg-[var(--kv-canvas)]">
-        <Container>
-          <ol className="grid grid-cols-2 lg:grid-cols-4">
+      <Band tone="band">
+        <h2 className="sr-only">How we got here</h2>
+        <div className="kv-process relative">
+          <div aria-hidden className="absolute bottom-6 left-[7px] top-2 w-[2px] bg-[var(--kv-ink)]/10 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-[2px] lg:w-auto">
+            <span className="kv-line block h-full w-full bg-blue-600" />
+          </div>
+          <ol className="grid gap-9 lg:grid-cols-4 lg:gap-8">
             {STORY.map((s, i) => (
-              <li key={i} className="border-[var(--kv-line)] py-8 pr-4 lg:px-6 first:lg:pl-0 [&:not(:last-child)]:lg:border-r">
-                <p className="text-3xl font-semibold tracking-[-0.03em] text-blue-600">{s.year}</p>
-                <p className="mt-1.5 text-[15px] font-medium text-[var(--kv-ink)]">{s.text}</p>
+              <li key={i} className="relative pl-10 lg:pl-0 lg:pt-10">
+                <span aria-hidden className="kv-node absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-blue-600 bg-blue-600 lg:top-0" style={{ '--i': i } as CSSProperties} />
+                <p className="text-[2.5rem] font-semibold leading-none tracking-[-0.045em] text-[var(--kv-ink)] sm:text-[3.25rem]">{s.year}</p>
+                <p className="mt-3 max-w-[22ch] text-base leading-snug text-slate-600">{s.text}</p>
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
+        </div>
+      </Band>
 
       <Band tone="white">
         <SectionHead eyebrow="Why clients pick us" title="An agency that lives with its own code" />
-        <ul className="grid gap-px overflow-hidden rounded-[16px] border border-[var(--kv-line)] bg-[var(--kv-line)] sm:grid-cols-2">
-          {WHY_US.map((w, i) => (
-            <li key={w.title} className="bg-white">
-              <FadeIn delay={(i % 2) * 0.05} className="h-full p-6 sm:p-8">
-                <h3 className="text-lg font-semibold text-[var(--kv-ink)]">{w.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.desc}</p>
+        <ul className="grid gap-x-14 sm:grid-cols-2">
+          {WHY_US.map((w) => (
+            <li key={w.title} className="border-t border-[var(--kv-line)]">
+              <FadeIn className="py-7 sm:py-9">
+                <h3 className="text-xl font-semibold tracking-[-0.025em] sm:text-2xl text-[var(--kv-ink)]">{w.title}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-slate-600">{w.desc}</p>
               </FadeIn>
             </li>
           ))}
@@ -68,7 +74,7 @@ export default function About() {
       </Band>
 
       <DarkCTA
-        title={<>Built in Kannur. <span className="text-blue-400">Open worldwide.</span></>}
+        title={<>Built in Kannur. <span className="text-white/70">Open worldwide.</span></>}
         subtitle="You work directly with the people building your product, with written updates and weekly demos in your time zone."
         secondary={{ label: 'Careers', to: '/careers' }}
       />

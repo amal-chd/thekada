@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useParams, Navigate, Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
@@ -59,10 +60,8 @@ export default function CaseStudy() {
           ...(liveUrl ? [{ label: 'Visit live site', to: liveUrl }] : study.productLink ? [{ label: 'View the product', to: study.productLink }] : [{ label: 'All our work', to: '/work' }]),
         ]}
       >
-        <AppDownload app={study.slug} className="mt-5 justify-center" />
-        <FadeIn delay={0.1} className="mx-auto mt-12 max-w-[1040px]">
-          {heroShot}
-        </FadeIn>
+        <AppDownload app={study.slug} className="mt-7" />
+        <div className="kv-lift mt-12 sm:mt-16" style={{ '--d': '200ms' } as CSSProperties}>{heroShot}</div>
       </PageIntro>
 
       {/* Fact strip */}
@@ -87,9 +86,9 @@ export default function CaseStudy() {
             <Eyebrow block>The challenge</Eyebrow>
             <p className="mt-4 text-xl font-medium leading-relaxed tracking-[-0.01em] text-[var(--kv-ink)] sm:text-2xl">{study.challenge}</p>
           </FadeIn>
-          <FadeIn delay={0.08} className="min-w-0">
+          <FadeIn className="min-w-0">
             <Eyebrow block>What we built</Eyebrow>
-            <p className="mt-4 text-[17px] leading-relaxed text-slate-700">{study.solution}</p>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700">{study.solution}</p>
             <div className="mt-8 flex flex-wrap gap-2">
               {study.technology.map((t) => (
                 <span key={t} className="rounded-full border border-[var(--kv-line)] bg-white px-3 py-1 text-sm font-medium text-slate-700">{t}</span>
@@ -125,7 +124,7 @@ export default function CaseStudy() {
         <Band tone="canvas">
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
             <SectionTitle>More of our work</SectionTitle>
-            <Link to="/work" className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-blue-600 sm:self-auto hover:underline sm:text-[var(--kv-ink)] sm:hover:text-blue-600">
+            <Link to="/work" className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-blue-600 sm:self-auto hover:underline sm:text-[var(--kv-ink)] sm:hover:text-blue-600">
               All work <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -145,7 +144,7 @@ export default function CaseStudy() {
         </Band>
       )}
 
-      <DarkCTA title={<>Want something <span className="text-blue-400">like {study.name}?</span></>} subtitle="Tell us what you’re building. We’ll reply within one working day with questions or a first estimate." primary={{ label: 'Start a project', to: `/start-project?from=work-${slug}` }} />
+      <DarkCTA title={<>Want something <span className="text-white/70">like {study.name}?</span></>} subtitle="Tell us what you’re building. We’ll reply within one working day with questions or a first estimate." primary={{ label: 'Start a project', to: `/start-project?from=work-${slug}` }} />
     </main>
   )
 }

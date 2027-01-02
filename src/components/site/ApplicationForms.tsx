@@ -14,7 +14,7 @@ function Done({ title, children }: { title: string; children: ReactNode }) {
     <div className="border border-[var(--kv-line)] bg-white p-8 text-center sm:p-12">
       <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
       <p className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">{title}</p>
-      <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">{children}</p>
+      <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-slate-600">{children}</p>
     </div>
   )
 }
@@ -50,7 +50,7 @@ function Chips({ options, picked, onToggle }: { options: Record<string, string>;
             type="button"
             onClick={() => onToggle(k)}
             aria-pressed={on}
-            className={`min-h-[42px] rounded-[6px] border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
+            className={`min-h-[2.625rem] rounded-[6px] border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
           >
             {label}
           </button>

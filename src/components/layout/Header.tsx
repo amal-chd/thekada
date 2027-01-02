@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Menu, X, ArrowRight, ArrowUpRight, Store, Building2, Bike, Briefcase, Handshake } from 'lucide-react'
+import { ChevronDown, ArrowRight, ArrowUpRight, Store, Building2, Bike, Briefcase, Handshake, MessageCircle, Phone } from 'lucide-react'
 import Logo from './Logo'
 import { SERVICES, PRODUCTS, PARTNER_LINKS, FEATURED_WORK, CONTACT } from '../../data/agency'
 import { caseStudies } from '../../data/caseStudies'
+import { DARK_FIELD_PATHS, PRODUCT_LOOKS } from '../../data/productVisuals'
+import Fold from '../site/Fold'
+import { useExit } from '../site/hooks'
 
 type MenuId = 'services' | 'products' | 'work'
 
@@ -23,12 +25,12 @@ function MenuItem({ to, title, desc, icon }: { to: string; title: string; desc: 
     <>
       {icon}
       <span className="min-w-0">
-        <span className="block text-[15px] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{title}</span>
-        <span className="block text-[13px] leading-snug text-slate-500">{desc}</span>
+        <span className="block text-[0.9375rem] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{title}</span>
+        <span className="block text-[0.8125rem] leading-snug text-slate-500">{desc}</span>
       </span>
     </>
   )
-  const cls = 'group flex items-start gap-3 rounded-[6px] p-2.5 transition-colors hover:bg-[var(--kv-band)]'
+  const cls = 'group flex items-start gap-3 rounded-[8px] p-2.5 transition-colors hover:bg-[var(--kv-band)]'
   return to.startsWith('http')
     ? <a href={to} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
     : <Link to={to} className={cls}>{inner}</Link>
@@ -38,7 +40,7 @@ function ServicesMenu() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_280px]">
       <div className="p-6">
-        <p className="mb-3 px-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">What we build</p>
+        <p className="mb-3 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">What we build</p>
         <div className="grid grid-cols-3 gap-1">
           {SERVICES.map((s) => (
             <MenuItem key={s.slug} to={`/services/${s.slug}`} title={s.title} desc={s.deliverables.slice(0, 2).join(' · ')} />
@@ -47,7 +49,7 @@ function ServicesMenu() {
       </div>
       <div className="flex flex-col justify-between border-l border-[var(--kv-line)] bg-[var(--kv-band)] p-6">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">Not sure yet?</p>
+          <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">Not sure yet?</p>
           <p className="font-serif-display mt-3 text-2xl leading-tight text-[var(--kv-ink)]">Tell us the problem. We’ll suggest the build.</p>
         </div>
         <Link to="/start-project" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700">
@@ -62,7 +64,7 @@ function ProductsMenu() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_280px]">
       <div className="p-6">
-        <p className="mb-3 px-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">Built and run by our team</p>
+        <p className="mb-3 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">Built and run by our team</p>
         <div className="grid grid-cols-2 gap-1">
           {PRODUCTS.map((p) => (
             <MenuItem key={p.name} to={p.to} title={p.name} desc={p.desc} icon={<ProductMark name={p.name} logo={p.logo} />} />
@@ -70,7 +72,7 @@ function ProductsMenu() {
         </div>
       </div>
       <div className="border-l border-[var(--kv-line)] bg-[var(--kv-band)] p-6">
-        <p className="mb-3 px-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">Partner with Kada</p>
+        <p className="mb-3 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">Partner with Kada</p>
         <div className="space-y-1">
           {PARTNER_LINKS.map((p) => (
             <MenuItem key={p.name} to={p.href} title={p.name} desc={p.desc} />
@@ -85,7 +87,7 @@ function WorkMenu() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_280px]">
       <div className="p-6">
-        <p className="mb-3 px-2.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">Case studies</p>
+        <p className="mb-3 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">Case studies</p>
         <div className="grid grid-cols-2 gap-1">
           {FEATURED_WORK.map((slug) => {
             const c = caseStudies[slug]
@@ -114,6 +116,7 @@ const JOIN_ICONS = [<Store key="s" />, <Building2 key="b" />, <Bike key="r" />]
 /** Partner sign-ups and careers — the old "Join us" menu, restored. */
 function JoinUsMenu() {
   const [open, setOpen] = useState(false)
+  const shown = useExit(open, 150)
   const ref = useRef<HTMLDivElement>(null)
   const location = useLocation()
   useEffect(() => setOpen(false), [location])
@@ -132,49 +135,44 @@ function JoinUsMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-1 rounded-[6px] border px-3 py-2 text-[15px] font-medium transition-colors ${open ? 'border-[var(--kv-ink)] text-[var(--kv-ink)]' : 'border-[var(--kv-line)] text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
+        className={`inline-flex items-center gap-1 rounded-[8px] border px-3 py-2 text-[0.9375rem] font-medium transition-colors ${open ? 'border-[var(--kv-ink)] text-[var(--kv-ink)]' : 'border-[var(--kv-line)] text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
       >
         Join us <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {shown && (
+          <div
             role="menu"
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.12 }}
-            className="absolute right-0 top-[calc(100%+10px)] w-[320px] rounded-[8px] border border-[var(--kv-line)] bg-white p-2 shadow-[0_24px_40px_-20px_rgba(11,27,51,0.35)]"
+            data-open={open}
+            className="kv-pop absolute right-0 top-[calc(100%+10px)] w-[20rem] rounded-[8px] border border-[var(--kv-line)] bg-white p-2 shadow-[0_24px_40px_-20px_rgba(11,27,51,0.35)]"
           >
-            <p className="px-2.5 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-500">Partner with Kada</p>
+            <p className="px-2.5 pb-1 pt-2 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-slate-500">Partner with Kada</p>
             {PARTNER_LINKS.map((p, i) => (
-              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" role="menuitem" className="group flex items-start gap-3 rounded-[6px] p-2.5 hover:bg-[var(--kv-band)]">
+              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" role="menuitem" className="group flex items-start gap-3 rounded-[8px] p-2.5 hover:bg-[var(--kv-band)]">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-blue-50 text-blue-600 [&>svg]:h-[18px] [&>svg]:w-[18px]">{JOIN_ICONS[i]}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{p.name}</span>
-                  <span className="block text-[13px] text-slate-500">{p.desc}</span>
+                  <span className="block text-[0.9375rem] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{p.name}</span>
+                  <span className="block text-[0.8125rem] text-slate-500">{p.desc}</span>
                 </span>
                 <ArrowUpRight className="mt-1 h-4 w-4 text-slate-300 group-hover:text-blue-600" />
               </a>
             ))}
             <div className="my-1 border-t border-[var(--kv-line)]" />
-            <Link to="/become-a-partner" role="menuitem" className="group flex items-start gap-3 rounded-[6px] p-2.5 hover:bg-[var(--kv-band)]">
+            <Link to="/become-a-partner" role="menuitem" className="group flex items-start gap-3 rounded-[8px] p-2.5 hover:bg-[var(--kv-band)]">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-orange-50 text-orange-600"><Handshake className="h-[18px] w-[18px]" /></span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">Become a distributor</span>
-                <span className="block text-[13px] text-slate-500">Sell Kada products in your area and earn</span>
+                <span className="block text-[0.9375rem] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">Become a distributor</span>
+                <span className="block text-[0.8125rem] text-slate-500">Sell Kada products in your area and earn</span>
               </span>
             </Link>
-            <Link to="/careers" role="menuitem" className="group flex items-start gap-3 rounded-[6px] p-2.5 hover:bg-[var(--kv-band)]">
+            <Link to="/careers" role="menuitem" className="group flex items-start gap-3 rounded-[8px] p-2.5 hover:bg-[var(--kv-band)]">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-slate-100 text-[var(--kv-ink)]"><Briefcase className="h-[18px] w-[18px]" /></span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">Work at KadaVerse</span>
-                <span className="block text-[13px] text-slate-500">Engineering, design & growth roles</span>
+                <span className="block text-[0.9375rem] font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">Work at KadaVerse</span>
+                <span className="block text-[0.8125rem] text-slate-500">Engineering, design & growth roles</span>
               </span>
             </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   )
 }
@@ -186,19 +184,108 @@ const MOBILE_GROUPS: { label: string; links: { label: string; to: string; logo?:
   { label: 'Join us', links: [...PARTNER_LINKS.map((p) => ({ label: p.name, to: p.href })), { label: 'Become a distributor', to: '/become-a-partner' }, { label: 'Work at KadaVerse', to: '/careers' }] },
 ]
 
+/** One hex colour with a little of another mixed in, as `.kv-field` does at its top edge. */
+const blend = (a: string, b: string, share: number) =>
+  '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share)).toString(16).padStart(2, '0')).join('')
+
+/** The colour at the very top of each page, so a phone's status bar blends into it. */
+function topColour(path: string) {
+  const look = PRODUCT_LOOKS[path.replace('/products/', '')]
+  if (path !== '' && !look) return '#D3E2FF'
+  return blend(look?.field ?? '#1F4FE0', look?.light ? '#FFFFFF' : '#04102E', 0.88)
+}
+
+function MenuLink({ to, children, className }: { to: string; children: ReactNode; className: string }) {
+  return to.startsWith('http')
+    ? <a href={to} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+    : <Link to={to} className={className}>{children}</Link>
+}
+
+const row = (i: number) => ({ '--i': i }) as CSSProperties
+
+/** Full-screen menu for phones and tablets. The actions sit at the bottom, where the thumb is. */
+function PhoneMenu({ open, onPick }: { open: boolean; onPick: () => void }) {
+  const [group, setGroup] = useState<string | null>(null)
+  return (
+    <div
+      id="phone-menu"
+      data-open={open}
+      // A link to the page you are on changes nothing in the router, so close on any pick.
+      onClick={(e) => { if ((e.target as HTMLElement).closest('a')) onPick() }}
+      className="kv-menu fixed inset-x-0 flex flex-col bg-white lg:hidden"
+    >
+      <nav aria-label="Menu" className="kv-gutter min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6 pt-1">
+        {MOBILE_GROUPS.map((g, i) => {
+          const isOpen = group === g.label
+          return (
+            <div key={g.label} className="kv-menu-row border-b border-[var(--kv-line)]" style={row(i)}>
+              <button
+                type="button"
+                onClick={() => setGroup(isOpen ? null : g.label)}
+                aria-expanded={isOpen}
+                aria-controls={`menu-${i}`}
+                className="flex min-h-[3.75rem] w-full items-center justify-between py-3 text-left text-[1.6rem] font-semibold tracking-[-0.035em] text-[var(--kv-ink)]"
+              >
+                {g.label}
+                <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${isOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} aria-hidden />
+              </button>
+              <Fold open={isOpen} id={`menu-${i}`}>
+                <ul className="grid grid-cols-1 gap-x-3 pb-5 min-[360px]:grid-cols-2">
+                  {g.links.map((l) => (
+                    <li key={l.label}>
+                      <MenuLink to={l.to} className="flex min-h-[3rem] items-center gap-3 rounded-[10px] py-2 pr-2 text-[0.9375rem] font-medium leading-tight text-slate-700 active:text-blue-600">
+                        {l.logo !== undefined && <ProductMark name={l.label} logo={l.logo} />}
+                        {l.label}
+                      </MenuLink>
+                    </li>
+                  ))}
+                </ul>
+              </Fold>
+            </div>
+          )
+        })}
+        {[{ label: 'About', to: '/about' }, { label: 'Contact', to: '/contact' }].map((l, i) => (
+          <Link key={l.to} to={l.to} className="kv-menu-row flex min-h-[3.75rem] items-center border-b border-[var(--kv-line)] py-3 text-[1.6rem] font-semibold tracking-[-0.035em] text-[var(--kv-ink)] last:border-0" style={row(MOBILE_GROUPS.length + i)}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="kv-menu-row kv-gutter flex shrink-0 gap-2.5 border-t border-[var(--kv-line)] pt-3" style={{ ...row(MOBILE_GROUPS.length + 2), paddingBottom: 'max(.85rem, env(safe-area-inset-bottom))' }}>
+        <Link to="/start-project" className="flex min-h-[3.25rem] flex-1 items-center justify-center rounded-[14px] bg-blue-600 text-base font-semibold text-white active:bg-blue-700">Start a project</Link>
+        <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp" className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[var(--kv-band)] text-[var(--kv-ink)]"><MessageCircle className="h-5 w-5" /></a>
+        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} aria-label={`Call ${CONTACT.phone}`} className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[var(--kv-band)] text-[var(--kv-ink)]"><Phone className="h-5 w-5" /></a>
+      </div>
+    </div>
+  )
+}
+
 export default function Header() {
   const [open, setOpen] = useState<MenuId | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
+  const [menu, setMenu] = useState<MenuId>('services')
+  const menuShown = useExit(!!open, 150)
+  const phoneMenuShown = useExit(mobileOpen, 220)
   const closeTimer = useRef<number | undefined>(undefined)
   const location = useLocation()
+  if (open && open !== menu) setMenu(open)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const root = document.documentElement
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 8)
+      // On phones the header gives its space back on the way down (touch.css).
+      if (y < 160) delete root.dataset.head
+      else if (Math.abs(y - last) < 8) return
+      else if (y > last) root.dataset.head = 'hidden'
+      else delete root.dataset.head
+      last = y
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); delete root.dataset.head }
   }, [])
 
   useEffect(() => {
@@ -207,12 +294,13 @@ export default function Header() {
   }, [location])
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    if (!mobileOpen) return
+    document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setMobileOpen(false) } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -221,17 +309,26 @@ export default function Header() {
   const leave = () => { closeTimer.current = window.setTimeout(() => setOpen(null), 120) }
 
   const path = location.pathname.replace(/\/$/, '')
+  // At the top of a page the header sits on the page's own colour.
+  const solid = scrolled || !!open || mobileOpen
+  const onField = !solid && (path === '' || DARK_FIELD_PATHS.includes(path))
+  const colour = solid ? '#FFFFFF' : topColour(path)
+  useEffect(() => {
+    // Chrome reads the meta tag; Safari tints its bars from the page background.
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', colour)
+    document.body.style.setProperty('background-color', colour)
+  }, [colour])
   const active = (prefix: string) => path === prefix || path.startsWith(prefix + '/')
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] h-[72px] border-b bg-[var(--kv-canvas)] transition-shadow ${
-        scrolled || open ? 'border-[var(--kv-line)] shadow-[0_1px_0_rgba(11,27,51,0.02)]' : 'border-transparent'
-      }`}
+      className={`kv-header fixed inset-x-0 top-0 z-[100] border-b ${
+        solid ? 'border-[var(--kv-line)] bg-white' : 'border-transparent bg-transparent'
+      } ${onField ? 'kv-header-on-field' : ''}`}
       onMouseLeave={leave}
     >
-      <div className="mx-auto flex h-full w-full max-w-[1320px] items-center gap-6 px-5 sm:px-8">
-        <Logo size={32} />
+      <div className="kv-gutter mx-auto flex h-full w-full max-w-[82.5rem] items-center gap-6">
+        <Logo size={32} variant={onField ? 'light' : 'dark'} />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {(Object.keys(MENUS) as MenuId[]).map((id) => (
@@ -241,7 +338,7 @@ export default function Header() {
               onMouseEnter={() => enter(id)}
               onClick={() => setOpen(open === id ? null : id)}
               aria-expanded={open === id}
-              className={`inline-flex items-center gap-1 rounded-[6px] px-3 py-2 text-[15px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-[8px] px-3 py-2 text-[0.9375rem] font-medium transition-colors ${
                 open === id || active(`/${id}`) ? 'text-blue-600' : 'text-[var(--kv-ink)] hover:text-blue-600'
               }`}
             >
@@ -252,20 +349,20 @@ export default function Header() {
           <Link
             to="/about"
             onMouseEnter={() => setOpen(null)}
-            className={`rounded-[6px] px-3 py-2 text-[15px] font-medium ${active('/about') ? 'text-blue-600' : 'text-[var(--kv-ink)] hover:text-blue-600'}`}
+            className={`rounded-[8px] px-3 py-2 text-[0.9375rem] font-medium ${active('/about') ? 'text-blue-600' : 'text-[var(--kv-ink)] hover:text-blue-600'}`}
           >
             About
           </Link>
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 lg:flex" onMouseEnter={() => setOpen(null)}>
-          <Link to="/contact" className="rounded-[6px] px-3 py-2 text-[15px] font-medium text-[var(--kv-ink)] hover:text-blue-600">
+          <Link to="/contact" className="rounded-[8px] px-3 py-2 text-[0.9375rem] font-medium text-[var(--kv-ink)] hover:text-blue-600">
             Contact
           </Link>
           <JoinUsMenu />
           <Link
             to="/start-project"
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-blue-600 px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-blue-700"
+            className="kv-header-cta inline-flex items-center gap-1.5 rounded-[10px] bg-blue-600 px-4 py-2.5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-blue-700"
           >
             Start a project
           </Link>
@@ -273,114 +370,29 @@ export default function Header() {
 
         <button
           type="button"
-          className="ml-auto flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--kv-ink)] hover:bg-slate-100 active:bg-slate-200 transition-colors lg:hidden"
+          className="kv-header-burger -mr-2.5 ml-auto flex h-11 w-11 items-center justify-center rounded-[10px] text-[var(--kv-ink)] transition-colors hover:bg-slate-100 lg:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
+          aria-controls="phone-menu"
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          <span aria-hidden className="kv-burger" />
         </button>
       </div>
 
       {/* Desktop mega menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key={open}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-            onMouseEnter={() => enter(open)}
-            className="absolute inset-x-0 top-full hidden border-b border-[var(--kv-line)] bg-white shadow-[0_24px_40px_-24px_rgba(11,27,51,0.25)] lg:block"
-          >
-            <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8">{MENUS[open].render()}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {menuShown && (
+        <div
+          key={menu}
+          data-open={!!open}
+          onMouseEnter={() => enter(menu)}
+          className="kv-pop absolute inset-x-0 top-full hidden border-b border-[var(--kv-line)] bg-white shadow-[0_24px_40px_-24px_rgba(11,27,51,0.25)] lg:block"
+        >
+          <div className="kv-gutter mx-auto w-full max-w-[82.5rem]">{MENUS[menu].render()}</div>
+        </div>
+      )}
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto border-t border-[var(--kv-line)] bg-[var(--kv-canvas)] overscroll-contain lg:hidden"
-            style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}
-          >
-            <div className="px-5 pb-10 pt-2">
-              {MOBILE_GROUPS.map((g) => {
-                const isOpen = mobileGroup === g.label
-                return (
-                  <div key={g.label} className="border-b border-[var(--kv-line)]">
-                    <button
-                      type="button"
-                      onClick={() => setMobileGroup(isOpen ? null : g.label)}
-                      aria-expanded={isOpen}
-                      className="flex min-h-[48px] w-full items-center justify-between py-3.5 text-lg font-semibold text-[var(--kv-ink)]"
-                    >
-                      {g.label}
-                      <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                    </button>
-                    {isOpen && (
-                      <ul className="space-y-1 pb-4">
-                        {g.links.map((l) => (
-                          <li key={l.label}>
-                            {l.to.startsWith('http') ? (
-                              <a
-                                href={l.to}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setMobileOpen(false)}
-                                className="flex min-h-[44px] items-center justify-between rounded-[8px] px-2.5 py-2.5 text-[15px] font-medium text-slate-700 active:bg-blue-50 active:text-blue-600 transition-colors"
-                              >
-                                {l.label} <ArrowUpRight className="h-4 w-4 text-slate-400" />
-                              </a>
-                            ) : (
-                              <Link
-                                to={l.to}
-                                onClick={() => setMobileOpen(false)}
-                                className="flex min-h-[44px] items-center gap-3 rounded-[8px] px-2.5 py-2.5 text-[15px] font-medium text-slate-700 active:bg-blue-50 active:text-blue-600 transition-colors"
-                              >
-                                {l.logo !== undefined && <ProductMark name={l.label} logo={l.logo} />}
-                                {l.label}
-                              </Link>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                )
-              })}
-              {[{ label: 'About', to: '/about' }, { label: 'Contact', to: '/contact' }].map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center border-b border-[var(--kv-line)] py-3 text-lg font-semibold text-[var(--kv-ink)]"
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <Link
-                to="/start-project"
-                onClick={() => setMobileOpen(false)}
-                className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-blue-600 py-3 text-base font-semibold text-white shadow-sm active:bg-blue-700"
-              >
-                Start a project
-              </Link>
-              <div className="mt-6 flex items-center justify-center gap-6 text-sm text-slate-500">
-                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="font-medium hover:text-blue-600">{CONTACT.phone}</a>
-                <span>·</span>
-                <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-blue-600">WhatsApp</a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {phoneMenuShown && <PhoneMenu open={mobileOpen} onPick={() => setMobileOpen(false)} />}
     </header>
   )
 }

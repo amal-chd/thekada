@@ -33,7 +33,7 @@ export default function Contact() {
           <div className="min-w-0">
             <Eyebrow block>Send a message</Eyebrow>
             <SectionTitle className="mt-4">Tell us what you’re working on</SectionTitle>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
               A new app, a website, or help with something already built — share what you know and we’ll take it from there.
             </p>
           </div>

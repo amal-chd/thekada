@@ -173,13 +173,13 @@ export type ProductLink = { name: string; desc: string; logo: string; to: string
 
 /** Products we built and run — used in the nav, marquee and footer. */
 export const PRODUCTS: ProductLink[] = [
-  { name: 'The Kada', desc: 'Food ordering & delivery', logo: '/products/the-kada-logo.png', to: '/products/the-kada' },
-  { name: 'Kada Dine', desc: 'Restaurant POS & QR ordering', logo: '/products/kada-dine-logo.png', to: '/products/kada-dine' },
-  { name: 'Kada Stay', desc: 'Stays & guest services', logo: '/products/kada-stay-logo.png', to: '/products/kada-stay' },
-  { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.png', to: '/products/kada-delivery' },
-  { name: 'Sellix', desc: 'Online storefronts', logo: '/products/sellix-logo.png', to: '/products/sellix' },
-  { name: 'Kada Ledger', desc: 'Digital khata · early access', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
-  { name: 'SiteCommons', desc: 'Construction management · early access', logo: '/products/sitecommons-logo.svg', to: '/products/sitecommons' },
+  { name: 'The Kada', desc: 'Food ordering & delivery', logo: '/products/the-kada-logo.webp', to: '/products/the-kada' },
+  { name: 'Kada Dine', desc: 'Restaurant POS & QR ordering', logo: '/products/kada-dine-logo.webp', to: '/products/kada-dine' },
+  { name: 'Kada Stay', desc: 'Stays & guest services', logo: '/products/kada-stay-logo.webp', to: '/products/kada-stay' },
+  { name: 'Kada Delivery', desc: 'Rider app & dispatch', logo: '/products/kada-delivery-logo.webp', to: '/products/kada-delivery' },
+  { name: 'Sellix', desc: 'Online storefronts', logo: '/products/sellix-logo.webp', to: '/products/sellix' },
+  { name: 'Kada Ledger', desc: 'Khata, GST billing & stock', logo: '/products/kada-ledger-logo.svg', to: '/products/kada-ledger' },
+  { name: 'SiteCommons', desc: 'Construction management', logo: '/products/sitecommons-logo.svg', to: '/products/sitecommons' },
   { name: puzlume.name, desc: 'Mobile puzzle game', logo: puzlume.logo, to: puzlume.path },
 ]
 
@@ -203,14 +203,16 @@ export const SHOTS = {
   webOrder: '/shots/web-order.webp',
   webRestaurant: '/shots/web-restaurant.webp',
   webHome: '/shots/web-home.webp',
-  customerHome: '/shots/app-customer-home.webp',
-  hostToday: '/shots/app-host-today.webp',
-  hostRooms: '/shots/app-host-rooms.webp',
-  hostResidents: '/shots/app-host-residents.webp',
-  hostRent: '/shots/app-host-rent.webp',
+  customerHome: '/shots/products/kada/phone-home.webp',
+  hostToday: '/shots/products/stay/phone-today.webp',
+  hostRooms: '/shots/products/stay/phone-rooms.webp',
+  hostResidents: '/shots/products/stay/phone-residents.webp',
+  hostRent: '/shots/products/stay/phone-rent.webp',
   hostDark: '/shots/app-host-dark.webp',
   hostLogin: '/shots/app-host-login.webp',
-  riderLogin: '/shots/app-rider-login.webp',
+  riderHome: '/shots/products/rider/phone-home.webp',
+  dineHome: '/shots/products/dine/phone-home.webp',
+  dinePos: '/shots/products/dine/phone-pos.webp',
   // Phone-size captures of live sites (order.thekada.in etc.)
   mOrderHome: '/shots/m-order-home.webp',
   mOrderBrowse: '/shots/m-order-browse.webp',
@@ -221,42 +223,6 @@ export const SHOTS = {
   mPartner: '/shots/m-partner.webp',
   mSellix: '/shots/m-sellix.webp',
   mInspiro: '/shots/m-inspiro.webp',
-}
-
-export type Screen = { src: string; label: string; kind: 'web' | 'phone'; url?: string }
-
-/** Real screens per product, for galleries on product pages. */
-export const PRODUCT_SCREENS: Record<string, Screen[]> = {
-  'the-kada': [
-    { src: '/shots/web-order.webp', label: 'Browse restaurants', kind: 'web', url: 'order.thekada.in' },
-    { src: '/shots/m-order-rest.webp', label: 'Menu & cart on a phone', kind: 'phone' },
-    { src: '/shots/app-customer-home.webp', label: 'Customer app home', kind: 'phone' },
-    { src: '/shots/m-order-search.webp', label: 'Search', kind: 'phone' },
-    { src: '/shots/web-restaurant.webp', label: 'Restaurant page', kind: 'web', url: 'order.thekada.in/restaurant' },
-    { src: '/shots/m-order-browse.webp', label: 'Offers & categories', kind: 'phone' },
-  ],
-  'kada-dine': [
-    { src: '/shots/work/kadadine-web.webp', label: 'Kada Dine website', kind: 'web', url: 'kadadine.thekada.in' },
-    { src: '/shots/m-dine.webp', label: 'On a phone', kind: 'phone' },
-  ],
-  'kada-stay': [
-    { src: '/shots/app-host-today.webp', label: 'Host app — today', kind: 'phone' },
-    { src: '/shots/app-host-rooms.webp', label: 'Rooms & beds', kind: 'phone' },
-    { src: '/shots/app-host-residents.webp', label: 'Residents', kind: 'phone' },
-    { src: '/shots/app-host-rent.webp', label: 'Monthly rent', kind: 'phone' },
-    { src: '/shots/app-host-dark.webp', label: 'Dark mode', kind: 'phone' },
-    { src: '/shots/work/kadahost-web.webp', label: 'Host website', kind: 'web', url: 'host.thekada.in' },
-  ],
-  'kada-delivery': [
-    { src: '/shots/work/partner-d.webp', label: 'Rider sign-up site', kind: 'web', url: 'partner.thekada.in' },
-    { src: '/shots/app-rider-login.webp', label: 'Rider app', kind: 'phone' },
-    { src: '/shots/m-partner.webp', label: 'Apply from a phone', kind: 'phone' },
-  ],
-  sellix: [
-    { src: '/shots/work/sellix.webp', label: 'A storefront template', kind: 'web', url: 'sellix.thekada.in/preview' },
-    { src: '/shots/m-sellix.webp', label: 'On a phone', kind: 'phone' },
-    { src: '/shots/work/sellix-pricing.webp', label: 'Plans', kind: 'web', url: 'sellix.thekada.in/pricing' },
-  ],
 }
 
 /** Which work best shows each service (slugs from data/work). */

@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════════════════════════
+   MOTION SYSTEM
+
+   Load      .kv-rise (headline words), .kv-enter (everything beside them)
+   Scroll    .kv-stage + .kv-drift (depth inside a picture), .kv-settle (a picture
+             growing into place), .kv-line / .kv-node (process line), .kv-scrub (statement)
+   Story     .kv-wipe (product page stage)
+
+   Scroll effects are CSS scroll timelines, so they run off the main thread. Browsers
+   without them, and visitors who ask for less motion, get the finished layout: nothing
+   here is ever needed to see the content.
+   ═══════════════════════════════════════════════════════════ */
+
+/* One word of a headline, rising out of its own line. The padding keeps descenders
+   inside the mask; the negative margin takes the space back. */
+.kv-rise {
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
+  vertical-align: top;
+  padding: .1em .05em .18em;
+  margin: -.1em -.05em -.18em;
+}
+.kv-rise > span { display: inline-block; }
+
+@keyframes kv-rise { from { transform: translateY(115%) rotate(3deg); } }
+@keyframes kv-enter { from { opacity: 0; transform: translateY(20px); } }
+@keyframes kv-lift { from { transform: translateY(46%); } }
+@keyframes kv-page { from { opacity: 0; transform: translateY(10px); } }
+
+@keyframes kv-drift { from { transform: translateY(var(--from, 6%)); } to { transform: translateY(var(--to, -3%)); } }
+@keyframes kv-drift-x { from { transform: translateX(var(--from, 6%)); } to { transform: translateX(var(--to, -3%)); } }
+@keyframes kv-settle { from { transform: translateY(48px) scale(.93); } }
+@keyframes kv-grow-x { from { transform: scaleX(0); } }
+@keyframes kv-grow-y { from { transform: scaleY(0); } }
+@keyframes kv-node { from { background-color: #fff; color: #64748B; border-color: var(--kv-line); } }
+@keyframes kv-light { from { opacity: .16; } }
+@keyframes kv-fan { to { transform: translateY(var(--fan, 0)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kv-rise > span {
+    transform-origin: 0 100%;
+    animation: kv-rise .95s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 42ms);
+  }
+  .kv-enter { animation: kv-enter .9s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  .kv-lift { animation: kv-lift 1.25s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  /* Only after the first in-site navigation, so the first paint is never delayed. */
+  html[data-nav] main { animation: kv-page .45s var(--ease-out); }
+
+  @supports (animation-timeline: view()) {
+    .kv-stage { view-timeline: --stage block; }
+    .kv-drift { animation: kv-drift linear both; animation-timeline: --stage; }
+    /* Inside a swipe rail the depth follows the swipe instead. */
+    .kv-rail .kv-stage { view-timeline: --stage inline; }
+    .kv-rail .kv-drift { animation-name: kv-drift-x; }
+
+    .kv-settle { animation: kv-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .kv-fan { animation: kv-fan linear both; animation-timeline: scroll(root); animation-range: 0 760px; }
+
+    .kv-process { view-timeline: --process block; }
+    .kv-line { transform-origin: 0 0; animation: kv-grow-y linear both; animation-timeline: --process; animation-range: cover 22% cover 62%; }
+    .kv-node {
+      animation: kv-node linear both;
+      animation-timeline: --process;
+      animation-range: cover calc(20% + var(--i) * 12%) cover calc(25% + var(--i) * 12%);
+    }
+    @media (min-width: 1024px) { .kv-line { animation-name: kv-grow-x; } }
+
+    .kv-scrub { view-timeline: --scrub block; }
+    .kv-scrub > span {
+      animation: kv-light linear both;
+      animation-timeline: --scrub;
+      animation-range: cover calc(18% + var(--p) * 30%) cover calc(26% + var(--p) * 30%);
+    }
+  }
+}
+
+/* Colour fields: one flat brand or product colour, lit from below, with fine grain. */
+.kv-field {
+  position: relative;
+  isolation: isolate;
+  background: var(--field, #1F4FE0);
+}
+.kv-field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 62% at 50% 108%, color-mix(in srgb, var(--field, #1F4FE0) var(--glow, 62%), #fff) 0%, transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--field, #1F4FE0) 88%, var(--shade, #04102E)) 0%, transparent 46%);
+}
+
+/* Product page stage: each chapter's picture wipes up over the one before it. */
+.kv-wipe {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0 round 24px);
+  transition: clip-path .9s var(--ease-out);
+}
+.kv-wipe[data-on='true'] { clip-path: inset(0 0 0 0 round 24px); }
+.kv-wipe > * { transform: translateY(9%); transition: transform 1.1s var(--ease-out); }
+.kv-wipe[data-on='true'] > * { transform: none; }
+@media (prefers-reduced-motion: reduce) { .kv-wipe, .kv-wipe > * { transition: none; transform: none; } }
+
+/* Header over a colour field: redefining the tokens flips every link at once. */
+.kv-header-on-field { --kv-ink: #fff; --kv-line: rgba(255, 255, 255, .32); }
+.kv-header-on-field nav :is(a, button):hover,
+.kv-header-on-field :is(a, button):hover { color: #fff; }
+.kv-header-on-field .kv-header-cta { background: #fff; color: #1D4ED8; }
+.kv-header-on-field .kv-header-cta:hover { background: #EAF1FF; color: #1D4ED8; }
+.kv-header-on-field .kv-header-burger:hover { background: rgba(255, 255, 255, .14); }
+
+/* Stacking cards. They pin only where a whole card fits on screen. */
+.kv-stack-card { height: clamp(540px, calc(100svh - 118px), 43.75rem); margin-bottom: 20px; }
+@media (min-height: 640px) {
+  .kv-stack-card { position: sticky; top: calc(var(--bar) + 14px + var(--i) * 8px); transition: top .38s var(--ease-out); }
+}
+.kv-header-on-field [role='menu'] { --kv-ink: #0B1B33; --kv-line: #DCE3EE; }
+
+/* The current section's menu item, which is blue everywhere else. */
+.kv-header-on-field .text-blue-600 { color: #fff; text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.kv-header-on-field [role='menu'] .text-blue-600 { color: #2563EB; text-decoration: none; }
+
+/* In a tall panel a desktop screen is shown larger and runs off the right edge. */
+@container (max-aspect-ratio: 1/1) { .kv-stage-web.kv-stage-web { width: 128%; } }

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { Trash2, CheckCircle2, AlertCircle, Mail, MapPin, Smartphone, FileText, ArrowRight, HelpCircle } from 'lucide-react'
 import Container from '../components/ui/Container'
 import { SpotlightCard } from '../components/ui'
@@ -78,7 +77,6 @@ export default function DeleteAccount() {
         eyebrow="Account & data"
         title={<>Delete your account <span className="text-blue-600">and data</span></>}
         subtitle={<>Ask us to permanently delete your account and personal data from any Kada app. Use this form, or do it inside the app.</>}
-        topOffset={72}
       />
 
       {/* Main Content Grid */}
@@ -89,9 +87,8 @@ export default function DeleteAccount() {
             {/* Left Form Panel */}
             <div>
               <SpotlightCard className="card-premium" style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)', borderRadius: 16, background: '#FFFFFF', border: '1px solid var(--border)' }}>
-                <AnimatePresence mode="wait">
                   {submittedId ? (
-                    <motion.div key="success" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} style={{ textAlign: 'center', padding: '1.5rem 0' }}>
+                    <div className="kv-enter" style={{ textAlign: 'center', padding: '1.5rem 0' }}>
                       <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(16, 185, 129, 0.12)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
                         <CheckCircle2 size={36} />
                       </div>
@@ -108,9 +105,9 @@ export default function DeleteAccount() {
                       <button onClick={() => { setSubmittedId(null); setIdentifier(''); setReason(''); setConfirmed(false) }} style={{ padding: '0.75rem 1.75rem', borderRadius: 12, background: 'var(--ink)', color: '#FFFFFF', fontWeight: 600, fontSize: '0.875rem', border: 'none', cursor: 'pointer', transition: 'all 0.2s ease' }}>
                         Make another request
                       </button>
-                    </motion.div>
+                    </div>
                   ) : (
-                    <motion.form key="form" onSubmit={handleSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
+                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
                       <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1.1rem' }}>
                         <h2 style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <Trash2 size={20} color="#EF4444" /> Request deletion
@@ -161,9 +158,8 @@ export default function DeleteAccount() {
                       <button type="submit" disabled={isSubmitting} style={{ minHeight: '48px', padding: '0.95rem', borderRadius: 12, background: isSubmitting ? '#94A3B8' : '#DC2626', color: '#FFFFFF', fontWeight: 600, fontSize: '0.925rem', border: 'none', cursor: isSubmitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', transition: 'all 0.2s ease', }}>
                         {isSubmitting ? 'Sending…' : 'Request permanent deletion'} <ArrowRight size={17} />
                       </button>
-                    </motion.form>
+                    </form>
                   )}
-                </AnimatePresence>
               </SpotlightCard>
             </div>
 

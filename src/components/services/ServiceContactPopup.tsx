@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react'
+import { useState, useEffect, useRef, type FormEvent, type PointerEvent } from 'react'
 import { useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle2, MessageCircle, Loader2, AlertCircle, ArrowRight } from 'lucide-react'
 import { submitProjectEnquiry } from '@/lib/publicForms'
 import { servicePages, serviceAliases } from '../../data/servicePages'
@@ -47,6 +46,32 @@ const SERVICE_SHORT: Record<string, string> = {
   'cloud-devops': 'cloud',
   'digital-transformation': 'digital',
   'digital-marketing': 'marketing',
+}
+
+/** The handle on the phone sheet: pull it down to close. Sits directly inside the sheet. */
+function Grip({ onClose }: { onClose: () => void }) {
+  const from = useRef<number | null>(null)
+  const pull = (e: PointerEvent<HTMLElement>, y: number, settle = false) =>
+    e.currentTarget.parentElement?.setAttribute('style', `transform: translateY(${y}px); transition: ${settle ? 'transform .3s cubic-bezier(.16, 1, .3, 1)' : 'none'}`)
+  const end = (e: PointerEvent<HTMLElement>) => {
+    if (from.current === null) return
+    const pulled = e.clientY - from.current
+    from.current = null
+    if (e.type === 'pointerup' && pulled > 90) onClose()
+    else pull(e, 0, true)
+  }
+  return (
+    <div
+      aria-hidden
+      className="sticky top-0 z-10 flex h-8 cursor-grab touch-none items-center justify-center bg-white sm:hidden"
+      onPointerDown={(e) => { from.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId) }}
+      onPointerMove={(e) => { if (from.current !== null) pull(e, Math.max(0, e.clientY - from.current)) }}
+      onPointerUp={end}
+      onPointerCancel={end}
+    >
+      <span className="h-1.5 w-10 rounded-full bg-slate-300" />
+    </div>
+  )
 }
 
 export default function ServiceContactPopup() {
@@ -207,58 +232,47 @@ export default function ServiceContactPopup() {
   )
 
   return (
-    <AnimatePresence>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="service-contact-popup-title"
-        className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5"
+        className="fixed inset-0 z-[120] flex items-end justify-center sm:items-center sm:p-5"
       >
         {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={handleClose}
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
-        />
+        <div onClick={handleClose} className="kv-scrim fixed inset-0 bg-slate-900/60" />
 
         {/* Modal Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        <div
           ref={dialogRef}
           tabIndex={-1}
           data-lenis-prevent
-          className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[16px] border border-[var(--kv-line)] bg-white shadow-2xl !outline-none"
+          className="kv-dialog relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[24px] border sm:rounded-[16px] border-[var(--kv-line)] bg-white shadow-2xl !outline-none"
         >
+          <Grip onClose={handleClose} />
           {/* Close button */}
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close contact popup"
-            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-[6px] text-slate-500 transition-colors hover:bg-[var(--kv-band)] hover:text-[var(--kv-ink)]"
+            className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-[6px] text-slate-500 transition-colors hover:bg-[var(--kv-band)] hover:text-[var(--kv-ink)]"
           >
             <X className="h-5 w-5" />
           </button>
 
-          <div className="p-6 sm:p-7">
+          <div className="px-6 pb-6 pt-2 sm:p-7">
             {isSuccess ? (
               <div className="py-6 text-center">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
                 <h2 id="service-contact-popup-title" className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Thanks — we’ve got it</h2>
-                <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-slate-600">We reply within one working day with questions, a call slot or a first estimate.</p>
-                <button type="button" onClick={handleClose} className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[var(--kv-ink)] px-5 text-[15px] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white">Close</button>
+                <p className="mx-auto mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-slate-600">We reply within one working day with questions, a call slot or a first estimate.</p>
+                <button type="button" onClick={handleClose} className="mt-6 inline-flex min-h-[2.75rem] items-center justify-center rounded-[6px] border border-[var(--kv-ink)] px-5 text-[0.9375rem] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white">Close</button>
               </div>
             ) : (
               <FieldErrorContext.Provider value={error}>
                 <h2 id="service-contact-popup-title" className="pr-10 text-2xl font-semibold leading-tight tracking-[-0.02em] text-[var(--kv-ink)]">
                   {serviceConfig && SERVICE_SHORT[slug] ? `Have ${/^[aeiou]/i.test(SERVICE_SHORT[slug]) ? 'an' : 'a'} ${SERVICE_SHORT[slug]} project in mind?` : 'Have a project in mind?'}
                 </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">Tell us what you need. We reply within one working day.</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">Tell us what you need. We reply within one working day.</p>
 
                 {error && !error.id && (
                   <p role="alert" className="mt-4 flex items-start gap-2 rounded-[6px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
@@ -286,7 +300,7 @@ export default function ServiceContactPopup() {
                       <textarea id="popup-message" rows={2} className={INPUT} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="What should it do, and who is it for?" />
                     </Field>
                   </div>
-                  <button type="submit" disabled={isSubmitting} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[6px] bg-blue-600 px-6 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
+                  <button type="submit" disabled={isSubmitting} className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[6px] bg-blue-600 px-6 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
                     {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>Get a free estimate <ArrowRight className="h-4 w-4" /></>}
                   </button>
                 </form>
@@ -296,8 +310,7 @@ export default function ServiceContactPopup() {
               </FieldErrorContext.Provider>
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
-    </AnimatePresence>
   )
 }

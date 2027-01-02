@@ -11,7 +11,7 @@ export const STORE_APPS: Record<string, StoreApp> = {
   'the-kada': {
     name: 'The Kada',
     desc: 'Order food, book a table or find a stay.',
-    logo: '/products/the-kada-logo.png',
+    logo: '/products/the-kada-logo.webp',
     to: '/products/the-kada',
     appStore: 'https://apps.apple.com/in/app/the-kada/id6754100479',
     playStore: 'https://play.google.com/store/apps/details?id=com.thekada.app',
@@ -19,10 +19,24 @@ export const STORE_APPS: Record<string, StoreApp> = {
   'kada-dine': {
     name: 'Kada Dine',
     desc: 'Billing, QR ordering and stock for restaurants.',
-    logo: '/products/kada-dine-logo.png',
+    logo: '/products/kada-dine-logo.webp',
     to: '/products/kada-dine',
     appStore: 'https://apps.apple.com/in/app/kada-dine-pos-qr/id6761130503',
     playStore: 'https://play.google.com/store/apps/details?id=com.kada.restaurant_os.vendor',
+  },
+  sellix: {
+    name: 'Sellix',
+    desc: 'Build and run your online shop.',
+    logo: '/products/sellix-logo.webp',
+    to: '/products/sellix',
+    playStore: 'https://play.google.com/store/apps/details?id=com.sellrapp.app',
+  },
+  'kada-ledger': {
+    name: 'Kada Ledger',
+    desc: 'Khata, GST invoices and stock.',
+    logo: '/products/kada-ledger-logo.svg',
+    to: '/products/kada-ledger',
+    playStore: 'https://play.google.com/store/apps/details?id=com.thekadaledger.app',
   },
   puzlume: {
     name: puzlume.name,

@@ -26,7 +26,6 @@ export default function GiftClaim() {
     <main className="bg-slate-50 min-h-[70vh] pb-16">
       <Seo title="Claim your Kada Gift Card" description="Open The Kada app to claim your gift card." noindex />
       <PageHeader
-        topOffset={72}
         eyebrow="Kada Gift Card"
         title="You’ve received a gift card"
         subtitle="Claim it in The Kada app: open Profile → Gift Cards → Claim, then paste this link."
@@ -35,7 +34,7 @@ export default function GiftClaim() {
         <button
           type="button"
           onClick={copy}
-          className="min-h-[48px] !rounded-[6px] bg-blue-600 px-5 text-base font-semibold text-white hover:bg-blue-700 transition-colors"
+          className="min-h-[3rem] !rounded-[6px] bg-blue-600 px-5 text-base font-semibold text-white hover:bg-blue-700 transition-colors"
         >
           {copied ? 'Link copied — paste it in the app' : 'Copy claim link'}
         </button>

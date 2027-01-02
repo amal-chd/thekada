@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect, lazy, Suspense } from 'react'
+import { useEffect, useRef, lazy, Suspense } from 'react'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import { ScrollRestorer, ScrollToTopButton } from './components/shared/ScrollToTop'
@@ -97,6 +97,11 @@ const NO_FOOTER_ROUTES: string[] = []
 
 export function AppContent() {
   const { pathname } = useLocation()
+  // Turns on the page-change fade (motion.css) from the second page onwards.
+  const landed = useRef(pathname)
+  useEffect(() => {
+    if (landed.current !== pathname) document.documentElement.dataset.nav = ''
+  }, [pathname])
   const hideFooter = NO_FOOTER_ROUTES.includes(pathname.replace(/\/+$/, ''))
 
   return (

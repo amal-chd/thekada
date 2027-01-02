@@ -1,6 +1,8 @@
 import Seo from '../components/Seo'
-import { Hero, WhatWeBuild, SelectedWork, ProductsWeRun } from '../components/home/HomeSections'
-import { Band, Container, DarkCTA, FaqList, FadeIn } from '../components/site/kit'
+import { Hero, Statement, ProductStack, GetTheApps, Closing } from '../components/home/HomeSections'
+import ServiceRail from '../components/home/ServiceRail'
+import WorkTrack from '../components/home/WorkTrack'
+import { Band, FaqList } from '../components/site/kit'
 import HowWeWork from '../components/site/HowWeWork'
 import PosterRail from '../components/site/PosterRail'
 import { AGENCY_FAQ } from '../data/agency'
@@ -9,8 +11,8 @@ import { faqLd } from '../lib/schema'
 
 /**
  * Homepage, in the order a prospective client asks their questions:
- * what do you build → show me → do you know what you're doing (own products) →
- * how does it work → common questions → start.
+ * what are you → do you know what you're doing (our own products) → what can you build
+ * for me → who for → how does it work → can I try it → common questions → start.
  */
 export default function Home() {
   return (
@@ -23,22 +25,12 @@ export default function Home() {
       />
 
       <Hero />
-      <WhatWeBuild />
-      <SelectedWork />
-      <ProductsWeRun />
-
-      <section className="bg-[var(--kv-ink)] py-20 sm:py-28">
-        <Container>
-          <FadeIn className="mx-auto max-w-4xl text-center">
-            <blockquote className="font-serif-display text-[1.8rem] leading-[1.15] text-white text-balance sm:text-[2.75rem]">
-              “We don’t hand over a build and disappear. We run our own platforms on the same stack we’ll use for yours.”
-            </blockquote>
-            <p className="mt-8 text-sm font-semibold text-white">The KadaVerse team <span className="font-normal text-slate-400">· Kannur, Kerala</span></p>
-          </FadeIn>
-        </Container>
-      </section>
-
-      <HowWeWork />
+      <Statement />
+      <ProductStack />
+      <ServiceRail />
+      <WorkTrack />
+      <HowWeWork tone="canvas" />
+      <GetTheApps />
 
       <PosterRail
         tone="canvas"
@@ -52,10 +44,7 @@ export default function Home() {
         <FaqList items={AGENCY_FAQ.slice(0, 5)} title="Questions clients ask first" />
       </Band>
 
-      <DarkCTA
-        title={<>Have an idea? <span className="text-blue-400">Let’s talk.</span></>}
-        subtitle="A sentence is enough to start. We reply within one working day."
-      />
+      <Closing />
     </main>
   )
 }

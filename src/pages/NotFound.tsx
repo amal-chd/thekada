@@ -23,12 +23,12 @@ export default function NotFound() {
           { label: 'Contact us', to: '/contact' },
         ]}
       >
-        <nav aria-label="Popular pages" className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-[var(--kv-line)] pt-8">
+        <nav aria-label="Popular pages" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--kv-line)] pt-8">
           {quickLinks.map((link) => (
             <Link
               key={link.label}
               to={link.path}
-              className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[var(--kv-ink)] underline-offset-4 hover:text-blue-600 hover:underline"
+              className="inline-flex min-h-[2.75rem] items-center text-[0.9375rem] font-semibold text-[var(--kv-ink)] underline-offset-4 hover:text-blue-600 hover:underline"
             >
               {link.label} →
             </Link>

@@ -85,6 +85,9 @@ function renderRoute(route, AppContent) {
     const stream = renderToPipeableStream(
       createElement(StaticRouter, { location: route }, createElement(AppContent)),
       {
+        // Above this size React ships the page hidden behind its loading spinner and
+        // reveals it by script. These are finished pages, so write them out whole.
+        progressiveChunkSize: Number.MAX_SAFE_INTEGER,
         onAllReady() { stream.pipe(output) },
         onShellError(error) {
           clearTimeout(timeout)

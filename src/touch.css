@@ -1,0 +1,186 @@
+/* ═══════════════════════════════════════════════════════════
+   PHONES, TOUCH AND SCREEN SIZES
+
+   --head  the header's height            --bar  how much of it is on screen right now
+   Phones  the header tucks away on the way down and returns on the way up; pictures stay
+           pinned while the words change; the main action waits in thumb reach
+   Touch   every control answers a press; rails swell the card you swipe to
+   Big     from 1800px the whole site scales up with the screen (everything is in rem)
+   ═══════════════════════════════════════════════════════════ */
+
+:root { --head: 72px; --bar: 72px; }
+@media (max-width: 1023px) {
+  :root { --head: 60px; --bar: 60px; }
+  html[data-head='hidden'] { --bar: 0px; }
+}
+
+/* Large monitors: type, spacing and columns grow together. Height keeps ultrawides calm. */
+@media (min-width: 1800px) {
+  html { font-size: clamp(100%, min(.7vw + 3.4px, 1.55vh), 28px); }
+  :root { --head: 4.5rem; --bar: 4.5rem; }
+}
+
+/* Clear of the notch when a phone is on its side. */
+.kv-gutter { padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
+@media (min-width: 640px) { .kv-gutter { padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+
+/* In-page links stop below the header. */
+:where([id]) { scroll-margin-top: 88px; }
+
+/* iOS zooms into any field smaller than this. */
+@media (hover: none) { input, select, textarea { font-size: max(16px, 1rem) !important; } }
+
+/* ─────────────── Header ─────────────── */
+.kv-header { height: var(--head); transition: transform .38s var(--ease-out), background-color .3s, border-color .3s; }
+@media (max-width: 1023px) {
+  html[data-head='hidden'] .kv-header:not(:focus-within) { transform: translateY(-101%); }
+}
+.kv-under-head { top: var(--bar); transition: top .38s var(--ease-out); }
+
+/* Two bars that cross. */
+.kv-burger { position: relative; display: block; width: 22px; height: 12px; }
+.kv-burger::before, .kv-burger::after {
+  content: ''; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+  transition: top .2s .16s var(--ease), transform .24s var(--ease);
+}
+.kv-burger::before { top: 0; }
+.kv-burger::after { top: 10px; }
+[aria-expanded='true'] > .kv-burger::before { top: 5px; transform: rotate(45deg); transition-delay: 0s, .16s; }
+[aria-expanded='true'] > .kv-burger::after { top: 5px; transform: rotate(-45deg); transition-delay: 0s, .16s; }
+
+/* Phone menu: the sheet opens downwards and its rows follow. */
+@keyframes kv-sheet { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes kv-row { from { opacity: 0; transform: translateY(22px); } }
+@keyframes kv-pop { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes kv-up { from { transform: translateY(100%); } }
+@keyframes kv-fade { from { opacity: 0; } }
+.kv-menu { top: var(--head); height: calc(100dvh - var(--head)); animation: kv-sheet .5s var(--ease-out) both; }
+.kv-menu[data-open='false'] { animation: kv-sheet .22s var(--ease) reverse both; }
+.kv-menu-row { animation: kv-row .6s var(--ease-out) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
+.kv-pop { animation: kv-pop .16s var(--ease-out); transition: opacity .15s, transform .15s; }
+.kv-pop[data-open='false'] { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+
+/* ─────────────── Folding content ─────────────── */
+.kv-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .36s var(--ease-out), visibility 0s .36s; }
+.kv-fold > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s; }
+.kv-fold[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.kv-fold[data-open='true'] > div { opacity: 1; }
+
+@media (min-width: 768px) { .kv-fold-wide { visibility: visible; grid-template-rows: 1fr; } .kv-fold-wide > div { opacity: 1; overflow: visible; } }
+
+/* ─────────────── Pinned picture, moving words ───────────────
+   Phones and upright tablets: the picture stays under the header while the chapters pass
+   beneath it. Short screens get each chapter with its own picture instead. */
+.kv-pin-stage { display: none; }
+@media (max-width: 1023px) and (min-height: 620px) {
+  .kv-pin-col { display: contents; }
+  .kv-pin-stage {
+    display: block;
+    position: sticky;
+    top: calc(var(--bar) + var(--sub, 0px));
+    z-index: 5;
+    margin-inline: -1.25rem;
+    padding: 12px 1.25rem 0;
+    background: var(--pin-bg, #fff);
+    transition: top .38s var(--ease-out);
+  }
+  .kv-pin-stage::after {
+    content: ''; position: absolute; inset: 100% 0 auto; height: 28px; pointer-events: none;
+    background: linear-gradient(var(--pin-bg, #fff), transparent);
+  }
+  .kv-pin-frame { position: relative; height: clamp(260px, 43svh, 560px); }
+  .kv-pin-list > * { min-height: 54svh; padding-top: 44px; }
+  .kv-pin-list > :last-child { min-height: 0; }
+  .kv-pin-own { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .kv-pin-stage { margin-inline: -2rem; padding-inline: 2rem; } }
+@media (min-width: 1024px) {
+  .kv-pin-stage { display: block; position: sticky; top: 9.5rem; }
+  .kv-pin-frame { position: relative; height: calc(100svh - 11rem); min-height: 26rem; max-height: 42.5rem; }
+  .kv-pin-own { display: none; }
+}
+/* Which chapter you are on, as in a phone story. */
+.kv-pin-steps { display: flex; gap: 6px; padding: 12px 2px 0; }
+.kv-pin-steps > span { height: 3px; flex: 1; border-radius: 9px; background: color-mix(in srgb, var(--pin-accent, #2563EB) 22%, #fff); overflow: hidden; }
+.kv-pin-steps > span::after { content: ''; display: block; height: 100%; border-radius: inherit; background: var(--pin-accent, #2563EB); transform: scaleX(0); transform-origin: 0 0; transition: transform .5s var(--ease-out); }
+.kv-pin-steps > [data-on='true']::after { transform: none; }
+@media (min-width: 1024px) { .kv-pin-steps { display: none; } }
+
+/* ─────────────── Action bar ─────────────── */
+.kv-action-bar {
+  position: fixed;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--kv-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 44px -14px rgba(11, 27, 51, .42);
+  transform: translateY(calc(100% + 32px));
+  visibility: hidden;
+  transition: transform .5s var(--ease-out), visibility 0s .5s;
+}
+.kv-action-bar[data-show='true'] { transform: none; visibility: visible; transition-delay: 0s; }
+@media (min-width: 768px) { .kv-action-bar { display: none; } }
+
+.kv-to-top { right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); transition: opacity .25s, transform .35s var(--ease-out); }
+.kv-to-top[data-show='false'] { opacity: 0; transform: translateY(16px) scale(.85); pointer-events: none; }
+@media (max-width: 1023px) {
+  /* Only when heading back up, which is when it is wanted. */
+  html[data-head='hidden'] .kv-to-top { opacity: 0; transform: translateY(16px) scale(.85); pointer-events: none; }
+}
+@media (max-width: 767px) { html:has(.kv-action-bar) .kv-to-top { display: none; } }
+
+/* ─────────────── Bottom sheet (dialogs on phones) ─────────────── */
+.kv-scrim { animation: kv-fade .25s both; }
+.kv-dialog { animation: kv-pop .25s var(--ease-out) both; }
+@media (max-width: 639px) {
+  .kv-dialog { animation: kv-up .5s var(--ease-out) backwards; padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* ─────────────── Touch ─────────────── */
+@media (hover: none) {
+  footer a, .legal-nav-links > a { min-height: 44px; }
+  main a.group, main button, footer button { transition: scale .35s var(--ease-out), color .2s, background-color .2s, border-color .2s; }
+  main a.group:active { scale: .975; transition-duration: .12s; }
+  main button:active { scale: .98; transition-duration: .12s; }
+}
+@keyframes kv-rail-in { from { opacity: .55; transform: scale(.9); } }
+@keyframes kv-reveal { from { opacity: 0; transform: translateY(28px); } }
+@keyframes kv-sink { to { transform: scale(calc(1 - (var(--n) - 1 - var(--i)) * .03)); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kv-reveal { animation: kv-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
+
+    .kv-stack { view-timeline: --stack block; }
+    .kv-stack-card > div {
+      transform-origin: 50% 0;
+      animation: kv-sink linear both;
+      animation-timeline: --stack;
+      animation-range: contain calc(var(--i) / var(--n) * 100%) contain 100%;
+    }
+
+    /* The next card grows into place under the finger. */
+    @media (hover: none) {
+      .kv-rail > li {
+        transform-origin: 0 50%;
+        animation: kv-rail-in linear both;
+        animation-timeline: view(inline);
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}
+
+/* ─────────────── Phones on their side, and other short windows ─────────────── */
+@media (max-height: 520px) and (orientation: landscape) {
+  .kv-hero { padding-top: calc(var(--head) + 28px) !important; padding-bottom: 2.5rem; }
+  .kv-hero h1 { font-size: 2.5rem; }
+  .kv-hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .kv-hero-split > :last-child { align-self: end; }
+  .kv-hero-split .kv-stage { aspect-ratio: 1; }
+  .kv-hero:has(.kv-hero-split) { padding-bottom: 0; }
+}

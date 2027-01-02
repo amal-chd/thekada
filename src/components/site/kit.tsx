@@ -7,16 +7,17 @@
  */
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, AnimatePresence } from 'framer-motion'
-import { Plus, Minus, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { heading } from '../../lib/heading'
+import { RiseText } from './motion'
+import Fold from './Fold'
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to)
 
 /* ─────────────── Layout ─────────────── */
 
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`}>{children}</div>
+  return <div className={`kv-gutter mx-auto w-full max-w-[75rem] ${className}`}>{children}</div>
 }
 
 type Tone = 'canvas' | 'band' | 'band2' | 'dark' | 'white'
@@ -36,27 +37,16 @@ export function Band({ tone = 'canvas', children, className = '', id }: { tone?:
   )
 }
 
-export function FadeIn({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.div>
-  )
+/** Rises into place as it scrolls in. CSS only, so the text is there before any script runs. */
+export function FadeIn({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`kv-reveal ${className}`}>{children}</div>
 }
 
 /* ─────────────── Type ─────────────── */
 
 export function Eyebrow({ children, block = false, dark = false, className = '' }: { children: ReactNode; block?: boolean; dark?: boolean; className?: string }) {
   return (
-    <p className={`flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] ${dark ? 'text-blue-200/80' : 'text-slate-500'} ${className}`}>
+    <p className={`flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.08em] ${dark ? 'text-blue-200/80' : 'text-slate-500'} ${className}`}>
       {block && <span className="inline-block h-2.5 w-4 bg-blue-600" aria-hidden />}
       {children}
     </p>
@@ -65,9 +55,9 @@ export function Eyebrow({ children, block = false, dark = false, className = '' 
 
 /** Display heading: the h1 size for heroes, the section size otherwise. */
 export function Display({ children, as: Tag = 'h2', className = '', dark = false }: { children: ReactNode; as?: 'h1' | 'h2'; className?: string; dark?: boolean }) {
-  const size = Tag === 'h1' ? 'text-[2.2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.04em]' : 'text-[1.75rem] sm:text-[2.25rem] lg:text-[2.5rem] tracking-[-0.03em]'
+  const size = Tag === 'h1' ? 'text-[2.2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.04em]' : 'text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem] tracking-[-0.038em]'
   return (
-    <Tag className={`${size} font-semibold leading-[1.08] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
+    <Tag className={`${size} font-semibold leading-[1.04] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
       {children}
     </Tag>
   )
@@ -77,9 +67,9 @@ export const Hl = ({ children }: { children: ReactNode }) => <span className="te
 
 /** Section title — the same face and size as `Display` h2, for left-aligned sections. */
 export function SectionTitle({ children, className = '', dark = false, as: Tag = 'h2' }: { children: ReactNode; className?: string; dark?: boolean; as?: 'h2' | 'h3' }) {
-  const size = Tag === 'h3' ? 'text-2xl sm:text-[1.75rem]' : 'text-[1.75rem] sm:text-[2.25rem] lg:text-[2.5rem]'
+  const size = Tag === 'h3' ? 'text-[1.7rem] sm:text-[2rem]' : 'text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem]'
   return (
-    <Tag className={`${size} font-semibold leading-[1.1] tracking-[-0.03em] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
+    <Tag className={`${size} font-semibold leading-[1.05] tracking-[-0.036em] text-balance break-words ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} ${className}`}>
       {children}
     </Tag>
   )
@@ -91,7 +81,7 @@ type BtnVariant = 'primary' | 'dark' | 'outline' | 'outline-light' | 'white'
 const BTN: Record<BtnVariant, string> = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700 border border-blue-600 hover:border-blue-700',
   dark: 'bg-[var(--kv-ink)] text-white hover:bg-[#13294a] border border-[var(--kv-ink)]',
-  outline: 'bg-transparent text-[var(--kv-ink)] border border-[var(--kv-ink)] hover:bg-[var(--kv-ink)] hover:text-white',
+  outline: 'bg-transparent text-[var(--kv-ink)] border border-[var(--kv-ink)]/35 hover:border-[var(--kv-ink)] hover:bg-[var(--kv-ink)] hover:text-white',
   'outline-light': 'bg-transparent text-white border border-white/60 hover:bg-white hover:text-[var(--kv-ink)]',
   white: 'bg-white text-[var(--kv-ink)] border border-white hover:bg-blue-50',
 }
@@ -99,9 +89,9 @@ const BTN: Record<BtnVariant, string> = {
 export function Btn({
   to, children, variant = 'primary', size = 'md', block = false, className = '',
 }: { to: string; children: ReactNode; variant?: BtnVariant; size?: 'sm' | 'md' | 'lg'; block?: boolean; className?: string }) {
-  const sz = size === 'lg' ? 'min-h-[48px] px-6 py-3.5 text-base' : size === 'sm' ? 'min-h-[40px] px-3.5 py-2 text-sm' : 'min-h-[44px] px-5 py-2.5 text-[15px]'
-  const cls = `inline-flex items-center justify-center gap-2 rounded-[6px] font-semibold transition-colors touch-manipulation active:scale-[0.98] ${sz} ${BTN[variant]} ${block ? 'w-full' : ''} ${className}`
-  if (isExternal(to)) {
+  const sz = size === 'lg' ? 'min-h-[3rem] px-6 py-3.5 text-base' : size === 'sm' ? 'min-h-[2.5rem] px-3.5 py-2 text-sm' : 'min-h-[2.75rem] px-5 py-2.5 text-[0.9375rem]'
+  const cls = `inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition-[background-color,color,border-color,transform] duration-200 touch-manipulation active:scale-[0.98] ${sz} ${BTN[variant]} ${block ? 'w-full' : ''} ${className}`
+  if (isExternal(to) || to.startsWith('#')) {
     const ext = to.startsWith('http')
     return <a href={to} className={cls} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined}>{children}</a>
   }
@@ -110,7 +100,7 @@ export function Btn({
 
 export function TextLink({ to, children, dark = false }: { to: string; children: ReactNode; dark?: boolean }) {
   return (
-    <Link to={to} className={`group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} hover:text-blue-600`}>
+    <Link to={to} className={`group inline-flex min-h-[2.75rem] items-center gap-1.5 text-[0.9375rem] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'} hover:text-blue-600`}>
       <span className={`flex h-7 w-7 items-center justify-center rounded-full border ${dark ? 'border-white/50' : 'border-[var(--kv-ink)]'} transition-colors group-hover:border-blue-600`}>
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
@@ -120,6 +110,18 @@ export function TextLink({ to, children, dark = false }: { to: string; children:
 }
 
 /* ─────────────── Media ─────────────── */
+
+/** Which screens a picture is drawn on, when a layout swaps it at 640px. */
+export type Only = 'narrow' | 'wide'
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+/** A screenshot that costs nothing on the screens where its layout is hidden. */
+export function Shot({ src, alt, only, eager = false, first = false, className = '' }: { src: string; alt: string; only?: Only; eager?: boolean; /** The biggest thing in view when the page opens. */ first?: boolean; className?: string }) {
+  const img = <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" className={className} />
+  return only
+    ? <picture className="contents"><source media={only === 'narrow' ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet={BLANK} />{img}</picture>
+    : img
+}
 
 type Shade = 'ocean' | 'dusk' | 'sky' | 'night'
 const SHADES: Record<Shade, string> = {
@@ -132,13 +134,13 @@ const SHADES: Record<Shade, string> = {
 /** The panel product shots sit on — a soft tint (or deep ink for `night`). */
 export function MediaPanel({ children, shade = 'ocean', className = '', style }: { children: ReactNode; shade?: Shade; className?: string; style?: CSSProperties }) {
   return (
-    <div className={`kv-media-panel kv-media-panel--${shade} relative isolate overflow-hidden rounded-[24px] ${className}`} style={{ background: SHADES[shade], ...style }}>
+    <div className={`kv-stage kv-media-panel kv-media-panel--${shade} relative isolate overflow-hidden rounded-[24px] ${className}`} style={{ background: SHADES[shade], ...style }}>
       <div className="relative z-[2] h-full w-full">{children}</div>
     </div>
   )
 }
 
-export function BrowserFrame({ src, alt, url, className = '' }: { src: string; alt: string; url?: string; className?: string }) {
+export function BrowserFrame({ src, alt, url, className = '', eager = false, only }: { src: string; alt: string; url?: string; className?: string; eager?: boolean; only?: Only }) {
   return (
     <div className={`kv-browser-shell ${className}`}>
       <span aria-hidden className="kv-browser-backplate" />
@@ -147,22 +149,32 @@ export function BrowserFrame({ src, alt, url, className = '' }: { src: string; a
           <span className="h-2 w-2 rounded-full bg-[#ff6b6b]" />
           <span className="h-2 w-2 rounded-full bg-[#ffc857]" />
           <span className="h-2 w-2 rounded-full bg-[#38c98a]" />
-          {url && <span className="kv-browser-address ml-2 min-w-0 truncate rounded-md px-2.5 py-1 text-[10px] font-medium text-slate-500 sm:text-[11px]">{url}</span>}
+          {url && <span className="kv-browser-address ml-2 min-w-0 truncate rounded-md px-2.5 py-1 text-[0.625rem] font-medium text-slate-500 sm:text-[0.6875rem]">{url}</span>}
         </div>
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+        <Shot src={src} alt={alt} eager={eager} first={eager && only === 'wide'} only={only} className="block h-auto w-full" />
       </div>
     </div>
   )
 }
 
-export function PhoneFrame({ src, alt, className = '', style }: { src: string; alt: string; className?: string; style?: CSSProperties }) {
+export function PhoneFrame({ src, alt, className = '', style, eager = false, first = false, only }: { src: string; alt: string; className?: string; style?: CSSProperties; /** For phones in view when the page opens. */ eager?: boolean; first?: boolean; only?: Only }) {
   const hasPositionClass = /(^|\s)(absolute|fixed|relative|static|sticky)(\s|$)/.test(className)
   return (
     <div className={`kv-phone-shell ${hasPositionClass ? '' : 'relative'} ${className}`} style={style}>
       <div className="kv-phone-screen">
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
+        <Shot src={src} alt={alt} eager={eager} first={first} only={only} className="block h-full w-full object-cover object-top" />
       </div>
     </div>
+  )
+}
+
+/** A plus whose upright folds away when its row opens. */
+function PlusMinus({ open, className = '' }: { open: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden className={`shrink-0 transition-colors duration-300 ${open ? 'text-blue-600' : ''} ${className}`} stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M3 10h14" />
+      <path d="M10 3v14" className={`origin-center transition-transform duration-300 ${open ? 'scale-y-0' : ''}`} />
+    </svg>
   )
 }
 
@@ -184,24 +196,14 @@ export function FeatureList({ items, dark = false }: { items: Feature[]; dark?: 
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className={`flex w-full items-center justify-between gap-4 py-3.5 text-left text-[15px] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'}`}
+                className={`flex w-full items-center justify-between gap-4 py-3.5 text-left text-[0.9375rem] font-semibold ${dark ? 'text-white' : 'text-[var(--kv-ink)]'}`}
               >
                 {f.title}
-                {isOpen ? <Minus className="h-4 w-4 shrink-0" /> : <Plus className="h-4 w-4 shrink-0" />}
+                <PlusMinus open={isOpen} className="h-4 w-4" />
               </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.p
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22 }}
-                    className={`overflow-hidden text-sm leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}
-                  >
-                    <span className="block pb-4">{f.body}</span>
-                  </motion.p>
-                )}
-              </AnimatePresence>
+              <Fold open={isOpen}>
+                <p className={`pb-4 text-sm leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{f.body}</p>
+              </Fold>
             </li>
           )
         })}
@@ -226,8 +228,8 @@ export function SplitFeature({
     <div className={`grid items-center gap-10 lg:gap-16 ${reverse ? 'lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.85fr)] lg:[&>*:first-child]:order-2' : 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]'}`}>
       <FadeIn className="min-w-0">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <SectionTitle className="mt-4">{title}</SectionTitle>
-        <div className="mt-4 text-[15px] leading-relaxed text-slate-700">{body}</div>
+        <SectionTitle className="mt-4 lg:!text-[2.5rem]">{title}</SectionTitle>
+        <div className="mt-4 text-[0.9375rem] leading-relaxed text-slate-700">{body}</div>
         {features && <div className="mt-8"><FeatureList items={features} /></div>}
         {actions.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -237,7 +239,7 @@ export function SplitFeature({
           </div>
         )}
       </FadeIn>
-      <FadeIn delay={0.08} className="min-w-0">{media}</FadeIn>
+      <div className="kv-settle min-w-0">{media}</div>
     </div>
   )
 }
@@ -251,33 +253,37 @@ export interface PageAction { label: ReactNode; to: string }
  * switch by import alone.
  */
 export function PageIntro({
-  eyebrow, title, subtitle, actions = [], topOffset = 72, className = '', children,
+  eyebrow, title, subtitle, actions = [],  className = '', children,
 }: {
   eyebrow?: ReactNode
   title: ReactNode
   subtitle?: ReactNode
   actions?: PageAction[]
-  topOffset?: number
   className?: string
   children?: ReactNode
 }) {
   return (
-    <section className={`border-b border-[var(--kv-line)] bg-[var(--kv-canvas)] pb-14 sm:pb-20 ${className}`} style={{ paddingTop: topOffset + 56 }}>
-      <Container className="text-center">
+    <section
+      className={`kv-hero pb-14 pt-[calc(var(--head)+44px)] sm:pb-20 sm:pt-[calc(var(--head)+64px)] ${className}`}
+      style={{ background: 'linear-gradient(180deg, #D3E2FF 0%, #ECF2FF 52%, var(--kv-canvas) 100%)' }}
+    >
+      <Container>
         {eyebrow && (
-          <div className="mx-auto flex justify-center">
-            <Eyebrow className="[&>svg]:h-3.5 [&>svg]:w-3.5 [&_img]:h-4 [&_img]:w-4">{eyebrow}</Eyebrow>
-          </div>
+          <p className="kv-enter flex items-center gap-2 text-[0.9375rem] font-semibold text-blue-700 [&_img]:h-4 [&_img]:w-4 [&>svg]:h-4 [&>svg]:w-4">{eyebrow}</p>
         )}
-        <h1 className="mx-auto mt-5 max-w-4xl text-[2rem] sm:text-[2.6rem] lg:text-[3.4rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--kv-ink)] text-balance break-words">
-          {title}
+        <h1 className="mt-4 max-w-[17ch] text-[2.6rem] font-semibold leading-[1] tracking-[-0.045em] text-[var(--kv-ink)] text-balance break-words sm:max-w-[20ch] sm:text-[4rem] lg:text-[5rem]">
+          <RiseText>{title}</RiseText>
         </h1>
-        {subtitle && <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg text-pretty">{subtitle}</p>}
-        {actions.length > 0 && (
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {actions.map((a, i) => (
-              <Btn key={i} to={a.to} variant={i === 0 ? 'primary' : 'outline'}>{a.label}</Btn>
-            ))}
+        {(subtitle || actions.length > 0) && (
+          <div className="kv-enter mt-7 flex flex-col gap-7 sm:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-14" style={{ '--d': '260ms' } as CSSProperties}>
+            {subtitle && <p className="max-w-2xl text-base leading-relaxed text-slate-700 text-pretty sm:text-xl sm:leading-relaxed">{subtitle}</p>}
+            {actions.length > 0 && (
+              <div className="flex shrink-0 flex-wrap gap-3">
+                {actions.map((a, i) => (
+                  <Btn key={i} to={a.to} size="lg" variant={i === 0 ? 'primary' : 'outline'}>{a.label}</Btn>
+                ))}
+              </div>
+            )}
           </div>
         )}
         {children}
@@ -289,7 +295,7 @@ export function PageIntro({
 /* ─────────────── Closing CTA ─────────────── */
 
 export function DarkCTA({
-  title, subtitle, primary = { label: 'Start a project', to: '/start-project' }, secondary = { label: 'Talk to us', to: '/contact' }, children,
+  title, subtitle, primary = { label: 'Start a project', to: '/start-project' }, secondary = { label: 'Talk to us', to: '/contact' }, children, field, id,
 }: {
   title: ReactNode
   subtitle?: ReactNode
@@ -298,16 +304,18 @@ export function DarkCTA({
   secondary?: { label: string; to: string }
   /** Shown above the buttons, e.g. app store badges. */
   children?: ReactNode
+  /** The closing colour: brand blue, or the product's own. */
+  field?: string
+  id?: string
 }) {
   return (
-    <section className="relative overflow-hidden bg-[var(--kv-ink)] py-20 text-center sm:py-28">
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-40" style={{ background: 'radial-gradient(ellipse, rgba(37,99,235,0.6) 0%, transparent 65%)' }} />
+    <section id={id} className="kv-field overflow-clip py-24 text-center sm:py-36" style={{ '--glow': '78%', ...(field && { '--field': field }) } as CSSProperties}>
       <Container className="relative">
-        <h2 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.4rem] text-balance">{typeof title === 'string' ? heading(title) : title}</h2>
-        {subtitle && <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>}
+        <h2 className="mx-auto max-w-4xl text-[2.6rem] font-semibold leading-[1] tracking-[-0.045em] text-white text-balance sm:text-[4rem] lg:text-[5rem]">{typeof title === 'string' ? heading(title) : title}</h2>
+        {subtitle && <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/95 sm:text-xl sm:leading-relaxed">{subtitle}</p>}
         {children}
         <div className={`${children ? 'mt-5' : 'mt-9'} flex flex-wrap justify-center gap-3`}>
-          {primary && <Btn to={primary.to} variant="primary" size="lg">{primary.label}</Btn>}
+          {primary && <Btn to={primary.to} variant="white" size="lg">{primary.label}</Btn>}
           <Btn to={secondary.to} variant="outline-light" size="lg">{secondary.label}</Btn>
         </div>
       </Container>
@@ -325,7 +333,7 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
       <div className="min-w-0">
         <Eyebrow block>{eyebrow}</Eyebrow>
         <SectionTitle className="mt-4">{typeof title === 'string' ? heading(title) : title}</SectionTitle>
-        <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
           Something else on your mind? <Link to="/contact" className="font-semibold text-blue-600 underline-offset-4 hover:underline">Ask us directly</Link> — a real person replies.
         </p>
       </div>
@@ -338,26 +346,15 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                aria-controls={isOpen ? `${id}-${i}` : undefined}
+                aria-controls={`${id}-${i}`}
                 className="flex w-full items-center justify-between gap-6 py-5 text-left text-base font-semibold text-[var(--kv-ink)] sm:text-lg"
               >
                 {f.q}
-                {isOpen ? <Minus className="h-5 w-5 shrink-0 text-blue-600" /> : <Plus className="h-5 w-5 shrink-0" />}
+                <PlusMinus open={isOpen} className="h-5 w-5" />
               </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`${id}-${i}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="pb-6 pr-10 text-[15px] leading-relaxed text-slate-600">{f.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <Fold open={isOpen} id={`${id}-${i}`}>
+                <p className="pb-6 pr-10 text-[0.9375rem] leading-relaxed text-slate-600">{f.a}</p>
+              </Fold>
             </li>
           )
         })}
@@ -377,7 +374,8 @@ export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 
   const gap = (cols - (cards.length % cols)) % cols
   const lastCls = `${cards.length % 2 ? 'sm:col-span-2' : ''} ${['lg:col-span-1', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-4'][gap]}`
   return (
-    <div className={`grid grid-cols-1 border-l border-t border-[var(--kv-line)] sm:grid-cols-2 ${c}`}>
+    <div className="overflow-hidden rounded-[20px] border border-[var(--kv-line)] sm:rounded-[24px]">
+    <div className={`-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 ${c}`}>
       {cards.map((card, i) => {
         const body = (
           <>
@@ -406,16 +404,17 @@ export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 
           : <Link key={card.title} to={card.to} className={`${cls} hover:bg-[var(--kv-band)]`}>{body}</Link>
       })}
     </div>
+    </div>
   )
 }
 
-/** Centred section heading: eyebrow + sans display + optional line. */
+/** Section heading: eyebrow + sans display + optional line. */
 export function SectionHead({ eyebrow, title, subtitle, dark = false, className = '' }: { eyebrow?: string; title: ReactNode; subtitle?: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <FadeIn className={`mx-auto mb-12 max-w-3xl text-center ${className}`}>
-      {eyebrow && <Eyebrow dark={dark} className="justify-center">{eyebrow}</Eyebrow>}
+    <FadeIn className={`mb-10 max-w-3xl sm:mb-14 ${className}`}>
+      {eyebrow && <Eyebrow block dark={dark}>{eyebrow}</Eyebrow>}
       <Display dark={dark} className={eyebrow ? 'mt-4' : ''}>{title}</Display>
-      {subtitle && <p className={`mx-auto mt-4 max-w-xl text-[15px] leading-relaxed sm:text-base ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{subtitle}</p>}
+      {subtitle && <p className={`mt-4 max-w-xl text-base leading-relaxed sm:text-lg ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{subtitle}</p>}
     </FadeIn>
   )
 }
