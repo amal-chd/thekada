@@ -1155,7 +1155,7 @@ button:focus-visible, a:focus-visible {
 }
 .kv-browser-address {
   display: block;
-  max-width: min(58%, 340px);
+  max-width: min(78%, 340px);
   border: 1px solid #e5eaf2;
   background: rgba(255,255,255,.85);
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { compiled } from './gl'
 import { DEPTH, LEAN } from './orbit'
 
 /**
@@ -32,7 +33,6 @@ void main() {
   vec3 outward = vec3(sin(q), 0., cos(q));
   vec3 p = outward + (outward * cos(twist) + vec3(0., 1., 0.) * sin(twist)) * v * wide;
   p.y += .04 * sin(q * 2. - t * .25);
-  // Keep in step with orbitPoint() in orbit.ts.
   float depth = 1. / (1. - ${DEPTH} * p.z);
   vec2 px = vec2(p.x * orbit.x, -p.z * orbit.y + (p.y * .8 + p.x * ${LEAN}) * orbit.x) * depth;
   gl_Position = vec4((px + centre) / (size * .5), 0., 1.);
@@ -76,7 +76,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   if (!shader) return null
   gl.shaderSource(shader, source)
   gl.compileShader(shader)
-  return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
+  return shader
 }
 
 /** Columns are drawn far to near, so the front of the orbit lands over the back. */
@@ -98,91 +98,107 @@ function buildMesh() {
   return data
 }
 
+/** Draws the ribbon while it is on screen. Resolves to the function that stops it. */
+async function start(canvas: HTMLCanvasElement, power: number): Promise<(() => void) | undefined> {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' })
+  if (!gl) return
+
+  const vs = compile(gl, gl.VERTEX_SHADER, VERTEX)
+  const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
+  const program = gl.createProgram()
+  if (!vs || !fs || !program) return
+  gl.attachShader(program, vs)
+  gl.attachShader(program, fs)
+  gl.linkProgram(program)
+  await compiled(gl, [program])
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const buffer = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+  gl.bufferData(gl.ARRAY_BUFFER, buildMesh(), gl.STATIC_DRAW)
+  const a = gl.getAttribLocation(program, 'a')
+  gl.enableVertexAttribArray(a)
+  gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0)
+  gl.enable(gl.BLEND)
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  gl.clearColor(0, 0, 0, 0)
+
+  const at = (name: string) => gl.getUniformLocation(program, name)
+  const u = { t: at('t'), size: at('size'), orbit: at('orbit'), centre: at('centre'), power: at('power') }
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let frame = 0
+  let visible = false
+  let clock = 14
+  let last = 0
+  const guide = canvas.parentElement?.querySelector<HTMLElement>('[data-orbit]')
+  let shape = { w: 600, h: 220, x: 0, y: 0 }
+
+  const draw = () => {
+    const { clientWidth: w, clientHeight: h } = canvas
+    if (!w || !h) return
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.uniform1f(u.t, clock)
+    gl.uniform2f(u.size, w, h)
+    gl.uniform2f(u.orbit, shape.w, shape.h)
+    gl.uniform2f(u.centre, shape.x, shape.y)
+    gl.uniform1f(u.power, power)
+    gl.drawArrays(gl.TRIANGLES, 0, COLUMNS * ROWS * 6)
+  }
+  const loop = (now: number) => {
+    clock += Math.min((now - last) / 1000, 0.05)
+    last = now
+    draw()
+    frame = requestAnimationFrame(loop)
+  }
+  const update = () => {
+    cancelAnimationFrame(frame)
+    if (!visible) return
+    if (still.matches) { draw(); return }
+    last = performance.now()
+    frame = requestAnimationFrame(loop)
+  }
+  const resize = new ResizeObserver(() => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.75)
+    canvas.width = Math.round(canvas.clientWidth * ratio)
+    canvas.height = Math.round(canvas.clientHeight * ratio)
+    if (guide) shape = { w: guide.offsetWidth, h: guide.offsetHeight, x: guide.offsetLeft - canvas.clientWidth / 2, y: canvas.clientHeight / 2 - guide.offsetTop }
+    draw()
+  })
+  const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update() })
+  resize.observe(canvas)
+  seen.observe(canvas)
+  still.addEventListener('change', update)
+
+  return () => {
+    cancelAnimationFrame(frame)
+    resize.disconnect()
+    seen.disconnect()
+    still.removeEventListener('change', update)
+    gl.deleteBuffer(buffer)
+    gl.deleteProgram(program)
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
+  }
+}
+
 export default function OrbitRibbon({ className = '', power = 1 }: { className?: string; power?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const gl = canvas?.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' })
-    if (!canvas || !gl) return
-
-    const vs = compile(gl, gl.VERTEX_SHADER, VERTEX)
-    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
-    const program = gl.createProgram()
-    if (!vs || !fs || !program) return
-    gl.attachShader(program, vs)
-    gl.attachShader(program, fs)
-    gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
-    gl.useProgram(program)
-
-    const buffer = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-    gl.bufferData(gl.ARRAY_BUFFER, buildMesh(), gl.STATIC_DRAW)
-    const a = gl.getAttribLocation(program, 'a')
-    gl.enableVertexAttribArray(a)
-    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0)
-    gl.enable(gl.BLEND)
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    gl.clearColor(0, 0, 0, 0)
-
-    const at = (name: string) => gl.getUniformLocation(program, name)
-    const u = { t: at('t'), size: at('size'), orbit: at('orbit'), centre: at('centre'), power: at('power') }
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-    let visible = false
-    let clock = 14
-    let last = 0
-    const guide = canvas.parentElement?.querySelector<HTMLElement>('[data-orbit]')
-    let shape = { w: 600, h: 220, x: 0, y: 0 }
-
-    const draw = () => {
-      const { clientWidth: w, clientHeight: h } = canvas
-      if (!w || !h) return
-      gl.viewport(0, 0, canvas.width, canvas.height)
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform1f(u.t, clock)
-      gl.uniform2f(u.size, w, h)
-      gl.uniform2f(u.orbit, shape.w, shape.h)
-      gl.uniform2f(u.centre, shape.x, shape.y)
-      gl.uniform1f(u.power, power)
-      gl.drawArrays(gl.TRIANGLES, 0, COLUMNS * ROWS * 6)
-    }
-    const loop = (now: number) => {
-      clock += Math.min((now - last) / 1000, 0.05)
-      last = now
-      draw()
-      frame = requestAnimationFrame(loop)
-    }
-    const update = () => {
-      cancelAnimationFrame(frame)
-      if (!visible) return
-      if (still.matches) { draw(); return }
-      last = performance.now()
-      frame = requestAnimationFrame(loop)
-    }
-    const resize = new ResizeObserver(() => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.75)
-      canvas.width = Math.round(canvas.clientWidth * ratio)
-      canvas.height = Math.round(canvas.clientHeight * ratio)
-      if (guide) shape = { w: guide.offsetWidth, h: guide.offsetHeight, x: guide.offsetLeft - canvas.clientWidth / 2, y: canvas.clientHeight / 2 - guide.offsetTop }
-      draw()
-    })
-    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update() })
-    resize.observe(canvas)
-    seen.observe(canvas)
-    still.addEventListener('change', update)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      resize.disconnect()
-      seen.disconnect()
-      still.removeEventListener('change', update)
-      gl.deleteBuffer(buffer)
-      gl.deleteProgram(program)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
-    }
+    if (!canvas) return
+    // Nothing is built until the ribbon is nearly on screen.
+    let stop: (() => void) | undefined
+    let gone = false
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      start(canvas, power).then((end) => { if (gone) end?.(); else stop = end })
+    }, { rootMargin: '900px' })
+    near.observe(canvas)
+    return () => { gone = true; near.disconnect(); stop?.() }
   }, [power])
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute ${className}`} />

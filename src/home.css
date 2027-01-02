@@ -4,90 +4,112 @@
    Shared motion lives in motion.css.
    ═══════════════════════════════════════════════════════════ */
 
-/* Hero: the headline stands in the middle and the phones orbit it. The orbit's centre,
-   half-width, half-height and front phone width set everything else (orbit.ts). */
-.kv-orbit {
-  --h: clamp(620px, 100svh, 1320px);
-  --s: calc(var(--h) / 100); /* 1% of the hero, so a capped hero keeps its proportions */
-  --cy: 36%;
-  --u: 300px;
-  --v: calc(var(--s) * 29);
-  --w: min(50vw, var(--s) * 26);
-  position: relative;
-  height: var(--h);
-  touch-action: pan-y;
-  user-select: none;
-  cursor: grab;
-}
-.kv-orbit:active { cursor: grabbing; }
-.kv-orbit-track { position: absolute; top: var(--cy); left: 50%; width: var(--u); height: var(--v); pointer-events: none; }
-.kv-orbit-item { position: absolute; top: 0; left: 0; width: var(--w); pointer-events: auto; will-change: transform; }
-/* Phones and headline share one stacking order, so the track itself has no z-index. */
-.kv-orbit-copy {
+/* Hero: walkers through time (EvolutionStage). The canvas reads its ground line from the
+   timeline and its headroom from the copy, so this file alone sets the composition. */
+.kv-evo { position: relative; touch-action: pan-y; height: clamp(620px, 100svh, 1300px); color: #fff; }
+/* A swipe steps through the ages, so dragging must not select text on a phone. */
+@media (pointer: coarse) { .kv-evo { user-select: none; -webkit-user-select: none; } }
+.kv-evo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.kv-evo[data-state=ready] .kv-evo-canvas { opacity: 1; }
+.kv-evo-copy {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 11;
-  padding: max(92px, var(--s) * 13) 20px 0;
-  text-align: center;
+  padding: max(88px, 11svh) 20px 0;
   pointer-events: none;
 }
-.kv-orbit-copy :is(a, button) { pointer-events: auto; }
-.kv-orbit-title {
-  max-width: 19ch;
-  font-size: clamp(2.5rem, min(11.5vw, var(--s) * 7.2), 3.5rem);
-  line-height: .99;
+.kv-evo-copy :is(a, button) { pointer-events: auto; }
+.kv-evo-title {
+  color: #fff;
+  font-size: clamp(2.35rem, min(11.4vw, 6.4svh), 3.6rem);
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -.047em;
   text-wrap: balance;
 }
-.kv-orbit-dock {
+.kv-evo-aside { position: relative; margin-top: 1rem; }
+.kv-evo-aside p { max-width: 38ch; text-wrap: balance; color: rgba(255, 255, 255, .82); line-height: 1.5; }
+.kv-evo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; }
+@media (max-width: 420px) { .kv-evo-actions > * { padding-inline: 17px; } }
+@media (max-width: 380px) { .kv-evo-actions { gap: 8px; } .kv-evo-actions > * { padding-inline: 12px; font-size: .9375rem; } }
+.kv-evo-pause {
   position: absolute;
-  bottom: 18px;
-  left: 50%;
-  z-index: 30;
+  right: 0;
+  bottom: 4px;
   display: flex;
   align-items: center;
-  gap: 2px;
-  width: min(430px, calc(100% - 32px));
-  padding: 6px;
-  border-radius: 99px;
-  background: #fff;
-  box-shadow: 0 18px 40px -14px rgba(4, 16, 46, .55);
-  transform: translateX(-50%);
-  cursor: default;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, .7);
+  transition: color .2s, background-color .2s;
 }
-@media (min-width: 768px) {
-  .kv-orbit { --cy: 35%; --u: min(46vw, var(--s) * 92); --v: calc(var(--s) * 30.5); --w: min(20vw, var(--s) * 28); }
-  .kv-orbit-copy { padding-top: max(92px, var(--s) * 15); }
-  .kv-orbit-title { font-size: clamp(3rem, min(6.1vw, var(--s) * 10), 8rem); }
-  .kv-orbit-dock { bottom: 26px; }
+.kv-evo-pause:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.kv-evo-pause:focus-visible, .kv-evo-ages button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.kv-evo-line { position: absolute; left: 0; right: 0; bottom: calc(max(18px, 2.6svh) + 56px); height: 2px; overflow: clip; background: rgba(255, 255, 255, .1); opacity: 0; transition: opacity .8s .5s; }
+.kv-evo[data-state=ready] .kv-evo-line { opacity: 1; }
+.kv-evo-line > span { position: absolute; top: 0; right: 100%; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(255, 138, 76, 0) 40%, #FF8A4C 70%, #FFE3C2 88%, #fff); transition: transform .9s var(--ease-out); }
+.kv-evo:has([data-follow=true]) .kv-evo-line > span { transition: none; }
+.kv-evo-ages { position: absolute; left: 0; bottom: max(18px, 2.6svh); width: 100%; height: 56px; }
+.kv-evo-ages li { position: absolute; top: 0; left: 0; will-change: transform; }
+.kv-evo-ages button {
+  display: block;
+  min-width: 84px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, .62);
+  transition: color .5s;
 }
-/* Small phones: the orbit drops so the buttons stay clear. */
-@media (max-width: 767px) and (max-height: 740px) {
-  .kv-orbit { --h: max(680px, 100svh); --cy: 44%; --w: min(44vw, var(--s) * 22); }
+.kv-evo-ages span { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.kv-evo-ages small { display: block; font-size: .8125rem; line-height: 1.35; opacity: .85; transition: opacity .4s; }
+.kv-evo-ages[data-tight=true] button:not([aria-current]) small { opacity: 0; }
+.kv-evo-ages :is(button:hover, [aria-current]) { color: #fff; }
+.kv-evo[data-state=ready] .kv-evo-ages { animation: kv-evo-ages .8s .5s var(--ease-out) both; }
+/* While the walkers load there is nothing to label. Without them, the ages share the width. */
+.kv-evo:not([data-state=ready]) .kv-evo-ages { display: flex; justify-content: space-around; }
+.kv-evo[data-state=loading] .kv-evo-ages { visibility: hidden; }
+.kv-evo:not([data-state=ready]) .kv-evo-ages li { position: static; }
+@media (max-width: 767px) { .kv-evo[data-state=off] .kv-evo-ages li:nth-child(even) { display: none; } }
+@keyframes kv-evo-ages { from { opacity: 0; } }
+
+@media (max-width: 767px) { .kv-evo { height: clamp(720px, 100svh, 1000px); } }
+/* A phone on its side: copy in two columns, so the walkers stay in view. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .kv-evo { height: max(100svh, 360px); }
+  .kv-evo-ages { bottom: 4px; height: 44px; }
+  .kv-evo-line { bottom: 48px; }
+  .kv-evo-ages button { min-width: 0; padding: 4px; }
+  .kv-evo-ages span { font-size: .8125rem; }
+  .kv-evo-ages small { font-size: .6875rem; }
+  .kv-evo-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; padding: 68px max(20px, env(safe-area-inset-left)) 0; }
+  .kv-evo-title { font-size: clamp(1.9rem, 4.6vw, 2.5rem); }
+  .kv-evo-aside { margin: 0; padding-right: 52px; }
+  .kv-evo-aside p { display: none; }
+  .kv-evo-actions { flex-wrap: nowrap; margin: 0; }
+  .kv-evo-actions > * { padding-inline: 16px; font-size: .9375rem; white-space: nowrap; }
 }
-/* The narrowest phones: both buttons on one line, clear of the phones below. */
-@media (max-width: 359px) { .kv-orbit-copy a { padding-inline: 14px; font-size: 15px; } }
-/* Phones on their side: shorter lines, clear of the phones at each edge. */
-@media (min-width: 768px) and (max-height: 520px) { .kv-orbit-copy p { max-width: 42ch; } }
-/* Short laptop windows: lower, smaller phones stay clear of the buttons. */
-@media (min-width: 768px) and (max-height: 820px) {
-  .kv-orbit { --cy: 37.5%; --w: min(20vw, var(--s) * 25); }
-}
-/* Upright tablets: a wide orbit with two large phones in front, as on a phone. */
-@media (min-width: 768px) and (orientation: portrait) {
-  .kv-orbit { --cy: 37%; --u: 62vw; --v: calc(var(--s) * 29); --w: min(36vw, var(--s) * 26); }
-  .kv-orbit-title { font-size: min(9vw, var(--s) * 6.6); }
-  .kv-orbit-copy p { max-width: 36ch; }
-}
-@keyframes kv-caption { from { opacity: 0; transform: translateY(6px); } }
-@keyframes kv-orbit-in { from { opacity: 0; transform: translateY(40px) scale(.9); } }
-@media (prefers-reduced-motion: no-preference) {
-  .kv-orbit-caption { animation: kv-caption .45s var(--ease-out) both; }
-  .kv-orbit-item > * { animation: kv-orbit-in 1.1s var(--ease-out) both; }
+.kv-evo[data-state=off] { height: clamp(480px, 62svh, 640px); }
+@media (min-width: 1100px) {
+  .kv-evo-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 23rem);
+    align-items: end;
+    gap: 3rem;
+    max-width: 82.5rem;
+    margin-inline: auto;
+    padding: max(100px, 14svh) max(2rem, 2.5vw) 0;
+  }
+  .kv-evo-title { font-size: clamp(3rem, min(5.7vw, 9.4svh), 5.1rem); }
+  .kv-evo-aside { margin: 0 0 .5rem; }
+  .kv-evo-aside p { font-size: 1.0625rem; }
+  .kv-evo-actions { flex-wrap: nowrap; white-space: nowrap; }
 }
 
 /* A screen still on its way shows as pale glass, not a black slab. */
-.kv-orbit .kv-phone-screen, .kv-stage .kv-phone-screen { background: linear-gradient(160deg, #E6EEFF, #B7CCFA); }
+.kv-stage .kv-phone-screen { background: linear-gradient(160deg, #E6EEFF, #B7CCFA); }
 
 /* Services rail: small loops inside each card. They run only with motion allowed. */
 .kv-wall-clip { -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
@@ -108,6 +130,83 @@
   .kv-tilt-l, .kv-tilt-r { transition: transform .7s var(--ease-out); }
   .group:hover .kv-tilt-l { transform: rotate(-8deg) translate(-3%, -2%); }
   .group:hover .kv-tilt-r { transform: rotate(7deg) translate(3%, -2%); }
+}
+
+/* Services: a deck of cards that is dealt into a row. */
+@keyframes kv-deal { from { transform: translateX(calc(var(--i) * -62%)) rotate(calc(var(--i) * 4deg - 4deg)) scale(.86); } }
+@keyframes kv-deck { from { transform: translateX(calc(var(--x) * -.94 + 24vw)) translateY(9svh) rotate(calc(var(--i) * 3.2deg - 12deg)) scale(.84); } }
+@keyframes kv-arrive { from { transform: translateY(5%) rotate(5deg) scale(.9); } }
+@keyframes kv-rail-grow { from { transform: scale(.9); } }
+@keyframes kv-phone-up { from { transform: translateY(38%); } }
+@keyframes kv-offers { to { transform: translateX(calc(var(--travel) * -1)); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kv-offers { view-timeline: --offers block; }
+    .kv-offers .kv-rail > li { animation-name: kv-rail-grow; } /* solid, so the deck doesn't show through */
+    .kv-rail > li:nth-child(-n+3) > .kv-offer { animation: kv-deal linear both; animation-timeline: --offers; animation-range: cover 10% cover 42%; }
+    .kv-rail > li:first-child .kv-offer-phone { animation: kv-phone-up linear both; animation-timeline: --offers; animation-range: cover 22% cover 48%; }
+  }
+}
+@media (min-width: 1024px) and (min-height: 700px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kv-offers {
+      --pad: max(2rem, calc((100vw - 75rem) / 2 + 2rem));
+      --travel: calc(var(--length) + 2 * var(--pad) - 100vw);
+      --pace: .8; /* page scrolled for each pixel the row travels */
+      height: calc(100svh + var(--travel) * var(--pace));
+    }
+    .kv-offers > section {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100svh;
+      padding: 72px 0 0;
+      overflow: clip;
+    }
+    .kv-offers > section > div { width: 100%; }
+    .kv-offers button, .kv-offers .kv-rail ~ * { display: none; }
+    .kv-offers .kv-rail {
+      width: max-content;
+      margin-top: 2.25rem;
+      padding-inline: var(--pad);
+      overflow: visible;
+      animation: kv-offers linear both;
+      animation-timeline: --offers;
+      animation-range: contain 0% contain 100%;
+    }
+    .kv-offers .kv-rail > li { animation: none; }
+    .kv-offers .kv-rail > li > .kv-offer {
+      height: clamp(23rem, calc(100svh - 21.75rem), 36rem);
+      animation: kv-arrive linear both, kv-deck linear both;
+      animation-composition: replace, add;
+      animation-timeline: --offers;
+      animation-range:
+        contain calc((var(--x) - 100vw) * var(--pace)) contain calc((var(--x) - 62vw) * var(--pace)),
+        entry 35% entry 100%;
+    }
+    .kv-offers .kv-rail .kv-drift {
+      animation: kv-drift-x linear both;
+      animation-timeline: --offers;
+      animation-range: contain calc((var(--x) - 100vw) * var(--pace)) contain calc((var(--x) + var(--w)) * var(--pace));
+    }
+    .kv-offers .kv-rail > li .kv-offer-phone {
+      animation: kv-phone-up linear both;
+      animation-timeline: --offers;
+      animation-range: contain calc((var(--x) - 86vw) * var(--pace)) contain calc((var(--x) - 42vw) * var(--pace));
+    }
+    /* How far along the row you are. */
+    .kv-offers > section::before, .kv-offers > section::after {
+      content: '';
+      position: absolute;
+      inset: auto var(--pad) 3.2svh;
+      height: 3px;
+      border-radius: 9px;
+      background: var(--kv-line);
+    }
+    .kv-offers > section::after { background: #2563EB; transform-origin: 0 0; animation: kv-track-bar linear both; animation-timeline: --offers; animation-range: contain 0% contain 100%; }
+  }
 }
 
 /* Projects track. Default: a normal sideways-scrolling row. */

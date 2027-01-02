@@ -190,9 +190,10 @@ const blend = (a: string, b: string, share: number) =>
 
 /** The colour at the very top of each page, so a phone's status bar blends into it. */
 function topColour(path: string) {
+  if (path === '') return '#070D20'
   const look = PRODUCT_LOOKS[path.replace('/products/', '')]
-  if (path !== '' && !look) return '#D3E2FF'
-  return blend(look?.field ?? '#1F4FE0', look?.light ? '#FFFFFF' : '#04102E', 0.88)
+  if (!look) return '#D3E2FF'
+  return blend(look.field, look.light ? '#FFFFFF' : '#04102E', 0.88)
 }
 
 function MenuLink({ to, children, className }: { to: string; children: ReactNode; className: string }) {

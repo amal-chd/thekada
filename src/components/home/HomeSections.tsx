@@ -2,10 +2,10 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
 import OrbitRibbon from './OrbitRibbon'
-import OrbitStage, { type OrbitScreen } from './OrbitStage'
+import EvolutionStage from './EvolutionStage'
 import { Container, SectionTitle, Btn, FadeIn } from '../site/kit'
 import { RiseText, ScrubText, StackCards } from '../site/motion'
-import { PRODUCTS, SHOTS } from '../../data/agency'
+import { PRODUCTS } from '../../data/agency'
 import { PRODUCT_LOOKS } from '../../data/productVisuals'
 import ProductMedia from '../site/ProductMedia'
 import AppDownload from '../shared/AppDownload'
@@ -13,39 +13,18 @@ import { STORE_APPS } from '../../data/storeLinks'
 
 /* ─────────────── Hero ─────────────── */
 
-/** Live captures of our products and client builds. The first one opens in the middle. */
-const HERO_SCREENS: OrbitScreen[] = [
-  { name: 'The Kada', note: 'Food ordering and delivery', to: '/products/the-kada', src: SHOTS.customerHome, alt: 'The Kada app showing places to eat near Kakkanad' },
-  { name: 'Kada Stay', note: 'Front desk for hotels and hostels', to: '/products/kada-stay', src: SHOTS.hostToday, alt: 'Kada Stay showing today’s arrivals' },
-  { name: 'Raman Caterings', note: 'Catering site with online quotes', to: '/work/raman-caterings', src: '/shots/work/raman-m.webp', alt: 'Raman Caterings website on a phone' },
-  { name: 'Kada Ledger', note: 'Khata, GST billing and stock', to: '/products/kada-ledger', src: '/shots/products/ledger/phone-home.webp', alt: 'Kada Ledger showing the total to collect' },
-  { name: 'Sellix', note: 'Online storefronts', to: '/products/sellix', src: '/shots/products/sellix/phone-storefront.webp', alt: 'A Sellix storefront open on a phone' },
-  { name: 'WhichOTT', note: 'Find where a film is streaming', to: '/work/whichott', src: '/shots/work/whichott-m.webp', alt: 'WhichOTT search on a phone' },
-  { name: 'NexStep Europe', note: 'Website for a nursing recruiter', to: '/work/nexstep-europe', src: '/shots/work/nexstep-m.webp', alt: 'NexStep Europe website on a phone' },
-  { name: 'Puzlume', note: 'Mobile puzzle game', to: '/products/puzlume', src: '/shots/products/puzlume/map.webp', alt: 'The Puzlume level map' },
-  { name: 'SiteCommons', note: 'Construction management', to: '/products/sitecommons', src: '/shots/products/sitecommons/phone-home.webp', alt: 'SiteCommons on a site engineer’s phone' },
-  { name: 'Task Pilot', note: 'Site management for Kurickal Developers', to: '/work/task-pilot', src: '/shots/work/task-pilot-m.webp', alt: 'Task Pilot on a phone' },
-  { name: 'Kada Rider', note: 'Rider app and dispatch', to: '/products/kada-delivery', src: SHOTS.riderHome, alt: 'Kada Rider showing today’s earnings' },
-  { name: 'Kada Dine', note: 'Restaurant billing and QR orders', to: '/products/kada-dine', src: SHOTS.dinePos, alt: 'Billing in Kada Dine' },
-]
-
 export function Hero() {
   return (
-    <section className="kv-field overflow-clip" style={{ '--glow': '45%' } as CSSProperties}>
-      <OrbitStage screens={HERO_SCREENS}>
-        <div className="kv-orbit-copy">
-          <h1 className="kv-orbit-title mx-auto font-semibold text-white">
-            <RiseText>Software your business runs on. Built and run by us.</RiseText>
-          </h1>
-          <p className="kv-enter mx-auto mt-4 max-w-[36ch] text-base leading-relaxed text-white/90 sm:mt-5 sm:max-w-none sm:text-lg" style={{ '--d': '320ms' } as CSSProperties}>
-            Web apps, mobile apps and business systems, with a fixed quote before you pay.
-          </p>
-          <div className="kv-enter mt-6 flex flex-wrap justify-center gap-3" style={{ '--d': '400ms' } as CSSProperties}>
-            <Btn to="/start-project" variant="white" size="lg">Start a project</Btn>
-            <Btn to="/work" variant="outline-light" size="lg">See our work</Btn>
-          </div>
+    <section className="overflow-clip bg-[#070D20]">
+      <EvolutionStage title={<><RiseText>Every age had its tool.</RiseText><br /><RiseText delay={260}>Yours is software.</RiseText></>}>
+        <p className="kv-enter" style={{ '--d': '420ms' } as CSSProperties}>
+          We build web apps, mobile apps and business systems, with a fixed quote before you pay.
+        </p>
+        <div className="kv-enter kv-evo-actions" style={{ '--d': '500ms' } as CSSProperties}>
+          <Btn to="/start-project" variant="white" size="lg">Start a project</Btn>
+          <Btn to="/work" variant="outline-light" size="lg">See our work</Btn>
         </div>
-      </OrbitStage>
+      </EvolutionStage>
     </section>
   )
 }

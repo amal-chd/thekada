@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useRef, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CreditCard, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
 import HRail from '../site/HRail'
@@ -97,7 +97,7 @@ const OFFERS: Offer[] = [
         <div className="kv-drift absolute left-[6%] top-0 w-[84%]" style={{ '--from': '3%', '--to': '-3%' } as CSSProperties}>
           <BrowserFrame src={SHOTS.webOrder} url="order.thekada.in" alt="The Kada ordering website" />
         </div>
-        <PhoneFrame src={SHOTS.mOrderRest} alt="The same site on a phone" className="absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
+        <PhoneFrame src={SHOTS.mOrderRest} alt="The same site on a phone" className="kv-offer-phone absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
       </>
     ),
   },
@@ -119,7 +119,7 @@ const OFFERS: Offer[] = [
         <div className="kv-drift absolute left-[6%] top-0 w-[92%]" style={{ '--from': '3%', '--to': '-3%' } as CSSProperties}>
           <img src="/shots/products/sitecommons/tasks.webp" alt="The SiteCommons task board" width={1400} height={1007} loading="lazy" decoding="async" className="w-full rounded-[14px] border border-black/5 shadow-[0_30px_60px_-30px_rgba(90,55,0,.5)]" />
         </div>
-        <PhoneFrame src="/shots/products/sitecommons/phone-attendance.webp" alt="Marking attendance on site" className="absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
+        <PhoneFrame src="/shots/products/sitecommons/phone-attendance.webp" alt="Marking attendance on site" className="kv-offer-phone absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
       </>
     ),
   },
@@ -151,38 +151,66 @@ const OFFERS: Offer[] = [
         <div className="kv-drift absolute left-[6%] top-0 w-[84%]" style={{ '--from': '3%', '--to': '-3%' } as CSSProperties}>
           <BrowserFrame src="/shots/work/nexstep.webp" url="nexstep-gilt.vercel.app" alt="The NexStep Europe website" />
         </div>
-        <PhoneFrame src="/shots/work/nexstep-m.webp" alt="NexStep Europe on a phone" className="absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
+        <PhoneFrame src="/shots/work/nexstep-m.webp" alt="NexStep Europe on a phone" className="kv-offer-phone absolute right-[6%] top-[14%] w-[30%] max-w-[11.875rem]" />
       </>
     ),
   },
 ]
 
+const WIDE = 40, NARROW = 25, GAP = 1.5 // rem, as in the width classes below
+const PLACES = OFFERS.map((_, i) => OFFERS.slice(0, i).reduce((x, o) => x + (o.wide ? WIDE : NARROW) + GAP, 0))
+const LENGTH = PLACES[OFFERS.length - 1] + (OFFERS[OFFERS.length - 1].wide ? WIDE : NARROW)
+
+/**
+ * On desktop the cards arrive as a stacked deck, are dealt into a row, and then travel
+ * sideways as the page scrolls (home.css, .kv-offers). On touch the deck opens the same way
+ * and the row is swiped. Older browsers and reduced motion get the plain row.
+ */
 export default function ServiceRail() {
+  const wrap = useRef<HTMLDivElement>(null)
+
+  // While pinned, a card reached with the Tab key may be off to the side: scroll to it.
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const el = wrap.current
+    const row = e.target.closest('ul')
+    const card = e.target.closest('li')
+    if (!el || !row || !card || !e.target.matches(':focus-visible')) return
+    const room = el.offsetHeight - window.innerHeight
+    if (getComputedStyle(row).overflowX !== 'visible' || room <= 0) return
+    const first = row.children[0] as HTMLElement
+    const last = row.children[row.children.length - 1] as HTMLElement
+    const travel = last.offsetLeft + last.offsetWidth + first.offsetLeft - window.innerWidth
+    const share = Math.min(1, (card.offsetLeft - first.offsetLeft) / travel)
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + room * share })
+  }
+
   return (
-    <HRail
-      eyebrow="What we build"
-      title="Software shaped around how you work"
-      link={{ to: '/services', label: 'All services' }}
-      label="Services"
-      itemClassName=""
-    >
-      {OFFERS.map((o) => (
-        <Link
-          key={o.title}
-          to={o.to}
-          className={`kv-stage group relative flex h-[27.5rem] flex-col overflow-hidden rounded-[24px] sm:h-[32.5rem] sm:rounded-[28px] ${o.wide ? 'w-[84vw] max-w-[40rem] sm:w-[40rem]' : 'w-[76vw] max-w-[25rem] sm:w-[25rem]'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600`}
-          style={{ background: o.bg }}
-        >
-          <span className={`block p-6 pb-0 sm:p-8 sm:pb-0 ${o.dark ? 'text-white' : 'text-[var(--kv-ink)]'}`}>
-            <span className="flex items-start justify-between gap-4">
-              <span role="heading" aria-level={3} className="text-2xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[1.9rem]">{o.title}</span>
-              <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
+    <div ref={wrap} className="kv-offers" style={{ '--length': `${LENGTH}rem` } as CSSProperties} onFocus={onFocus}>
+      <HRail
+        eyebrow="What we build"
+        title="Software shaped around how you work"
+        link={{ to: '/services', label: 'All services' }}
+        label="Services"
+        itemClassName=""
+      >
+        {OFFERS.map((o, i) => (
+          <Link
+            key={o.title}
+            to={o.to}
+            className={`kv-offer kv-stage group relative flex h-[27.5rem] flex-col overflow-hidden rounded-[24px] sm:h-[32.5rem] sm:rounded-[28px] ${o.wide ? 'w-[84vw] max-w-[40rem] sm:w-[40rem]' : 'w-[76vw] max-w-[25rem] sm:w-[25rem]'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600`}
+            style={{ background: o.bg, '--i': i, '--x': `${PLACES[i]}rem`, '--w': `${o.wide ? WIDE : NARROW}rem` } as CSSProperties}
+          >
+            <span className={`block p-6 pb-0 sm:p-8 sm:pb-0 ${o.dark ? 'text-white' : 'text-[var(--kv-ink)]'}`}>
+              <span className="flex items-start justify-between gap-4">
+                <span role="heading" aria-level={3} className="text-2xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[1.9rem]">{o.title}</span>
+                <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
+              </span>
+              <span className={`mt-2 block max-w-[34ch] text-[0.9375rem] leading-relaxed sm:text-base ${o.dark ? 'text-white/85' : 'text-[var(--kv-ink)]/80'}`}>{o.desc}</span>
             </span>
-            <span className={`mt-2 block max-w-[34ch] text-[0.9375rem] leading-relaxed sm:text-base ${o.dark ? 'text-white/85' : 'text-[var(--kv-ink)]/80'}`}>{o.desc}</span>
-          </span>
-          <span className="relative mt-6 block min-h-0 flex-1 sm:mt-7">{o.art}</span>
-        </Link>
-      ))}
-    </HRail>
+            <span className="relative mt-6 block min-h-0 flex-1 sm:mt-7">{o.art}</span>
+          </Link>
+        ))}
+      </HRail>
+    </div>
   )
 }
