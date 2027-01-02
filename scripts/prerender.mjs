@@ -40,8 +40,9 @@ try {
     if (!metadata) throw new Error(`No SEO metadata was rendered for ${route}`)
 
     const page = addMetadata(template, metadata).replace(
-      /(<div id="root">)[\s\S]*?(<\/div>)/,
-      `$1${markup}$2`,
+      /<div id="root">[\s\S]*?<\/div>/,
+      // main.tsx reads data-path: hosts answer unknown addresses with the home page.
+      () => `<div id="root" data-path="${route}">${markup}</div>`,
     )
     const outputPath = route === '/'
       ? templatePath

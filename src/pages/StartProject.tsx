@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { PageIntro, Band, Eyebrow, SectionTitle } from '../components/site/kit'
+import { PageIntro, Band, SectionTitle } from '../components/site/kit'
 import ProjectForm, { NEEDS } from '../components/site/ProjectForm'
 import { PROCESS, CONTACT } from '../data/agency'
 
@@ -25,8 +25,7 @@ export default function StartProject() {
       <Band tone="band">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="min-w-0">
-            <Eyebrow block>What happens next</Eyebrow>
-            <SectionTitle className="mt-4">No sales pitch. Just a clear plan.</SectionTitle>
+            <SectionTitle>No sales pitch. Just a clear plan.</SectionTitle>
             <ol className="mt-8 border-t border-[var(--kv-line)]">
               {PROCESS.map((p, i) => (
                 <li key={p.title} className="flex gap-4 border-b border-[var(--kv-line)] py-4">

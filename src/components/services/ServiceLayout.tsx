@@ -4,7 +4,7 @@ import Seo, { SITE_URL } from '../Seo'
 import { breadcrumbLd, faqLd } from '../../lib/schema'
 import { metaDescription } from '../../lib/seoText'
 import { heading } from '../../lib/heading'
-import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, FaqList, Eyebrow, FadeIn, Btn } from '../site/kit'
+import { PageIntro, Band, SectionHead, SectionTitle, CardGrid, FaqList, Swipe, FadeIn, Btn } from '../site/kit'
 import HowWeWork from '../site/HowWeWork'
 import { WorkShot } from '../site/media'
 import ServiceMedia from './ServiceMedia'
@@ -109,14 +109,14 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
       </Band>
 
       <Band tone="band">
-        <SectionHead eyebrow="What you get" title="Included in this service" />
+        <SectionHead title="Included in this service" />
         <CardGrid
           cols={config.offerings.length === 4 ? 2 : 3}
           cards={config.offerings.map((o) => ({ title: o.title, desc: o.desc, icon: <o.Icon size={20} /> }))}
         />
         {config.tools.length > 0 && (
           <FadeIn className="mt-10 flex flex-col gap-3 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:gap-8">
-            <Eyebrow className="shrink-0">Tools we use</Eyebrow>
+            <h3 className="shrink-0 text-base font-semibold text-[var(--kv-ink)]">Tools we use</h3>
             <ul className="flex flex-wrap gap-2">
               {config.tools.map((t) => <li key={t} className="rounded-full border border-[var(--kv-line)] bg-white px-3 py-1 text-sm font-medium text-slate-700">{t}</li>)}
             </ul>
@@ -128,7 +128,6 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         <PosterRail
           tone="white"
           posters={SERVICE_POSTERS[config.slug]}
-          eyebrow="Problems we solve"
           title="Sound familiar?"
           subtitle="Everyday problems we fix with this service."
         />
@@ -139,19 +138,19 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
         if (!related.length) return null
         return (
           <Band tone="canvas">
-            <SectionHead eyebrow="Related work" title="Projects like this" />
-            <div className="grid gap-6 md:grid-cols-3">
+            <SectionHead title="Projects like this" />
+            <Swipe label="Related projects">
               {related.map((w) => {
                 const to = w.slug in caseStudies ? `/work/${w.slug}` : w.productPage ?? '/work'
                 return (
-                  <Link key={w.slug} to={to} className="group min-w-0">
+                  <Link key={w.slug} to={to} className="group block">
                     <WorkShot item={{ ...w, points: (caseStudies[w.slug]?.features ?? []).map((f) => f.title) }} className="aspect-[4/3]" />
                     <p className="mt-4 text-[0.8125rem] font-medium text-slate-500">{w.client ?? w.type}</p>
                     <p className="mt-1 text-lg font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{w.name}</p>
                   </Link>
                 )
               })}
-            </div>
+            </Swipe>
           </Band>
         )
       })()}
@@ -165,8 +164,7 @@ export default function ServiceLayout({ config }: { config: ServiceConfig }) {
       <Band tone="band">
         <div id="estimate" className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="min-w-0">
-            <Eyebrow block>Free estimate</Eyebrow>
-            <SectionTitle className="mt-4">{heading(config.ctaTitle)}</SectionTitle>
+            <SectionTitle>{heading(config.ctaTitle)}</SectionTitle>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
               A sentence is enough. Someone on the team replies within one working day with questions, a call slot or a first estimate.
             </p>

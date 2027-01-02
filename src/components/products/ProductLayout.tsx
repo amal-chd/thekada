@@ -337,7 +337,7 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
           {gallery.items.map((g) => (
             <figure key={g.src}>
               <div className="rounded-[18px] px-[14%] pt-[12%] overflow-hidden aspect-[3/5]" style={stageStyle(accent)}>
-                <PhoneFrame src={g.src} alt={g.label} className="w-full" />
+                <PhoneFrame src={g.src} alt={`A shop using the ${g.label.toLowerCase()} theme`} className="w-full" />
               </div>
               <figcaption className="mt-3 text-sm font-medium text-slate-700">{g.label}</figcaption>
             </figure>
@@ -389,11 +389,11 @@ export default function ProductLayout({ config }: { config: ProductConfig }) {
       {pricing && <Band tone="canvas" id="pricing" className="scroll-mt-32"><Plans pricing={pricing} primary={primary} /></Band>}
 
       {PRODUCT_POSTERS[slug] && (
-        <PosterRail tone="white" posters={PRODUCT_POSTERS[slug]} eyebrow="From our feed" title={`${name}, in everyday moments`} subtitle="The small, daily problems this product is built to fix." />
+        <PosterRail tone="white" posters={PRODUCT_POSTERS[slug]} title={`${name}, in everyday moments`} subtitle="The small, daily problems this product is built to fix." />
       )}
 
       <Band tone={PRODUCT_POSTERS[slug] ? 'band' : 'white'} id="faq" className="scroll-mt-32">
-        <FaqList items={config.faqs} title={`Questions about ${name}`} eyebrow="Questions" />
+        <FaqList items={config.faqs} title={`Questions about ${name}`} />
       </Band>
 
       {related.length > 0 && (

@@ -10,10 +10,11 @@ export default function Logo({
 }: {
   size?: number
   showText?: boolean
-  variant?: 'dark' | 'light'
+  /** `light` for dark backgrounds, `ink` (one colour) for pale product colours. */
+  variant?: 'dark' | 'light' | 'ink'
 }) {
   const primaryText = variant === 'light' ? '#FFFFFF' : '#0B1B33'
-  const accentColor = variant === 'light' ? '#BFD6FF' : '#2563EB'
+  const accentColor = variant === 'light' ? '#DCE8FF' : variant === 'ink' ? primaryText : '#2563EB'
 
   return (
     <Link

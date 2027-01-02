@@ -40,17 +40,17 @@ export default function Careers() {
         actions={[{ label: 'Apply now', to: '/careers#apply' }]}
       />
       <Band tone="canvas">
-        <SectionHead eyebrow="Open roles" title="Join the team" subtitle="Tap a role to apply for it." />
+        <SectionHead title="Open roles" subtitle="Tap a role to apply for it." />
         <CardGrid cards={ROLES.map((r) => ({ ...r, cta: 'Apply', to: `/careers?role=${encodeURIComponent(r.title)}#apply` }))} />
       </Band>
       <Band tone="band">
         <div id="apply" className="mx-auto max-w-3xl scroll-mt-24">
-          <SectionHead eyebrow="Apply" title="Tell us about you" subtitle="A person on the team reads every application." />
+          <SectionHead title="Tell us about you" subtitle="A person on the team reads every application." />
           <JobApplicationForm key={picked} roles={roleNames} defaultRole={roleNames.includes(picked) ? picked : ''} />
         </div>
       </Band>
       <Band tone="canvas">
-        <SectionHead eyebrow="Why work with us" title="What you get here" />
+        <SectionHead title="What you get here" />
         <CardGrid cards={PERKS} />
       </Band>
       <DarkCTA

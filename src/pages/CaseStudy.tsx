@@ -7,7 +7,7 @@ import AppDownload from '../components/shared/AppDownload'
 import Seo, { SITE_URL } from '../components/Seo'
 import { breadcrumbLd } from '../lib/schema'
 import { metaDescription } from '../lib/seoText'
-import { PageIntro, Band, Container, Eyebrow, SectionTitle, CardGrid, DarkCTA, FadeIn, SectionHead } from '../components/site/kit'
+import { PageIntro, Band, Container, Swipe, SectionTitle, CardGrid, DarkCTA, FadeIn, SectionHead } from '../components/site/kit'
 import { ProductShot, SiteShot, WebShot, workShowcaseShade } from '../components/site/media'
 
 export default function CaseStudy() {
@@ -72,9 +72,9 @@ export default function CaseStudy() {
             { k: 'What we built', v: kind },
             { k: 'Stack', v: study.technology.slice(0, 3).join(' · ') },
           ].map((f) => (
-            <div key={f.k} className="py-6 sm:px-6 first:sm:pl-0">
-              <Eyebrow>{f.k}</Eyebrow>
-              <p className="mt-1.5 text-base font-semibold text-[var(--kv-ink)]">{f.v}</p>
+            <div key={f.k} className="flex justify-between gap-6 py-4 sm:block sm:px-6 sm:py-6 first:sm:pl-0">
+              <p className="shrink-0 text-[0.9375rem] text-slate-500">{f.k}</p>
+              <p className="text-right text-[0.9375rem] font-semibold text-[var(--kv-ink)] sm:mt-1.5 sm:text-left sm:text-base">{f.v}</p>
             </div>
           ))}
         </Container>
@@ -83,12 +83,12 @@ export default function CaseStudy() {
       <Band tone="canvas">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <FadeIn className="min-w-0">
-            <Eyebrow block>The challenge</Eyebrow>
-            <p className="mt-4 text-xl font-medium leading-relaxed tracking-[-0.01em] text-[var(--kv-ink)] sm:text-2xl">{study.challenge}</p>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">The challenge</h2>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700 sm:text-lg sm:leading-relaxed">{study.challenge}</p>
           </FadeIn>
           <FadeIn className="min-w-0">
-            <Eyebrow block>What we built</Eyebrow>
-            <p className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700">{study.solution}</p>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">What we built</h2>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-slate-700 sm:text-lg sm:leading-relaxed">{study.solution}</p>
             <div className="mt-8 flex flex-wrap gap-2">
               {study.technology.map((t) => (
                 <span key={t} className="rounded-full border border-[var(--kv-line)] bg-white px-3 py-1 text-sm font-medium text-slate-700">{t}</span>
@@ -100,13 +100,13 @@ export default function CaseStudy() {
 
       {gallery.length > 0 && (
         <Band tone="white">
-          <SectionHead eyebrow="Screens" title="A closer look" />
+          <SectionHead title="A closer look" />
           <div className={`grid gap-6 ${gallery.length + (study.productLink ? 1 : 0) > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-3xl'}`}>
             {gallery.map((g) => (
               <WebShot key={g} src={g} url={host} alt={`${study.name} — another screen`} shade="sky" />
             ))}
             {study.productLink && (
-              <Link to={study.productLink} className="group flex flex-col justify-center border border-[var(--kv-line)] bg-[var(--kv-band)] p-8">
+              <Link to={study.productLink} className="group flex flex-col justify-center rounded-[20px] border border-[var(--kv-line)] bg-[var(--kv-band)] p-7 transition-colors hover:border-[var(--kv-ink)]/40 sm:rounded-[24px] sm:p-10">
                 <p className="text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">See {study.name} as a product</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">Product page <ArrowRight className="h-4 w-4" /></span>
               </Link>
@@ -116,7 +116,7 @@ export default function CaseStudy() {
       )}
 
       <Band tone="band">
-        <SectionHead eyebrow="Inside the product" title="Key capabilities" />
+        <SectionHead title="Key capabilities" />
         <CardGrid cards={study.features.map((f) => ({ title: f.title, desc: f.description }))} />
       </Band>
 
@@ -128,19 +128,19 @@ export default function CaseStudy() {
               All work <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <Swipe label="More of our work">
             {others.map((c) => (
-              <Link key={c.slug} to={`/work/${c.slug}`} className="group min-w-0">
+              <Link key={c.slug} to={`/work/${c.slug}`} className="group block">
                 <div className="transition-transform duration-300 group-hover:-translate-y-1">
                   {c.shots?.web?.[0]
                     ? <WebShot src={c.shots.web[0]} url={(c.liveUrl ?? '').replace(/^https?:\/\//, '')} alt={c.name} shade={workShowcaseShade(c.slug)} className="aspect-[4/3]" />
                     : <ProductShot slug={c.slug} name={c.name} logo={c.logo} points={c.features.map((f) => f.title)} className="aspect-[4/3]" />}
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{c.client ?? c.industry}</p>
+                <p className="mt-4 text-[0.8125rem] font-medium text-slate-500">{c.client ?? c.industry}</p>
                 <p className="mt-1 text-lg font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">{c.name}</p>
               </Link>
             ))}
-          </div>
+          </Swipe>
         </Band>
       )}
 

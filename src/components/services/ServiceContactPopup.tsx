@@ -254,7 +254,7 @@ export default function ServiceContactPopup() {
             type="button"
             onClick={handleClose}
             aria-label="Close contact popup"
-            className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-[6px] text-slate-500 transition-colors hover:bg-[var(--kv-band)] hover:text-[var(--kv-ink)]"
+            className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-[10px] text-slate-500 transition-colors hover:bg-[var(--kv-band)] hover:text-[var(--kv-ink)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -265,7 +265,7 @@ export default function ServiceContactPopup() {
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
                 <h2 id="service-contact-popup-title" className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Thanks — we’ve got it</h2>
                 <p className="mx-auto mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-slate-600">We reply within one working day with questions, a call slot or a first estimate.</p>
-                <button type="button" onClick={handleClose} className="mt-6 inline-flex min-h-[2.75rem] items-center justify-center rounded-[6px] border border-[var(--kv-ink)] px-5 text-[0.9375rem] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white">Close</button>
+                <button type="button" onClick={handleClose} className="mt-6 inline-flex min-h-[2.75rem] items-center justify-center rounded-[10px] border border-[var(--kv-ink)] px-5 text-[0.9375rem] font-semibold text-[var(--kv-ink)] transition-colors hover:bg-[var(--kv-ink)] hover:text-white">Close</button>
               </div>
             ) : (
               <FieldErrorContext.Provider value={error}>
@@ -275,7 +275,7 @@ export default function ServiceContactPopup() {
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">Tell us what you need. We reply within one working day.</p>
 
                 {error && !error.id && (
-                  <p role="alert" className="mt-4 flex items-start gap-2 rounded-[6px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+                  <p role="alert" className="mt-4 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error.text}
                   </p>
                 )}
@@ -300,7 +300,7 @@ export default function ServiceContactPopup() {
                       <textarea id="popup-message" rows={2} className={INPUT} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="What should it do, and who is it for?" />
                     </Field>
                   </div>
-                  <button type="submit" disabled={isSubmitting} className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[6px] bg-blue-600 px-6 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
+                  <button type="submit" disabled={isSubmitting} className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[10px] bg-blue-600 px-6 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:col-span-2">
                     {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>Get a free estimate <ArrowRight className="h-4 w-4" /></>}
                   </button>
                 </form>

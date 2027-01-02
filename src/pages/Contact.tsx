@@ -1,6 +1,6 @@
 import { MessageCircle, Mail, Phone, MapPin } from 'lucide-react'
 import Seo from '../components/Seo'
-import { PageIntro, Band, CardGrid, FaqList, Eyebrow, SectionTitle } from '../components/site/kit'
+import { PageIntro, Band, CardGrid, FaqList, SectionTitle } from '../components/site/kit'
 import ProjectForm from '../components/site/ProjectForm'
 import { AGENCY_FAQ, CONTACT } from '../data/agency'
 
@@ -29,10 +29,9 @@ export default function Contact() {
         />
       </Band>
       <Band tone="band">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="min-w-0">
-            <Eyebrow block>Send a message</Eyebrow>
-            <SectionTitle className="mt-4">Tell us what you’re working on</SectionTitle>
+            <SectionTitle>Tell us what you’re working on</SectionTitle>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
               A new app, a website, or help with something already built — share what you know and we’ll take it from there.
             </p>

@@ -15,7 +15,7 @@ const arrowCls = (dark: boolean) => `flex h-12 w-12 items-center justify-center 
 export default function HRail({
   eyebrow, title, subtitle, link, tone = 'white', itemClassName, label, footer, children,
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: ReactNode
   subtitle?: ReactNode
   link?: { to: string; label: string }
@@ -59,12 +59,12 @@ export default function HRail({
   const scrollable = !(edge.start && edge.end)
 
   return (
-    <section className={`${BG[tone]} py-16 sm:py-24`}>
+    <section className={`${BG[tone]} py-14 sm:py-24`}>
       <Container>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <FadeIn className="min-w-0 max-w-2xl">
-            <Eyebrow block dark={dark}>{eyebrow}</Eyebrow>
-            <SectionTitle dark={dark} className="mt-4">{title}</SectionTitle>
+            {eyebrow && <Eyebrow block dark={dark}>{eyebrow}</Eyebrow>}
+            <SectionTitle dark={dark} className={eyebrow ? 'mt-4' : ''}>{title}</SectionTitle>
             {subtitle && <p className={`mt-4 text-[0.9375rem] leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{subtitle}</p>}
           </FadeIn>
           <div className="flex shrink-0 items-center gap-5">
@@ -86,7 +86,8 @@ export default function HRail({
       <ul
         ref={rail}
         aria-label={label}
-        className="kv-rail no-scrollbar touch-pan-x-scroll mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-3 pt-1 sm:gap-6 sm:[padding-inline:max(2rem,calc((100%-75rem)/2+2rem))] sm:[scroll-padding-inline:max(2rem,calc((100%-75rem)/2+2rem))]"
+        tabIndex={scrollable ? 0 : undefined}
+        className="kv-rail no-scrollbar touch-pan-x-scroll mt-8 flex sm:mt-10 snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-3 pt-1 sm:gap-6 sm:[padding-inline:max(2rem,calc((100%-75rem)/2+2rem))] sm:[scroll-padding-inline:max(2rem,calc((100%-75rem)/2+2rem))]"
       >
         {Children.map(children, (child) => <li className={`shrink-0 snap-start ${itemClassName}`}>{child}</li>)}
       </ul>

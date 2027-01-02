@@ -70,7 +70,7 @@ export default function Footer() {
           {COLUMNS.map((c, i) => <Column key={c.title} {...c} id={`footer-${i}`} />)}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between md:mt-14 md:border-t md:border-[var(--kv-line)]">
           <div>
             <p className="text-[0.9375rem] font-semibold text-[var(--kv-ink)]">Get The Kada app</p>
             <p className="mt-0.5 text-sm text-slate-500">{STORE_APPS['the-kada'].desc}</p>
@@ -78,21 +78,23 @@ export default function Footer() {
           <AppDownload app="the-kada" />
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-[var(--kv-line)] pt-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 text-[0.9375rem] md:gap-y-2">
-            <span className="text-slate-500">Talk to us</span>
-            <FLink to={`mailto:${CONTACT.email}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.email}</FLink>
-            <FLink to={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.phone}</FLink>
+        <div className="mt-8 border-t border-[var(--kv-line)] pt-6 md:flex md:items-center md:justify-between md:pt-8">
+          <div className="grid grid-cols-2 gap-x-6 text-[0.9375rem] md:flex md:items-center">
+            <FLink to={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="font-semibold whitespace-nowrap !text-[var(--kv-ink)]">{CONTACT.phone}</FLink>
             <FLink to={`https://wa.me/${CONTACT.whatsapp}`} className="font-semibold !text-[var(--kv-ink)]">WhatsApp</FLink>
+            <FLink to={`mailto:${CONTACT.email}`} className="font-semibold !text-[var(--kv-ink)]">{CONTACT.email}</FLink>
+            <span className="self-center text-sm text-slate-500 md:hidden">Kannur, Kerala 670001</span>
           </div>
-          <p className="text-sm text-slate-500">Kannur, Kerala 670001 · India</p>
+          <p className="hidden text-sm text-slate-500 md:block">Kannur, Kerala 670001 · India</p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[var(--kv-line)] pt-6 md:mt-8 md:flex-row md:items-center md:justify-between md:gap-4 md:border-0 md:pt-0">
           <Logo size={28} />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-0 text-sm text-slate-500 md:gap-y-2">
-            <span>© {new Date().getFullYear()} The Kada Digital Ventures Pvt Ltd</span>
-            {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-flex min-h-[2.75rem] items-center hover:text-blue-600 md:min-h-0 md:py-1">{l.label}</Link>)}
+          <div className="text-sm text-slate-500 md:flex md:flex-wrap md:items-center md:gap-x-5">
+            <div className="grid grid-cols-3 gap-x-5 min-[420px]:flex min-[420px]:flex-wrap md:order-2">
+              {LEGAL.map((l) => <Link key={l.to} to={l.to} className="inline-flex min-h-[2.75rem] items-center hover:text-blue-600 md:min-h-0 md:py-1">{l.label}</Link>)}
+            </div>
+            <p className="mt-2 md:mt-0">© {new Date().getFullYear()} The Kada Digital Ventures Pvt Ltd</p>
           </div>
         </div>
       </div>

@@ -1,10 +1,42 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ChevronUp } from 'lucide-react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 
+type Scroller = { resize: () => void; scrollTo: (target: number, options?: { immediate: boolean }) => void }
+
+/** A new page opens at the top; Back and Forward return to where the visitor was. */
 export function ScrollRestorer() {
-  const { pathname, search, hash } = useLocation()
+  const { pathname, search, hash, key } = useLocation()
+  const how = useNavigationType()
+  const first = useRef(true)
+  const places = useRef(new Map<string, number>())
+
   useEffect(() => {
+    const opening = first.current
+    first.current = false
+    const place = places.current.get(key)
+    const remember = () => places.current.set(key, window.scrollY)
+    window.addEventListener('scroll', remember, { passive: true })
+    const forget = () => window.removeEventListener('scroll', remember)
+
+    // On the first load the browser has the right place already, and the visitor may be scrolling.
+    if (opening && !hash) return forget
+
+    if (how === 'POP' && !opening && place !== undefined) {
+      let tries = 0
+      let timer: ReturnType<typeof setTimeout>
+      const back = () => {
+        const { lenis } = window as unknown as { lenis?: Scroller }
+        lenis?.resize()
+        if (lenis) lenis.scrollTo(place, { immediate: true })
+        else window.scrollTo({ top: place, behavior: 'instant' })
+        // The page may still be growing to its full height.
+        if (Math.abs(window.scrollY - place) > 4 && ++tries < 15) timer = setTimeout(back, 60)
+      }
+      back()
+      return () => { clearTimeout(timer); forget() }
+    }
+
     if (hash) {
       // In-page links (/careers#apply, a service page's #estimate): scroll to
       // the target once the lazy page has mounted. The smooth-scroll library
@@ -17,11 +49,11 @@ export function ScrollRestorer() {
           if (++tries < 20) timer = setTimeout(go, 100)
           return
         }
-        const win = window as unknown as { lenis?: { resize: () => void; scrollTo: (target: HTMLElement, options?: { offset?: number }) => void } }
+        const win = window as unknown as { lenis?: { resize: () => void; scrollTo: (target: HTMLElement) => void } }
         if (win.lenis) {
           // It clamps to the page height it last measured (the loader's).
           win.lenis.resize()
-          win.lenis.scrollTo(el, { offset: -88 })
+          win.lenis.scrollTo(el)
         } else {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
@@ -29,7 +61,7 @@ export function ScrollRestorer() {
         if (++tries < 12) timer = setTimeout(() => { if (Math.abs(el.getBoundingClientRect().top) > 160) go() }, 400)
       }
       timer = setTimeout(go, 150)
-      return () => clearTimeout(timer)
+      return () => { clearTimeout(timer); forget() }
     }
     const reset = () => {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
@@ -56,8 +88,9 @@ export function ScrollRestorer() {
       clearTimeout(t1)
       clearTimeout(t2)
       clearTimeout(t3)
+      forget()
     }
-  }, [pathname, search, hash])
+  }, [pathname, search, hash, key, how])
   return null
 }
 

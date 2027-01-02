@@ -143,7 +143,7 @@
 
 /* ─────────────── Touch ─────────────── */
 @media (hover: none) {
-  footer a, .legal-nav-links > a { min-height: 44px; }
+  footer a { min-height: 44px; }
   main a.group, main button, footer button { transition: scale .35s var(--ease-out), color .2s, background-color .2s, border-color .2s; }
   main a.group:active { scale: .975; transition-duration: .12s; }
   main button:active { scale: .98; transition-duration: .12s; }

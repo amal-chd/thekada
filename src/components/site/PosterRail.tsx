@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Container, Eyebrow, SectionTitle, FadeIn } from './kit'
+import { Container, SectionTitle, FadeIn, Swipe } from './kit'
 import HRail from './HRail'
 import type { Poster } from '../../data/campaigns'
 
@@ -24,10 +24,9 @@ function PosterCard({ poster }: { poster: Poster }) {
 
 /** Campaign posters (4:5): a grid when there are four or fewer, otherwise a swipe rail. */
 export default function PosterRail({
-  posters, eyebrow = 'From our feed', title, subtitle, tone = 'white',
+  posters, title, subtitle, tone = 'white',
 }: {
   posters: Poster[]
-  eyebrow?: string
   title: ReactNode
   subtitle?: ReactNode
   tone?: 'white' | 'band' | 'canvas'
@@ -36,7 +35,7 @@ export default function PosterRail({
 
   if (posters.length > 4) {
     return (
-      <HRail eyebrow={eyebrow} title={title} subtitle={subtitle} tone={tone} label="Campaign posters" itemClassName="w-[72vw] max-w-[18.75rem] sm:w-[17.5rem] sm:max-w-none">
+      <HRail title={title} subtitle={subtitle} tone={tone} label="Campaign posters" itemClassName="w-[72vw] max-w-[18.75rem] sm:w-[17.5rem] sm:max-w-none">
         {posters.map((poster) => <PosterCard key={poster.src} poster={poster} />)}
       </HRail>
     )
@@ -44,18 +43,15 @@ export default function PosterRail({
 
   const bg = tone === 'band' ? 'bg-[var(--kv-band)]' : tone === 'canvas' ? 'bg-[var(--kv-canvas)]' : 'bg-white'
   return (
-    <section className={`${bg} py-16 sm:py-24`}>
+    <section className={`${bg} py-14 sm:py-24`}>
       <Container>
         <FadeIn className="max-w-2xl">
-          <Eyebrow block>{eyebrow}</Eyebrow>
-          <SectionTitle className="mt-4">{title}</SectionTitle>
+          <SectionTitle>{title}</SectionTitle>
           {subtitle && <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">{subtitle}</p>}
         </FadeIn>
-        <ul className={`no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 ${posters.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
-          {posters.map((poster) => (
-            <li key={poster.src} className="w-[72vw] max-w-[18.75rem] shrink-0 snap-start sm:w-auto sm:max-w-none"><PosterCard poster={poster} /></li>
-          ))}
-        </ul>
+        <Swipe label="Campaign posters" className="mt-8 sm:mt-10" item="w-[72vw] max-w-[18.75rem]" cols={posters.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}>
+          {posters.map((poster) => <PosterCard key={poster.src} poster={poster} />)}
+        </Swipe>
       </Container>
     </section>
   )

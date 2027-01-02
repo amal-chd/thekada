@@ -35,9 +35,8 @@ export default function Home() {
       <PosterRail
         tone="canvas"
         posters={HOME_POSTERS}
-        eyebrow="From our feed"
         title={<>Real problems, <span className="text-blue-600">solved in software</span></>}
-        subtitle="Each post is a business problem we’ve built a fix for."
+        subtitle="Each post is a problem we’ve built a fix for."
       />
 
       <Band tone="white">

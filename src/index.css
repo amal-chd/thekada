@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* A shade darker than Tailwind's, so small grey text stays readable on the tinted sections. */
+@theme { --color-slate-500: #57687F; }
+
 /* ═══════════════════════════════════════════════════════════
    THE KADA DIGITAL VENTURES — DESIGN SYSTEM
    Polished blue-corporate identity. One coherent token set.
@@ -592,41 +595,6 @@ main {
   .grid-2 > *, .grid-2-narrow > *, .grid-1-mobile > * { min-width: 0 !important; }
   .flex-col-mobile { flex-direction: column !important; }
   
-  .legal-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-  .legal-grid > nav, .legal-grid > div:first-child { position: static !important; }
-  /* Grid items default to min-width:auto, so the nowrap tab rail widened the
-     whole column past the screen and clipped every paragraph. */
-  .legal-grid > * { min-width: 0 !important; }
-  .legal-nav-links {
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    padding-bottom: 0.5rem !important;
-    gap: 0.5rem !important;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .legal-nav-links::-webkit-scrollbar {
-    display: none;
-  }
-  .legal-nav-links > a, .legal-nav-links > a.legal-nav-item {
-    flex-shrink: 0 !important;
-    border-left: none !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 999px !important;
-    padding: 0.5rem 0.9rem !important;
-    font-size: 0.8rem !important;
-  }
-  .legal-nav-links > a.legal-nav-item.active {
-    background: #2563EB !important;
-    color: #FFFFFF !important;
-    border-color: #2563EB !important;
-  }
-  .legal-sidebar-card {
-    margin-top: 1rem !important;
-    padding: 0.85rem !important;
-  }
-
   .faq-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
   .faq-grid > * { min-width: 0 !important; }
   .faq-grid > div:first-child { position: static !important; }
@@ -1199,7 +1167,7 @@ button:focus-visible, a:focus-visible {
   .kv-browser-window { border-radius: 8px; }
   .kv-browser-toolbar { min-height: 22px; gap: 4px; padding-inline: 8px; }
   .kv-browser-toolbar > span:not(.kv-browser-address) { width: 6px; height: 6px; }
-  .kv-browser-address { padding: 1px 6px; font-size: 9px; }
+  .kv-browser-address { padding: 1px 6px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kv-browser-window, .kv-phone-shell { transition: none; }
@@ -1218,6 +1186,9 @@ button:focus-visible, a:focus-visible {
   margin-inline: auto;
   object-fit: contain;
 }
+
+/* Too small to read an address in: leave just the window. */
+@container (max-width: 300px) { .kv-browser-address { display: none; } .kv-browser-toolbar { min-height: 16px; } }
 
 .kv-fit-browser .kv-browser-toolbar > span:not(.kv-browser-address) {
   flex-shrink: 0;

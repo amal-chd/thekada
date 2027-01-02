@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { PageIntro, Band, SectionHead, FaqList, DarkCTA, FadeIn } from '../components/site/kit'
+import { PageIntro, Band, SectionHead, FaqList, DarkCTA, FadeIn, Swipe } from '../components/site/kit'
 import ServiceMedia from '../components/services/ServiceMedia'
 import { useMedia, useNear, usePassed } from '../components/site/hooks'
 import HowWeWork from '../components/site/HowWeWork'
@@ -81,10 +81,10 @@ export default function Services() {
       </Band>
 
       <Band tone="white">
-        <SectionHead eyebrow="Ways to work with us" title="Pick the model that fits your stage" />
-        <ul className="kv-rail no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <SectionHead title="Pick the model that fits your stage" />
+        <Swipe label="Ways to work with us" className="sm:max-md:grid-cols-1" cols="md:grid-cols-3" item="w-[80vw] max-w-[21.25rem] [&>div]:h-full">
           {ENGAGEMENTS.map((e) => (
-            <li key={e.name} className={`flex w-[80vw] max-w-[21.25rem] shrink-0 snap-start flex-col rounded-[20px] border p-6 md:w-auto md:max-w-none sm:rounded-[24px] sm:p-9 ${e.featured ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white' : 'border-[var(--kv-line)] bg-white'}`}>
+            <div key={e.name} className={`flex flex-col rounded-[20px] border p-6 sm:rounded-[24px] sm:p-9 ${e.featured ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white' : 'border-[var(--kv-line)] bg-white'}`}>
               <p className={`text-[0.8125rem] font-medium ${e.featured ? 'text-blue-200' : 'text-slate-500'}`}>{e.bestFor}</p>
               <h3 className={`mt-2 text-xl font-semibold ${e.featured ? 'text-white' : 'text-[var(--kv-ink)]'}`}>{e.name}</h3>
               <ul className="mt-5 space-y-2.5">
@@ -94,9 +94,9 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-            </li>
+            </div>
           ))}
-        </ul>
+        </Swipe>
       </Band>
 
       <HowWeWork tone="canvas" />

@@ -11,7 +11,7 @@ const isIndianMobile = (v: string) => /^[6-9]\d{9}$/.test(v.replace(/\D/g, '').r
 
 function Done({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="border border-[var(--kv-line)] bg-white p-8 text-center sm:p-12">
+    <div className="rounded-[20px] border border-[var(--kv-line)] bg-white p-8 text-center sm:rounded-[24px] sm:p-12">
       <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
       <p className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">{title}</p>
       <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-slate-600">{children}</p>
@@ -21,7 +21,7 @@ function Done({ title, children }: { title: string; children: ReactNode }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <p role="alert" className="mb-6 flex items-start gap-2 rounded-[6px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+    <p role="alert" className="mb-6 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {text}
     </p>
   )
@@ -32,7 +32,7 @@ function Submit({ busy, label }: { busy: boolean; label: string }) {
     <button
       type="submit"
       disabled={busy}
-      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
     >
       {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>{label} <ArrowRight className="h-4 w-4" /></>}
     </button>
@@ -41,7 +41,7 @@ function Submit({ busy, label }: { busy: boolean; label: string }) {
 
 function Chips({ options, picked, onToggle }: { options: Record<string, string>; picked: string[]; onToggle: (k: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="grid gap-2 sm:flex sm:flex-wrap">
       {Object.entries(options).map(([k, label]) => {
         const on = picked.includes(k)
         return (
@@ -50,7 +50,7 @@ function Chips({ options, picked, onToggle }: { options: Record<string, string>;
             type="button"
             onClick={() => onToggle(k)}
             aria-pressed={on}
-            className={`min-h-[2.625rem] rounded-[6px] border px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
+            className={`min-h-[2.625rem] rounded-[10px] border px-3 py-2 text-left text-[0.8125rem] font-medium leading-snug transition-colors sm:px-3.5 sm:text-sm ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--kv-line)] bg-white text-[var(--kv-ink)] hover:border-[var(--kv-ink)]'}`}
           >
             {label}
           </button>
@@ -117,7 +117,7 @@ export function PartnerApplicationForm() {
 
   return (
     <FieldErrorContext.Provider value={error}>
-    <form onSubmit={submit} noValidate className="border border-[var(--kv-line)] bg-white p-6 sm:p-9">
+    <form onSubmit={submit} noValidate className="rounded-[20px] border border-[var(--kv-line)] bg-white p-5 sm:rounded-[24px] sm:p-9">
       {error && !error.id && <ErrorBox text={error.text} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name *" htmlFor="pa-name"><input id="pa-name" className={INPUT} value={f.name} onChange={set('name')} autoComplete="name" /></Field>
@@ -191,7 +191,7 @@ export function JobApplicationForm({ roles, defaultRole = '' }: { roles: string[
 
   return (
     <FieldErrorContext.Provider value={error}>
-    <form onSubmit={submit} noValidate className="border border-[var(--kv-line)] bg-white p-6 sm:p-9">
+    <form onSubmit={submit} noValidate className="rounded-[20px] border border-[var(--kv-line)] bg-white p-5 sm:rounded-[24px] sm:p-9">
       {error && !error.id && <ErrorBox text={error.text} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name *" htmlFor="ja-name"><input id="ja-name" className={INPUT} value={f.name} onChange={set('name')} autoComplete="name" /></Field>

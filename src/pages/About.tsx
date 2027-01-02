@@ -6,8 +6,7 @@ import { SHOTS, WHY_US } from '../data/agency'
 
 const STORY = [
   { year: '2023', text: 'Founded in Kannur, Kerala' },
-  { year: '2024', text: 'First versions of Kada Dine and Kada Ledger' },
-  { year: '2024', text: 'Client software practice opens' },
+  { year: '2024', text: 'First versions of Kada Dine and Kada Ledger, and our first client work' },
   { year: '2025', text: 'Sellix and Kada Stay join the lineup' },
 ]
 
@@ -47,12 +46,12 @@ export default function About() {
           <div aria-hidden className="absolute bottom-6 left-[7px] top-2 w-[2px] bg-[var(--kv-ink)]/10 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-[2px] lg:w-auto">
             <span className="kv-line block h-full w-full bg-blue-600" />
           </div>
-          <ol className="grid gap-9 lg:grid-cols-4 lg:gap-8">
+          <ol className="grid gap-9 lg:grid-cols-3 lg:gap-8">
             {STORY.map((s, i) => (
               <li key={i} className="relative pl-10 lg:pl-0 lg:pt-10">
                 <span aria-hidden className="kv-node absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-blue-600 bg-blue-600 lg:top-0" style={{ '--i': i } as CSSProperties} />
                 <p className="text-[2.5rem] font-semibold leading-none tracking-[-0.045em] text-[var(--kv-ink)] sm:text-[3.25rem]">{s.year}</p>
-                <p className="mt-3 max-w-[22ch] text-base leading-snug text-slate-600">{s.text}</p>
+                <p className="mt-3 max-w-[26ch] text-base leading-snug text-slate-600">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -60,7 +59,7 @@ export default function About() {
       </Band>
 
       <Band tone="white">
-        <SectionHead eyebrow="Why clients pick us" title="An agency that lives with its own code" />
+        <SectionHead title="An agency that lives with its own code" />
         <ul className="grid gap-x-14 sm:grid-cols-2">
           {WHY_US.map((w) => (
             <li key={w.title} className="border-t border-[var(--kv-line)]">

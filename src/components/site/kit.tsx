@@ -5,13 +5,14 @@
  * hairline borders, and real product screenshots set on soft tinted panels.
  * The serif face is kept for pull quotes only.
  */
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { Children, createContext, useContext, useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { heading } from '../../lib/heading'
 import { RiseText } from './motion'
+import { useMedia } from './hooks'
 import Fold from './Fold'
-import { SMALL_SHOTS } from '../../data/smallShots'
+import { SMALL_SHOTS, THUMB_SHOTS } from '../../data/smallShots'
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to)
 
@@ -32,7 +33,7 @@ const TONES: Record<Tone, string> = {
 
 export function Band({ tone = 'canvas', children, className = '', id }: { tone?: Tone; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`${TONES[tone]} py-16 sm:py-24 ${className}`}>
+    <section id={id} className={`${TONES[tone]} py-14 sm:py-24 ${className}`}>
       <Container>{children}</Container>
     </section>
   )
@@ -41,6 +42,16 @@ export function Band({ tone = 'canvas', children, className = '', id }: { tone?:
 /** Rises into place as it scrolls in. CSS only, so the text is there before any script runs. */
 export function FadeIn({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`kv-reveal ${className}`}>{children}</div>
+}
+
+/** Cards side by side from 640px up; on phones one row to swipe through, with the next card peeking in. */
+export function Swipe({ label, cols = 'sm:grid-cols-3', item = 'w-[78vw] max-w-[20rem]', className = '', children }: { label: string; cols?: string; item?: string; className?: string; children: ReactNode }) {
+  const phone = useMedia('(max-width: 639.98px)')
+  return (
+    <ul aria-label={label} tabIndex={phone ? 0 : undefined} className={`kv-rail no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 ${cols} ${className}`}>
+      {Children.map(children, (child) => <li className={`shrink-0 snap-start sm:w-auto sm:max-w-none ${item}`}>{child}</li>)}
+    </ul>
+  )
 }
 
 /* ─────────────── Type ─────────────── */
@@ -116,12 +127,17 @@ export function TextLink({ to, children, dark = false }: { to: string; children:
 export type Only = 'narrow' | 'wide'
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
+/** Set around pictures drawn two across on phones, so those fetch a thumbnail. */
+export const ThumbContext = createContext(false)
+
 /** A screenshot that costs nothing on the screens where its layout is hidden. */
 export function Shot({ src, alt, only, eager = false, first = false, className = '' }: { src: string; alt: string; only?: Only; eager?: boolean; /** The biggest thing in view when the page opens. */ first?: boolean; className?: string }) {
+  const thumb = useContext(ThumbContext) && only !== 'wide' && THUMB_SHOTS.has(src)
   // No `auto` in sizes: browsers then ignore the picture's own height and flatten it.
   const small = eager ? undefined : SMALL_SHOTS[src]
   const sizes = small && { srcSet: `${src.replace('.webp', `-${small[1]}.webp`)} ${small[1]}w, ${src} ${small[0]}w`, sizes: `(max-width: 639.98px) ${Math.floor(small[1] / 3)}px, ${small[0]}px` }
   const img = <img {...sizes} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" className={className} />
+  if (thumb) return <picture className="contents"><source media={only ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet={only ? BLANK : src.replace('.webp', '-thumb.webp')} /><img src={only ? src.replace('.webp', '-thumb.webp') : src} alt={alt} loading="lazy" decoding="async" className={className} /></picture>
   return only
     ? <picture className="contents"><source media={only === 'narrow' ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet={BLANK} />{img}</picture>
     : img
@@ -153,7 +169,7 @@ export function BrowserFrame({ src, alt, url, className = '', eager = false, onl
           <span className="h-2 w-2 rounded-full bg-[#ff6b6b]" />
           <span className="h-2 w-2 rounded-full bg-[#ffc857]" />
           <span className="h-2 w-2 rounded-full bg-[#38c98a]" />
-          {url && <span className="kv-browser-address ml-2 min-w-0 truncate rounded-md px-2.5 py-1 text-[0.625rem] font-medium text-slate-500 sm:text-[0.6875rem]">{url}</span>}
+          {url && <span aria-hidden className="kv-browser-address ml-2 min-w-0 truncate rounded-md px-2.5 py-1 text-[0.625rem] font-medium text-slate-500 sm:text-[0.6875rem]">{url}</span>}
         </div>
         <Shot src={src} alt={alt} eager={eager} first={eager && only === 'wide'} only={only} className="block h-auto w-full" />
       </div>
@@ -313,7 +329,7 @@ export function DarkCTA({
   id?: string
 }) {
   return (
-    <section id={id} className="kv-field overflow-clip py-24 text-center sm:py-36" style={{ '--glow': '78%', ...(field && { '--field': field }) } as CSSProperties}>
+    <section id={id} className="kv-field overflow-clip py-20 text-center sm:py-36" style={{ '--glow': '78%', ...(field && { '--field': field }) } as CSSProperties}>
       <Container className="relative">
         <h2 className="mx-auto max-w-4xl text-[2.6rem] font-semibold leading-[1] tracking-[-0.045em] text-white text-balance sm:text-[4rem] lg:text-[5rem]">{typeof title === 'string' ? heading(title) : title}</h2>
         {subtitle && <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/95 sm:text-xl sm:leading-relaxed">{subtitle}</p>}
@@ -329,14 +345,13 @@ export function DarkCTA({
 
 /* ─────────────── Hairline FAQ ─────────────── */
 
-export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' }: { items: { q: string; a: string }[]; title?: ReactNode; eyebrow?: string }) {
+export function FaqList({ items, title = 'Questions, answered' }: { items: { q: string; a: string }[]; title?: ReactNode }) {
   const [open, setOpen] = useState<number | null>(0)
   const id = useId()
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
       <div className="min-w-0">
-        <Eyebrow block>{eyebrow}</Eyebrow>
-        <SectionTitle className="mt-4">{typeof title === 'string' ? heading(title) : title}</SectionTitle>
+        <SectionTitle>{typeof title === 'string' ? heading(title) : title}</SectionTitle>
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-600">
           Something else on your mind? <Link to="/contact" className="font-semibold text-blue-600 underline-offset-4 hover:underline">Ask us directly</Link> — a real person replies.
         </p>
@@ -371,40 +386,46 @@ export function FaqList({ items, title = 'Questions, answered', eyebrow = 'FAQ' 
 
 export type GridCard = { title: string; desc?: ReactNode; to?: string; cta?: string; icon?: ReactNode; meta?: string; points?: string[] }
 
-/** Cells share hairline borders, as in Zapier's grids. Cards with `to` are links. */
+/**
+ * Cells share hairline borders. Cards with `to` are links. On phones each card is a row
+ * (icon, words, arrow); cards that are only a name sit two across.
+ */
 export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 | 4 }) {
   const c = cols === 4 ? 'lg:grid-cols-4' : cols === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+  const names = cards.every((card) => !card.desc && !card.meta && !card.to && !card.points)
   // The last card widens to finish its row, so a grid never ends on an empty cell.
   const gap = (cols - (cards.length % cols)) % cols
-  const lastCls = `${cards.length % 2 ? 'sm:col-span-2' : ''} ${['lg:col-span-1', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-4'][gap]}`
+  const lastCls = `${cards.length % 2 ? `sm:col-span-2 ${names ? 'col-span-2' : ''}` : ''} ${['lg:col-span-1', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-4'][gap]}`
   return (
     <div className="overflow-hidden rounded-[20px] border border-[var(--kv-line)] sm:rounded-[24px]">
-    <div className={`-mb-px -mr-px grid grid-cols-1 sm:grid-cols-2 ${c}`}>
+    <div className={`-mb-px -mr-px grid ${names ? 'grid-cols-2' : 'grid-cols-1'} sm:grid-cols-2 ${c}`}>
       {cards.map((card, i) => {
         const body = (
           <>
-            {card.icon && <span className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-blue-50 text-blue-600 [&>svg]:h-5 [&>svg]:w-5 [&_img]:h-full [&_img]:w-full">{card.icon}</span>}
-            {card.meta && <p className="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{card.meta}</p>}
-            <p className={`${card.meta ? 'mt-1.5' : card.icon ? 'mt-5' : ''} text-lg font-semibold text-[var(--kv-ink)] ${card.to ? 'group-hover:text-blue-600' : ''}`}>{card.title}</p>
-            {card.desc && <div className="mt-2 text-sm leading-relaxed text-slate-600">{card.desc}</div>}
-            {card.points && (
-              <ul className="mt-4 space-y-1.5">
-                {card.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-sm text-slate-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />{p}</li>
-                ))}
-              </ul>
-            )}
+            {card.icon && <span className={`flex shrink-0 items-center justify-center rounded-[10px] bg-blue-50 text-blue-600 sm:h-10 sm:w-10 [&>svg]:h-5 [&>svg]:w-5 [&_img]:h-full [&_img]:w-full ${names ? 'h-9 w-9' : 'h-11 w-11'}`}>{card.icon}</span>}
+            <span className={`block min-w-0 flex-1 ${card.icon ? 'sm:mt-5' : ''}`}>
+              {card.meta && <span className="mb-0.5 block text-[0.8125rem] font-medium text-slate-500">{card.meta}</span>}
+              <span className={`block font-semibold leading-snug text-[var(--kv-ink)] sm:text-lg ${names ? 'text-[0.9375rem]' : 'text-[1.0625rem]'} ${card.to ? 'group-hover:text-blue-600' : ''}`}>{card.title}</span>
+              {card.desc && <span className="mt-1 block text-[0.9375rem] leading-relaxed text-slate-600 sm:mt-2">{card.desc}</span>}
+              {card.points && (
+                <ul className="mt-4 space-y-1.5">
+                  {card.points.map((p) => (
+                    <li key={p} className="flex gap-2 text-sm text-slate-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />{p}</li>
+                  ))}
+                </ul>
+              )}
+            </span>
             {card.to && (
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[var(--kv-ink)] group-hover:text-blue-600">
-                {card.cta ?? 'Learn more'} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <span className="inline-flex shrink-0 items-center gap-1.5 self-center text-sm font-semibold text-[var(--kv-ink)] group-hover:text-blue-600 sm:self-auto sm:pt-6">
+                <span className="max-sm:sr-only">{card.cta ?? 'Learn more'}</span> <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 max-sm:text-slate-400 sm:h-4 sm:w-4" aria-hidden />
               </span>
             )}
           </>
         )
-        const cls = 'group flex min-w-0 flex-col border-b border-r border-[var(--kv-line)] bg-white p-6 sm:p-7 transition-colors' + (i === cards.length - 1 ? ` ${lastCls}` : '')
+        const cls = `group flex min-w-0 border-b border-r border-[var(--kv-line)] bg-white transition-colors sm:flex-col sm:items-stretch sm:gap-0 sm:p-7 ${names ? 'items-center gap-3 p-4' : `gap-4 p-5 ${card.desc && !card.to ? '' : 'items-center'}`} ${i === cards.length - 1 ? lastCls : ''}`
         if (!card.to) return <div key={card.title} className={cls}>{body}</div>
         return isExternal(card.to)
-          ? <a key={card.title} href={card.to} target="_blank" rel="noopener noreferrer" className={`${cls} hover:bg-[var(--kv-band)]`}>{body}</a>
+          ? <a key={card.title} href={card.to} target={card.to.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={`${cls} hover:bg-[var(--kv-band)]`}>{body}</a>
           : <Link key={card.title} to={card.to} className={`${cls} hover:bg-[var(--kv-band)]`}>{body}</Link>
       })}
     </div>
@@ -415,7 +436,7 @@ export function CardGrid({ cards, cols = 3 }: { cards: GridCard[]; cols?: 2 | 3 
 /** Section heading: eyebrow + sans display + optional line. */
 export function SectionHead({ eyebrow, title, subtitle, dark = false, className = '' }: { eyebrow?: string; title: ReactNode; subtitle?: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <FadeIn className={`mb-10 max-w-3xl sm:mb-14 ${className}`}>
+    <FadeIn className={`mb-8 max-w-3xl sm:mb-14 ${className}`}>
       {eyebrow && <Eyebrow block dark={dark}>{eyebrow}</Eyebrow>}
       <Display dark={dark} className={eyebrow ? 'mt-4' : ''}>{title}</Display>
       {subtitle && <p className={`mt-4 max-w-xl text-base leading-relaxed sm:text-lg ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{subtitle}</p>}

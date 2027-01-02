@@ -19,5 +19,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false })
 }
 
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// The host sends the home page for addresses that have no page of their own. Taking that
+// markup over for another route would clash, so those start from an empty page.
+const path = window.location.pathname.replace(/\/+$/, '') || '/'
+if (root.hasChildNodes() && root.dataset.path === path) hydrateRoot(root, app)
+else {
+  root.textContent = ''
+  createRoot(root).render(app)
+}

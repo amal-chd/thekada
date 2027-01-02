@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Trash2, CheckCircle2, AlertCircle, Mail, MapPin, Smartphone, FileText, ArrowRight, HelpCircle } from 'lucide-react'
-import Container from '../components/ui/Container'
-import { SpotlightCard } from '../components/ui'
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { submitPublicForm } from '../lib/publicForms'
 import Seo from '../components/Seo'
-import { PageIntro as PageHeader } from "../components/site/kit"
+import { Band, PageIntro } from '../components/site/kit'
+import { Field, INPUT } from '../components/site/ProjectForm'
+import { FieldErrorContext, focusField, type FormError } from '../components/site/fieldError'
+import { CONTACT } from '../data/agency'
 
 const APPS_LIST = [
   { id: 'the-kada', name: 'The Kada App' },
@@ -15,6 +16,22 @@ const APPS_LIST = [
   { id: 'all-apps', name: 'All my Kada accounts' },
 ]
 
+/** What is deleted, what the law makes us keep, and for how long. */
+const OUTCOMES = [
+  { title: 'Erased within 30 days', desc: 'Personal identifiers (name, email, phone number, profile photo), sign-in credentials, device notification tokens, and everything you created, such as Kada Dine order histories, store catalogues and ledger entries, are purged from our production servers.' },
+  { title: 'Kept by law, up to 7 years', desc: 'Indian GST regulations and accounting standards require us to retain transaction records, tax invoices and payment receipts. They stay in an encrypted, non-personally-identifiable archive and cannot be used for marketing or active profiling.' },
+  { title: 'Anonymous statistics', desc: 'Aggregated, fully de-identified figures, such as total app sessions or crash counts, may remain in historical charts without any link to you.' },
+]
+
+const IN_APP = [
+  <>Open the app and go to <strong>Settings</strong> or <strong>Profile</strong>.</>,
+  <>Tap <strong>Account &amp; Security</strong>.</>,
+  <>Scroll down and tap <strong>Delete Account &amp; Data</strong>.</>,
+  <>Confirm with your password or fingerprint. The account is deactivated straight away.</>,
+]
+
+const BTN = 'inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-[10px] px-6 text-base font-semibold text-white transition-colors disabled:opacity-60'
+
 export default function DeleteAccount() {
   const [selectedApp, setSelectedApp] = useState('the-kada')
   const [identifier, setIdentifier] = useState('')
@@ -22,7 +39,8 @@ export default function DeleteAccount() {
   const [confirmed, setConfirmed] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submittedId, setSubmittedId] = useState<string | null>(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<FormError>(null)
+  const fail = (id: string, text: string) => { setError({ id, text }); focusField(id) }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -32,14 +50,12 @@ export default function DeleteAccount() {
     const looksLikeEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
     const looksLikePhone = /^[+\d][\d\s-]{7,}$/.test(value)
     if (!value || (!looksLikeEmail && !looksLikePhone)) {
-      setError('Please provide a valid registered email address or phone number.')
-      return
+      return fail('del-identifier', 'Enter the email or phone number registered with the app.')
     }
     if (!confirmed) {
-      setError('Please confirm that you understand the permanent nature of data deletion.')
-      return
+      return fail('confirm-check', 'Tick the box to confirm you understand this is permanent.')
     }
-    setError('')
+    setError(null)
     setIsSubmitting(true)
 
     try {
@@ -58,168 +74,103 @@ export default function DeleteAccount() {
       setSubmittedId(result.id)
     } catch (err) {
       console.error('Deletion request failed:', err)
-      setError('We couldn’t record your request. Please email info@thekada.in and our DPO will action it manually.')
+      setError({ text: 'We couldn’t record your request. Please email info@thekada.in and our DPO will action it manually.' })
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <>
+    <main className="bg-[var(--kv-canvas)]">
       <Seo
         title="Delete Your Account"
         description="Request deletion of your account and personal data from any Kada app — Kada Dine, Kada Stay, The Kada, Sellix or Kada Ledger."
         path="/delete-account"
       />
-    <main style={{ overflowX: 'clip' }}>
-      {/* Hero Section */}
-      <PageHeader
+      <PageIntro
         eyebrow="Account & data"
         title={<>Delete your account <span className="text-blue-600">and data</span></>}
-        subtitle={<>Ask us to permanently delete your account and personal data from any Kada app. Use this form, or do it inside the app.</>}
+        subtitle="Ask us to permanently delete your account and personal data from any Kada app. Use this form, or do it inside the app."
       />
 
-      {/* Main Content Grid */}
-      <section className="section-white" style={{ padding: 'clamp(2.5rem, 6vw, 5.5rem) 0' }}>
-        <Container>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 'clamp(1.5rem, 5vw, 3.5rem)', alignItems: 'start' }}>
-            
-            {/* Left Form Panel */}
-            <div>
-              <SpotlightCard className="card-premium" style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)', borderRadius: 16, background: '#FFFFFF', border: '1px solid var(--border)' }}>
-                  {submittedId ? (
-                    <div className="kv-enter" style={{ textAlign: 'center', padding: '1.5rem 0' }}>
-                      <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(16, 185, 129, 0.12)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
-                        <CheckCircle2 size={36} />
-                      </div>
-                      <h2 style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.6rem' }}>Request received</h2>
-                      <p style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                        We have your deletion request. Reference ID: <strong style={{ color: 'var(--ink)', fontFamily: 'monospace', background: 'var(--bg-soft)', padding: '0.2rem 0.5rem', borderRadius: 6 }}>{submittedId}</strong>
-                      </p>
-                      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 14, padding: '1.25rem', textAlign: 'left', fontSize: '0.825rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.75rem' }}>
-                        <strong style={{ color: '#0F172A', display: 'block', marginBottom: '0.35rem' }}>What happens next</strong>
-                        1. A verification email/SMS will be sent to <strong>{identifier}</strong> within 24 hours.<br />
-                        2. Once confirmed, your profile, authentication tokens, and user content will be queued for permanent removal.<br />
-                        3. Full data purging is completed within <strong>14 to 30 calendar days</strong>.
-                      </div>
-                      <button onClick={() => { setSubmittedId(null); setIdentifier(''); setReason(''); setConfirmed(false) }} style={{ padding: '0.75rem 1.75rem', borderRadius: 12, background: 'var(--ink)', color: '#FFFFFF', fontWeight: 600, fontSize: '0.875rem', border: 'none', cursor: 'pointer', transition: 'all 0.2s ease' }}>
-                        Make another request
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
-                      <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1.1rem' }}>
-                        <h2 style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <Trash2 size={20} color="#EF4444" /> Request deletion
-                        </h2>
-                        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                          No login needed. We verify you by your registered email or phone.
-                        </p>
-                      </div>
-
-                      {error && (
-                        <div role="alert" style={{ padding: '0.85rem 1rem', borderRadius: 12, background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <AlertCircle size={16} /> {error}
-                        </div>
-                      )}
-
-                      <div>
-                        <label htmlFor="del-app" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.45rem' }}>
-                          Which app?
-                        </label>
-                        <select id="del-app" value={selectedApp} onChange={e => setSelectedApp(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 6, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', fontWeight: 600, cursor: 'pointer' }}>
-                          {APPS_LIST.map(app => (
-                            <option key={app.id} value={app.id}>{app.name}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="del-identifier" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.45rem' }}>
-                          Registered email or phone *
-                        </label>
-                        <input id="del-identifier" type="text" autoComplete="email" placeholder="Email, or phone with +91" value={identifier} onChange={e => setIdentifier(e.target.value)} style={{ width: '100%', minHeight: '46px', padding: '0.75rem 1rem', borderRadius: 6, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', transition: 'border-color 0.2s ease' }} required />
-                      </div>
-
-                      <div>
-                        <label htmlFor="del-reason" style={{ display: 'block', fontSize: '0.825rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.45rem' }}>
-                          Reason (optional)
-                        </label>
-                        <textarea id="del-reason" placeholder="Tell us what we could have done better" value={reason} onChange={e => setReason(e.target.value)} rows={3} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: 6, border: '1px solid var(--border)', background: '#F8FAFC', color: 'var(--ink)', fontSize: '16px', resize: 'vertical', fontFamily: 'inherit' }} />
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', background: '#FFFBEB', border: '1px solid #FEF3C7', padding: '1rem', borderRadius: 12 }}>
-                        <input type="checkbox" id="confirm-check" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} style={{ marginTop: '0.2rem', cursor: 'pointer', minWidth: 20, minHeight: 20, accentColor: '#D97706' }} />
-                        <label htmlFor="confirm-check" style={{ fontSize: '0.825rem', color: '#92400E', lineHeight: 1.55, cursor: 'pointer', fontWeight: 550 }}>
-                          I confirm that requesting account deletion will permanently erase my profile information, authentication tokens, and user-generated records associated with the selected application.
-                        </label>
-                      </div>
-
-                      <button type="submit" disabled={isSubmitting} style={{ minHeight: '48px', padding: '0.95rem', borderRadius: 12, background: isSubmitting ? '#94A3B8' : '#DC2626', color: '#FFFFFF', fontWeight: 600, fontSize: '0.925rem', border: 'none', cursor: isSubmitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', transition: 'all 0.2s ease', }}>
-                        {isSubmitting ? 'Sending…' : 'Request permanent deletion'} <ArrowRight size={17} />
-                      </button>
-                    </form>
-                  )}
-              </SpotlightCard>
-            </div>
-
-            {/* Right Information & Policy Breakdown Panel */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-              
-              {/* Policy Highlights Card */}
-              <SpotlightCard className="card-premium" style={{ padding: '2rem', borderRadius: 16, background: '#FFFFFF', border: '1px solid var(--border)' }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <FileText size={20} color="#2563EB" /> What happens to your data
-                </h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {[
-                    { title: 'Erased', color: '#EF4444', desc: 'Personal identifiers (Name, Email, Phone number, Profile photo), authentication credentials, device notification tokens, and all user-created content (e.g. Kada Dine order histories, store catalogs, ledger entries) are purged from active production servers within 30 days.' },
-                    { title: 'Kept by law', color: '#F59E0B', desc: 'Under Indian financial laws (GST regulations) and accounting standards, transaction records, tax invoices, and payment receipts are retained securely in an encrypted, non-personally-identifiable archive for up to 7 years. These records cannot be used for marketing or active profiling.' },
-                    { title: 'Anonymous statistics', color: '#3B82F6', desc: 'Aggregated, fully de-identified statistical telemetry (e.g., total app sessions or generalized crash metrics) may remain in historical charts without any link to your personal identity.' },
-                  ].map(item => (
-                    <div key={item.title} style={{ borderLeft: `3px solid ${item.color}`, paddingLeft: '1rem' }}>
-                      <h3 style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.3rem' }}>{item.title}</h3>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </SpotlightCard>
-
-              {/* In-App Deletion Guide */}
-              <SpotlightCard className="card-premium" style={{ padding: '2rem', borderRadius: 16, background: '#FFFFFF', border: '1px solid var(--border)' }}>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <Smartphone size={20} color="#10B981" /> Delete it inside the app
-                </h2>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.1rem' }}>
-                  If you have the app on your phone, you can delete your account there without this form:
+      <Band tone="band">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="min-w-0 rounded-[20px] border border-[var(--kv-line)] bg-white p-5 sm:rounded-[24px] sm:p-9">
+            {submittedId ? (
+              <div className="kv-enter py-4 text-center">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+                <h2 className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Request received</h2>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate-600">
+                  Your reference is <strong className="font-semibold text-[var(--kv-ink)]">{submittedId}</strong>. Please keep it.
                 </p>
-                <ol className="list-decimal" style={{ paddingLeft: '1.25rem', fontSize: '0.85rem', color: 'var(--ink)', lineHeight: 1.8, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <li>Open the app and go to <strong style={{ color: '#2563EB' }}>Settings</strong> or <strong style={{ color: '#2563EB' }}>Profile</strong>.</li>
-                  <li>Tap on <strong style={{ color: '#2563EB' }}>Account &amp; Security</strong>.</li>
-                  <li>Scroll down and tap <strong style={{ color: '#EF4444' }}>Delete Account &amp; Data</strong>.</li>
-                  <li>Confirm with your password or fingerprint. The account is deactivated straight away.</li>
+                <ol className="mt-7 list-decimal space-y-2.5 border-t border-[var(--kv-line)] pl-5 pt-6 text-left text-[0.9375rem] leading-relaxed text-slate-600">
+                  <li>A verification email or SMS goes to <strong className="break-words font-semibold text-[var(--kv-ink)]">{identifier}</strong> within 24 hours.</li>
+                  <li>Once confirmed, your profile, authentication tokens and content are queued for permanent removal.</li>
+                  <li>Full removal is completed within 14 to 30 calendar days.</li>
                 </ol>
-              </SpotlightCard>
-
-              {/* DPO Contact Support */}
-              <SpotlightCard className="card-premium" style={{ padding: '1.75rem', borderRadius: 16, background: '#F8FAFC', border: '1px solid var(--border)' }}>
-                <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <HelpCircle size={18} color="#64748B" /> Need help?
-                </h2>
-                <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1rem' }}>
-                  Our Data Protection Officer can help with questions about your data, including GDPR and India’s DPDP Act.
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.825rem', fontWeight: 600, color: 'var(--ink)' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Mail size={15} color="#2563EB" /> info@thekada.in</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={15} color="#2563EB" /> Kannur, Kerala 670001, India</span>
-                </div>
-              </SpotlightCard>
-
-            </div>
+                <button type="button" onClick={() => { setSubmittedId(null); setIdentifier(''); setReason(''); setConfirmed(false) }} className={`${BTN} mt-8 bg-[var(--kv-ink)] hover:bg-[#13294a]`}>Make another request</button>
+              </div>
+            ) : (
+              <FieldErrorContext.Provider value={error}>
+                <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+                  <div>
+                    <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)]">Request deletion</h2>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">No login needed. We verify you by your registered email or phone.</p>
+                  </div>
+                  {error && !error.id && (
+                    <p role="alert" className="flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error.text}
+                    </p>
+                  )}
+                  <Field label="Which app?" htmlFor="del-app">
+                    <select id="del-app" className={INPUT} value={selectedApp} onChange={(e) => setSelectedApp(e.target.value)}>
+                      {APPS_LIST.map((app) => <option key={app.id} value={app.id}>{app.name}</option>)}
+                    </select>
+                  </Field>
+                  <Field label="Registered email or phone *" htmlFor="del-identifier">
+                    <input id="del-identifier" type="text" className={INPUT} autoComplete="email" placeholder="Email, or phone with +91" value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
+                  </Field>
+                  <Field label="Reason (optional)" htmlFor="del-reason">
+                    <textarea id="del-reason" rows={3} className={INPUT} placeholder="Tell us what we could have done better" value={reason} onChange={(e) => setReason(e.target.value)} />
+                  </Field>
+                  <div className="rounded-[10px] bg-[var(--kv-band)] p-4">
+                    <label htmlFor="confirm-check" className="flex cursor-pointer items-start gap-3 text-[0.9375rem] leading-relaxed text-slate-700">
+                      <input id="confirm-check" type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} aria-invalid={error?.id === 'confirm-check'} aria-describedby={error?.id === 'confirm-check' ? 'confirm-check-error' : undefined} className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-red-600" />
+                      I confirm that requesting account deletion will permanently erase my profile information, authentication tokens, and user-generated records associated with the selected application.
+                    </label>
+                    {error?.id === 'confirm-check' && <p id="confirm-check-error" role="alert" className="mt-2 text-sm text-red-700">{error.text}</p>}
+                  </div>
+                  <button type="submit" disabled={isSubmitting} className={`${BTN} w-full bg-red-600 hover:bg-red-700`}>
+                    {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>Request permanent deletion <ArrowRight className="h-4 w-4" /></>}
+                  </button>
+                </form>
+              </FieldErrorContext.Provider>
+            )}
           </div>
-        </Container>
-      </section>
+
+          <div className="min-w-0 lg:pt-4">
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--kv-ink)] sm:text-[1.75rem]">What happens to your data</h2>
+            <dl className="mt-5 border-t border-[var(--kv-ink)]/15">
+              {OUTCOMES.map((o) => (
+                <div key={o.title} className="border-b border-[var(--kv-ink)]/15 py-5">
+                  <dt className="text-base font-semibold text-[var(--kv-ink)]">{o.title}</dt>
+                  <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-slate-600">{o.desc}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <h2 className="mt-12 text-2xl font-semibold tracking-[-0.03em] text-[var(--kv-ink)] sm:text-[1.75rem]">Delete it inside the app</h2>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate-600">If the app is still on your phone, you don’t need this form.</p>
+            <ol className="mt-5 list-decimal space-y-3 pl-5 text-[0.9375rem] leading-relaxed text-slate-700 marker:font-semibold marker:text-blue-600 [&_strong]:font-semibold [&_strong]:text-[var(--kv-ink)]">
+              {IN_APP.map((step, i) => <li key={i}>{step}</li>)}
+            </ol>
+
+            <p className="mt-10 border-t border-[var(--kv-ink)]/15 pt-6 text-[0.9375rem] leading-relaxed text-slate-600">
+              Questions about your data, including GDPR and India’s DPDP Act? Write to our Data Protection Officer at <a href={`mailto:${CONTACT.email}`} className="font-semibold text-blue-600 hover:underline">{CONTACT.email}</a>.
+            </p>
+          </div>
+        </div>
+      </Band>
     </main>
-    </>
   )
 }

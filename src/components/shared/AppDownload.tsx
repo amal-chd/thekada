@@ -8,7 +8,7 @@ const APPLE = 'M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1
 
 function Badge({ href, theme, icon, top, store, label }: { href?: string; theme: Theme; icon: ReactNode; top: string; store: string; label: string }) {
   const skin = theme === 'dark' ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white' : 'border-white bg-white text-[var(--kv-ink)]'
-  const cls = `inline-flex h-[48px] w-[8.625rem] items-center gap-2 rounded-[10px] border px-2.5 text-left sm:h-[50px] sm:w-[9.75rem] sm:gap-2.5 sm:px-3.5 ${skin}`
+  const cls = `inline-flex h-[48px] w-[min(8.625rem,calc(50vw-1.5rem))] items-center gap-2 rounded-[10px] border px-2.5 text-left sm:h-[50px] sm:w-[9.75rem] sm:gap-2.5 sm:px-3.5 ${skin}`
   const body = (
     <>
       {icon}

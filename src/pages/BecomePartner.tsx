@@ -65,11 +65,11 @@ export default function BecomePartner() {
         </div>
       </PageIntro>
       <Band tone="canvas">
-        <SectionHead eyebrow="How it works" title="From application to payout" />
+        <SectionHead title="From application to payout" />
         <CardGrid cols={4} cards={STEPS} />
       </Band>
       <Band tone="white">
-        <SectionHead eyebrow="What you can sell" title="Products you can sell" subtitle="Pick the ones that fit the businesses you know." />
+        <SectionHead title="Products you can sell" subtitle="Pick the ones that fit the businesses you know." />
         <CardGrid
           cards={[
             ...Object.entries(PARTNER_PRODUCTS).map(([key, label]) => {
@@ -87,7 +87,7 @@ export default function BecomePartner() {
       </Band>
       <Band tone="band">
         <div id="apply" className="mx-auto max-w-3xl scroll-mt-24">
-          <SectionHead eyebrow="Apply" title="Become a partner" subtitle="It takes two minutes. We reply after reviewing your application." />
+          <SectionHead title="Become a partner" subtitle="It takes two minutes. We reply after reviewing your application." />
           <PartnerApplicationForm />
         </div>
       </Band>

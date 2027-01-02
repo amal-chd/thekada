@@ -329,7 +329,7 @@ export default function Header() {
       onMouseLeave={leave}
     >
       <div className="kv-gutter mx-auto flex h-full w-full max-w-[82.5rem] items-center gap-6">
-        <Logo size={32} variant={onField ? 'light' : 'dark'} />
+        <Logo size={32} variant={onField ? 'light' : !solid && PRODUCT_LOOKS[path.replace('/products/', '')] ? 'ink' : 'dark'} />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {(Object.keys(MENUS) as MenuId[]).map((id) => (

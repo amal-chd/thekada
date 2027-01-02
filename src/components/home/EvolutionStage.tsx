@@ -60,7 +60,10 @@ export default function EvolutionStage({ title, children }: { title: ReactNode; 
           drawLine()
           ;[...list.children].forEach((label, i) => {
             // With every age on screen, no label may touch the edge.
-            const at = follow ? x[i] : Math.max(x[i], 78)
+            // While the view follows a walker, only the first can sit that close to it; its label
+            // eases back over the walker as they both leave the screen.
+            const pull = !follow ? 1 : i ? 0 : Math.min(1, Math.max(0, (x[0] + 40) / 70))
+            const at = x[i] + Math.max(0, 76 - x[i]) * pull
             ;(label as HTMLElement).style.transform = `translateX(${at.toFixed(1)}px) translateX(-50%)`
           })
         },

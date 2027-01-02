@@ -1,9 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
-import Container from '../components/ui/Container'
-import { SpotlightCard } from '../components/ui'
 import { ShieldCheck, ArrowRight } from 'lucide-react'
 import Seo from '../components/Seo'
-import { PageIntro as PageHeader } from "../components/site/kit"
+import { Band, PageIntro as PageHeader } from '../components/site/kit'
 
 const legalContent: Record<string, { title: string; updated: string; sections: { heading: string; body: string | React.ReactNode }[] }> = {
   privacy: {
@@ -126,8 +124,8 @@ const legalContent: Record<string, { title: string; updated: string; sections: {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <p>When an account deletion request is verified and executed:</p>
             <ul style={{ paddingLeft: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <li><strong style={{ color: '#EF4444' }}>Deleted within 30 Days:</strong> Your profile credentials (Name, Email, Phone, Photo), authentication tokens, device notification tokens, custom app preferences, customer profiles, and active operational records.</li>
-              <li><strong style={{ color: '#F59E0B' }}>Retained for Statutory Compliance (7 Years):</strong> Invoices, billing receipts, and financial ledger summaries must be preserved in an encrypted, non-personally-identifiable archive to comply with Indian GST and accounting laws.</li>
+              <li><strong>Deleted within 30 Days:</strong> Your profile credentials (Name, Email, Phone, Photo), authentication tokens, device notification tokens, custom app preferences, customer profiles, and active operational records.</li>
+              <li><strong>Retained for Statutory Compliance (7 Years):</strong> Invoices, billing receipts, and financial ledger summaries must be preserved in an encrypted, non-personally-identifiable archive to comply with Indian GST and accounting laws.</li>
             </ul>
           </div>
         )
@@ -208,34 +206,25 @@ export default function Legal() {
       />
 
       {/* Content */}
-      <section className="section-white" style={{ padding: 'clamp(3rem, 6vw, 4.5rem) 0' }}>
-        <Container>
-          <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: 'clamp(2rem, 5vw, 4rem)', alignItems: 'start' }} className="legal-grid">
-            <nav style={{ position: 'sticky', top: 100 }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: '1.1rem' }}>Legal documents</div>
-              <div className="legal-nav-links" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                {allLegalPages.map((page) => {
-                  const isActive = key === page.key
-                  return (
-                    <Link key={page.key} to={`/legal/${page.key}`}
-                      className={`legal-nav-item ${isActive ? 'active' : ''}`}
-                      style={{ padding: '0.65rem 0.95rem', borderRadius: 10, fontSize: '0.875rem', fontWeight: 700, color: isActive ? '#2563EB' : 'var(--dark-muted)', background: isActive ? 'var(--blue-light)' : 'transparent', textDecoration: 'none', borderLeft: `2.5px solid ${isActive ? '#2563EB' : 'transparent'}`, transition: 'all 0.2s ease' }}
-                      onMouseEnter={(e) => { if (!isActive) { (e.currentTarget as HTMLElement).style.background = 'var(--bg-soft)'; (e.currentTarget as HTMLElement).style.color = 'var(--ink)' } }}
-                      onMouseLeave={(e) => { if (!isActive) { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'var(--dark-muted)' } }}>
+      <Band tone="white">
+          <div className="grid items-start gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+            <nav aria-label="Legal documents" className="min-w-0 lg:sticky lg:top-[calc(var(--head)+2rem)]">
+              <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+                {allLegalPages.map((page) => (
+                  <li key={page.key} className="shrink-0">
+                    <Link
+                      to={`/legal/${page.key}`}
+                      aria-current={key === page.key ? 'page' : undefined}
+                      className={`flex min-h-[2.75rem] items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors lg:whitespace-normal lg:rounded-[10px] lg:border-transparent ${key === page.key ? 'border-[var(--kv-ink)] bg-[var(--kv-ink)] text-white lg:bg-[var(--kv-band)] lg:text-blue-600' : 'border-[var(--kv-line)] text-[var(--kv-ink)] hover:text-blue-600'}`}
+                    >
                       {page.label}
                     </Link>
-                  )
-                })}
-              </div>
-              <div className="legal-sidebar-card" style={{ marginTop: '1.75rem', background: 'var(--bg-soft)', padding: '1rem', borderRadius: 12, border: '1px solid var(--border)' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--ink)', marginBottom: '0.35rem' }}>Delete your data</div>
-                <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginBottom: '0.25rem', lineHeight: 1.5 }}>
-                  Need to wipe your account data without logging into the mobile app?
-                </p>
-                <Link to="/delete-account" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#2563EB', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', minHeight: 44 }}>
-                  Open the form <ArrowRight size={13} />
-                </Link>
-              </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 hidden border-t border-[var(--kv-line)] pt-6 text-sm leading-relaxed text-slate-600 lg:block">
+                Want your data erased? <Link to="/delete-account" className="font-semibold text-blue-600 hover:underline">Open the deletion form</Link>. No login needed.
+              </p>
             </nav>
 
             <div className="[&_ul]:list-disc" style={{ wordBreak: 'break-word', maxWidth: '46rem' }}>
@@ -249,19 +238,15 @@ export default function Legal() {
                   )}
                 </section>
               ))}
-              <SpotlightCard className="card-premium" style={{ marginTop: '3rem', padding: '1.85rem', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-                <div style={{ position: 'relative', zIndex: 2, wordBreak: 'break-word' }}>
-                  <strong style={{ color: 'var(--ink)', fontSize: '0.95rem' }}>The Kada Digital Ventures Pvt Ltd</strong><br />
-                  Attn: Data Protection Officer (DPO)<br />
-                  Kannur, Kerala 670001, India<br />
-                  Email: info@thekada.in
-                </div>
-              </SpotlightCard>
+              <address className="mt-12 rounded-[20px] bg-[var(--kv-band)] p-6 text-[0.9375rem] not-italic leading-relaxed text-slate-600 sm:p-8">
+                <strong className="font-semibold text-[var(--kv-ink)]">The Kada Digital Ventures Pvt Ltd</strong><br />
+                Attn: Data Protection Officer (DPO)<br />
+                Kannur, Kerala 670001, India<br />
+                Email: <a href="mailto:info@thekada.in" className="inline-flex min-h-[2.75rem] items-center font-semibold text-blue-600 hover:underline">info@thekada.in</a>
+              </address>
             </div>
           </div>
-        </Container>
-      </section>
-
+      </Band>
     </main>
   )
 }

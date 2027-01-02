@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
 import OrbitRibbon from './OrbitRibbon'
 import EvolutionStage from './EvolutionStage'
-import { Container, SectionTitle, Btn, FadeIn } from '../site/kit'
+import { Container, SectionTitle, Btn, FadeIn, Swipe } from '../site/kit'
 import { RiseText, ScrubText, StackCards } from '../site/motion'
 import { PRODUCTS } from '../../data/agency'
 import { PRODUCT_LOOKS } from '../../data/productVisuals'
@@ -101,26 +101,24 @@ export function ProductStack() {
 
 export function GetTheApps() {
   return (
-    <section className="bg-white py-20 sm:py-28">
+    <section className="bg-white py-14 sm:py-28">
       <Container>
         <FadeIn className="max-w-3xl">
           <SectionTitle>Try our software on your own phone</SectionTitle>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">The quickest way to judge our work is to use it.</p>
         </FadeIn>
-        <ul className="mt-10 border-t border-[var(--kv-line)] sm:mt-14">
+        <Swipe label="Our apps" className="mt-8 sm:mt-14 sm:!gap-4" cols="sm:grid-cols-2 lg:grid-cols-4" item="w-[68vw] max-w-[17.5rem]">
           {Object.entries(STORE_APPS).map(([slug, a]) => (
-            <li key={slug} className="flex flex-col gap-4 border-b border-[var(--kv-line)] py-6 md:flex-row md:items-center md:justify-between md:gap-8">
-              <Link to={a.to} className="group flex min-w-0 items-center gap-4 sm:gap-5">
-                <img src={a.logo} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 rounded-[14px] object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="min-w-0">
-                  <span className="block text-xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)] group-hover:text-blue-600">{a.name}</span>
-                  <span className="block text-[0.9375rem] leading-snug text-slate-600">{a.desc}</span>
-                </span>
+            <div key={slug} className="flex h-full flex-col rounded-[20px] border border-[var(--kv-line)] bg-white p-5 sm:rounded-[24px] sm:p-6">
+              <Link to={a.to} className="group block">
+                <img src={a.logo} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 rounded-[14px] object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span className="mt-5 block text-xl font-semibold tracking-[-0.02em] text-[var(--kv-ink)] group-hover:text-blue-600">{a.name}</span>
+                <span className="mt-1 block text-[0.9375rem] leading-snug text-slate-600">{a.desc}</span>
               </Link>
-              <AppDownload app={slug} className="shrink-0" />
-            </li>
+              <AppDownload app={slug} className="mt-auto flex-col pt-6" />
+            </div>
           ))}
-        </ul>
+        </Swipe>
       </Container>
     </section>
   )
