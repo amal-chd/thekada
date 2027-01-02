@@ -25,8 +25,9 @@ function Badge({ href, theme, icon, top, store, label }: { href?: string; theme:
 
 /**
  * App Store and Google Play badges for one of our apps (a slug in data/storeLinks).
- * A listing that is offline shows a "Coming soon" badge that isn't a link; a store
- * the app was never on gets no badge. Use theme "light" on dark backgrounds.
+ * Every app gets an App Store badge, which reads "Coming soon" and isn't a link until
+ * its listing is up. Google Play shows only for apps that are on it.
+ * Use theme "light" on dark backgrounds.
  */
 export default function AppDownload({ app, theme = 'dark', className = '' }: { app: string; theme?: Theme; className?: string }) {
   const item = STORE_APPS[app]
@@ -52,16 +53,14 @@ export default function AppDownload({ app, theme = 'dark', className = '' }: { a
           )}
         />
       )}
-      {item.appStore && (
-        <Badge
-          href={appStore}
-          theme={theme}
-          top={appStore ? 'Download on the' : 'Coming soon on'}
-          store="App Store"
-          label={`Download ${item.name} on the App Store`}
-          icon={<svg width={24} height={24} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0"><path d={APPLE} /></svg>}
-        />
-      )}
+      <Badge
+        href={appStore}
+        theme={theme}
+        top={appStore ? 'Download on the' : 'Coming soon on'}
+        store="App Store"
+        label={`Download ${item.name} on the App Store`}
+        icon={<svg width={24} height={24} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0"><path d={APPLE} /></svg>}
+      />
     </div>
   )
 }

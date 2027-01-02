@@ -118,8 +118,9 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 
 /** A screenshot that costs nothing on the screens where its layout is hidden. */
 export function Shot({ src, alt, only, eager = false, first = false, className = '' }: { src: string; alt: string; only?: Only; eager?: boolean; /** The biggest thing in view when the page opens. */ first?: boolean; className?: string }) {
+  // No `auto` in sizes: browsers then ignore the picture's own height and flatten it.
   const small = eager ? undefined : SMALL_SHOTS[src]
-  const sizes = small && { srcSet: `${src.replace('.webp', `-${small[1]}.webp`)} ${small[1]}w, ${src} ${small[0]}w`, sizes: `auto, (max-width: 639.98px) ${Math.floor(small[1] / 3)}px, ${small[0]}px` }
+  const sizes = small && { srcSet: `${src.replace('.webp', `-${small[1]}.webp`)} ${small[1]}w, ${src} ${small[0]}w`, sizes: `(max-width: 639.98px) ${Math.floor(small[1] / 3)}px, ${small[0]}px` }
   const img = <img {...sizes} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" className={className} />
   return only
     ? <picture className="contents"><source media={only === 'narrow' ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet={BLANK} />{img}</picture>

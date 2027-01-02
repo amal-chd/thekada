@@ -3,9 +3,10 @@ import { puzlume } from './puzlume'
 export type StoreApp = { name: string; desc: string; logo: string; to: string; appStore?: string; playStore?: string }
 
 /**
- * Every app of ours that people can download, by product slug. The badges on the
- * home page, footer, product pages and case studies all read from here.
- * An App Store address listed as offline in data/liveLinks shows as "Coming soon".
+ * Every app of ours, by product slug. The badges on the home page, footer,
+ * product pages and case studies all read from here.
+ * Each one shows an App Store badge: "Coming soon" until `appStore` has an address
+ * that isn't listed as offline in data/liveLinks. Google Play shows only with a link.
  */
 export const STORE_APPS: Record<string, StoreApp> = {
   'the-kada': {
@@ -44,5 +45,23 @@ export const STORE_APPS: Record<string, StoreApp> = {
     logo: puzlume.logo,
     to: puzlume.path,
     playStore: puzlume.playStore,
+  },
+  'kada-stay': {
+    name: 'Kada Stay',
+    desc: 'Front desk, rooms and rent for stays.',
+    logo: '/products/kada-stay-logo.webp',
+    to: '/products/kada-stay',
+  },
+  'kada-delivery': {
+    name: 'Kada Delivery',
+    desc: 'The rider app for The Kada.',
+    logo: '/products/kada-delivery-logo.webp',
+    to: '/products/kada-delivery',
+  },
+  sitecommons: {
+    name: 'SiteCommons',
+    desc: 'Tasks, site diaries and labour for builders.',
+    logo: '/products/sitecommons-logo.svg',
+    to: '/products/sitecommons',
   },
 }
