@@ -58,7 +58,7 @@ export const STAGES: Stage[] = [
     lean: 0.62, neck: 0.9, gaze: 0.28, crouch: 0.56, stride: 0.36, swing: 0.55, bulk: 1.06,
     len: body(0.78, { thigh: 0.3, shin: 0.28, upper: 0.29, fore: 0.27, head: 0.2 }),
     near: { shoulder: 0.75, elbow: 0.85, wrist: 0.1 },
-    skin: [0.86, 0.36, 0.17], cloth: [0.6, 0.28, 0.15], object: [1, 0.78, 0.58], light: [1, 0.5, 0.24],
+    skin: [0.66, 0.2, 0.07], cloth: [0.42, 0.14, 0.06], object: [0.3, 0.2, 0.18], light: [0.95, 0.4, 0.1],
     grain: 2.1, rough: 0.02, grid: 0, square: 0,
   },
   {
@@ -66,7 +66,7 @@ export const STAGES: Stage[] = [
     lean: 0.26, neck: 0.42, gaze: 0.1, crouch: 0.2, stride: 0.44, swing: 0.5, bulk: 1.06,
     len: body(0.92),
     near: { shoulder: 1.3, elbow: 0.72, wrist: 0.1 },
-    skin: [0.8, 0.34, 0.16], cloth: [0.52, 0.25, 0.14], object: [0.72, 0.4, 0.22], light: [1, 0.56, 0.2],
+    skin: [0.68, 0.24, 0.06], cloth: [0.4, 0.14, 0.05], object: [0.38, 0.17, 0.08], light: [0.98, 0.45, 0.06],
     grain: 1.9, rough: 0.011, grid: 0, square: 0,
   },
   {
@@ -74,7 +74,7 @@ export const STAGES: Stage[] = [
     lean: 0.44, neck: 0.1, gaze: -0.02, crouch: 0.2, stride: 0.46, swing: 0.1, bulk: 1,
     len: body(0.95),
     near: { shoulder: 0.5, elbow: 0.22, wrist: 0.55 }, far: { shoulder: 0.62, elbow: 0.2, wrist: 0.55 },
-    skin: [0.82, 0.5, 0.28], cloth: [0.95, 0.74, 0.48], object: [1, 0.76, 0.46], light: [1, 0.72, 0.42],
+    skin: [0.58, 0.28, 0.1], cloth: [0.74, 0.4, 0.06], object: [0.46, 0.24, 0.08], light: [0.92, 0.55, 0.14],
     grain: 1.75, rough: 0.005, grid: 0, square: 0,
   },
   {
@@ -82,7 +82,7 @@ export const STAGES: Stage[] = [
     lean: 0.04, neck: 0.1, gaze: 0, crouch: 0.06, stride: 0.42, swing: 0.42, bulk: 1,
     len: body(0.99),
     near: { shoulder: 0.98, elbow: 0.98, wrist: 0.2 },
-    skin: [1, 0.82, 0.62], cloth: [0.66, 0.62, 0.68], object: [1, 0.9, 0.7], light: [1, 0.84, 0.54],
+    skin: [0.52, 0.28, 0.2], cloth: [0.24, 0.18, 0.32], object: [0.86, 0.5, 0.04], light: [0.96, 0.62, 0.08],
     grain: 1.65, rough: 0.001, grid: 0, square: 0,
   },
   {
@@ -90,7 +90,7 @@ export const STAGES: Stage[] = [
     lean: 0.07, neck: 0.5, gaze: 0.52, crouch: 0.07, stride: 0.42, swing: 0.36, bulk: 0.9,
     len: body(0.95),
     near: { shoulder: 0.5, elbow: 1.72, wrist: 0.2 },
-    skin: [0.66, 0.78, 1], cloth: [0.42, 0.56, 0.96], object: [0.9, 0.95, 1], light: [0.62, 0.8, 1],
+    skin: [0.2, 0.3, 0.66], cloth: [0.12, 0.2, 0.56], object: [0.05, 0.1, 0.32], light: [0.22, 0.46, 1],
     grain: 2.3, rough: 0, grid: 3.2, square: 1,
   },
   {
@@ -98,7 +98,7 @@ export const STAGES: Stage[] = [
     lean: 0.02, neck: 0.06, gaze: -0.12, crouch: 0.05, stride: 0.5, swing: 0.5, bulk: 0.96,
     len: body(1.03),
     near: { shoulder: 1.1, elbow: 0.5, wrist: 0.15 },
-    skin: [0.3, 0.52, 1], cloth: [0.3, 0.52, 1], object: [0.74, 0.88, 1], light: [0.42, 0.66, 1],
+    skin: [0.06, 0.27, 0.92], cloth: [0.06, 0.27, 0.92], object: [0.04, 0.18, 0.66], light: [0.1, 0.42, 1],
     grain: 1.7, rough: 0, grid: 0, square: 0,
   },
 ]

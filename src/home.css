@@ -6,7 +6,13 @@
 
 /* Hero: walkers through time (EvolutionStage). The canvas reads its ground line from the
    timeline and its headroom from the copy, so this file alone sets the composition. */
-.kv-evo { position: relative; touch-action: pan-y; height: clamp(620px, 100svh, 1300px); color: #fff; }
+.kv-evo { position: relative; touch-action: pan-y; height: clamp(620px, 100svh, 1300px); color: var(--kv-ink);
+  /* The sky the canvas paints, so nothing flashes while it loads. */
+  background:
+    linear-gradient(transparent 82%, #fff),
+    radial-gradient(60% 48% at 2% 74%, rgba(255, 190, 139, .8), transparent),
+    radial-gradient(64% 52% at 100% 74%, rgba(139, 193, 255, .85), transparent),
+    linear-gradient(#E4F0FF, #fff 82%); }
 /* A swipe steps through the ages, so dragging must not select text on a phone. */
 @media (pointer: coarse) { .kv-evo { user-select: none; -webkit-user-select: none; } }
 .kv-evo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
@@ -19,7 +25,7 @@
 }
 .kv-evo-copy :is(a, button) { pointer-events: auto; }
 .kv-evo-title {
-  color: #fff;
+  color: var(--kv-ink);
   font-size: clamp(2.35rem, min(11.4vw, 6.4svh), 3.6rem);
   font-weight: 600;
   line-height: 1;
@@ -27,7 +33,7 @@
   text-wrap: balance;
 }
 .kv-evo-aside { position: relative; margin-top: 1rem; }
-.kv-evo-aside p { max-width: 38ch; text-wrap: balance; color: rgba(255, 255, 255, .82); line-height: 1.5; }
+.kv-evo-aside p { max-width: 38ch; text-wrap: balance; color: #33425C; line-height: 1.5; }
 .kv-evo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; }
 @media (max-width: 420px) { .kv-evo-actions > * { padding-inline: 17px; } }
 @media (max-width: 380px) { .kv-evo-actions { gap: 8px; } .kv-evo-actions > * { padding-inline: 12px; font-size: .9375rem; } }
@@ -41,15 +47,17 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: rgba(255, 255, 255, .7);
+  color: #43526B;
   transition: color .2s, background-color .2s;
 }
-.kv-evo-pause:hover { color: #fff; background: rgba(255, 255, 255, .1); }
-.kv-evo-pause:focus-visible, .kv-evo-ages button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* The smallest phones: clear of the second button. */
+@media (max-width: 350px) { .kv-evo-pause { right: -16px; } }
+.kv-evo-pause:hover { color: var(--kv-ink); background: rgba(11, 27, 51, .07); }
+.kv-evo-pause:focus-visible, .kv-evo-ages button:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
 
-.kv-evo-line { position: absolute; left: 0; right: 0; bottom: calc(max(18px, 2.6svh) + 56px); height: 2px; overflow: clip; background: rgba(255, 255, 255, .1); opacity: 0; transition: opacity .8s .5s; }
+.kv-evo-line { position: absolute; left: 0; right: 0; bottom: calc(max(18px, 2.6svh) + 56px); height: 2px; overflow: clip; background: rgba(11, 27, 51, .1); opacity: 0; transition: opacity .8s .5s; }
 .kv-evo[data-state=ready] .kv-evo-line { opacity: 1; }
-.kv-evo-line > span { position: absolute; top: 0; right: 100%; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(255, 138, 76, 0) 40%, #FF8A4C 70%, #FFE3C2 88%, #fff); transition: transform .9s var(--ease-out); }
+.kv-evo-line > span { position: absolute; top: 0; right: 100%; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(240, 106, 40, 0) 40%, #F06A28 72%, var(--tip, #D9480F)); transition: transform .9s var(--ease-out); }
 .kv-evo:has([data-follow=true]) .kv-evo-line > span { transition: none; }
 .kv-evo-ages { position: absolute; left: 0; bottom: max(18px, 2.6svh); width: 100%; height: 56px; }
 .kv-evo-ages li { position: absolute; top: 0; left: 0; will-change: transform; }
@@ -60,13 +68,13 @@
   border-radius: 10px;
   text-align: center;
   white-space: nowrap;
-  color: rgba(255, 255, 255, .62);
+  color: #55637A;
   transition: color .5s;
 }
 .kv-evo-ages span { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
-.kv-evo-ages small { display: block; font-size: .8125rem; line-height: 1.35; opacity: .85; transition: opacity .4s; }
+.kv-evo-ages small { display: block; font-size: .8125rem; line-height: 1.35; transition: opacity .4s; }
 .kv-evo-ages[data-tight=true] button:not([aria-current]) small { opacity: 0; }
-.kv-evo-ages :is(button:hover, [aria-current]) { color: #fff; }
+.kv-evo-ages :is(button:hover, [aria-current]) { color: var(--kv-ink); }
 .kv-evo[data-state=ready] .kv-evo-ages { animation: kv-evo-ages .8s .5s var(--ease-out) both; }
 /* While the walkers load there is nothing to label. Without them, the ages share the width. */
 .kv-evo:not([data-state=ready]) .kv-evo-ages { display: flex; justify-content: space-around; }

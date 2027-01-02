@@ -43,7 +43,7 @@ uniform float uTime, uForm, uLit, uLeave, uRatio, uMirror, uIsLine;
 uniform vec3 uAt;
 uniform vec4 uGrain; // size, rough, grid, square
 uniform vec3 uSkin, uCloth, uObject, uLight, uLamp;
-varying vec3 vColour;
+varying vec4 vColour;
 varying float vSquare;
 ${PROJECT}
 float rnd(float n) { return fract(sin(n * 91.345) * 47453.5453); }
@@ -64,19 +64,21 @@ void main() {
   float beat = floor(uTime * 7. + seed * 3.);
   p += n * (rnd(seed * 31. + beat) - .35) * uGrain.y;
 
-  // Light from whatever they carry, plus a rim so the body reads against the dark.
+  // Drawn like ink on paper: dense at the outline and in shade, warm where their lamp falls.
   vec3 l = uLamp - p;
   float dd = dot(l, l);
   float lamp = max(dot(n, l / sqrt(dd + .0001)), 0.) / (1. + dd * 5.5);
   float rim = pow(1. - abs(n.z), 1.6);
   float facing = smoothstep(-.35, .25, n.z);
   float farSide = mix(.5, 1., smoothstep(-.16, .03, p.z));
-  vec3 base = k < .5 ? uSkin : k < 1.5 ? uCloth : uObject;
-  float body = (.27 + .78 * rim + .24 * max(n.y, 0.)) * mix(.3, 1., facing) * farSide;
-  vec3 colour = base * body * mix(.5, 1.15, uLit) + uLight * lamp * mix(.35, 1., facing) * mix(.5, 2.1, uLit);
+  vec3 colour = k < .5 ? uSkin : k < 1.5 ? uCloth : uObject;
+  float ink = (.34 + .66 * rim + .22 * max(-n.y, 0.)) * mix(.45, 1., facing) * farSide * mix(.62, 1.1, uLit);
+  float warm = clamp(lamp * mix(.35, 1., facing) * mix(.7, 2.2, uLit), 0., .9);
+  colour = mix(colour, uLight, warm);
+  ink = max(ink, warm * .9);
   float size = uGrain.x * (.72 + .56 * s2);
-  if (k > 2.5) { colour = mix(uObject, vec3(1.), .25) * mix(.55, 1.15, uLit) * mix(.75, 1., .5 + .5 * sin(uTime * 2.3 + seed * 40.)); size *= 1.25; }
-  if (i == ${PANEL}) colour *= .4 + .6 * uLit;
+  if (k > 2.5) { colour = mix(uObject, uLight, .55); ink = mix(.6, 1., uLit) * mix(.75, 1., .5 + .5 * sin(uTime * 2.3 + seed * 40.)); size *= 1.25; }
+  if (i == ${PANEL}) ink *= .55 + .45 * uLit;
 
   // Each walker rises out of the dust the last one left.
   float f = clamp(uForm * 1.7 - s3 * .7, 0., 1.);
@@ -84,33 +86,34 @@ void main() {
   vec3 dust = vec3(p.x - .55 - 1.1 * seed, .015 + .05 * s2, p.z * 2.4 + (s2 - .5) * .5);
   p = mix(dust, p, f);
   p.y += sin(f * 3.14159) * .16 * s2;
-  colour *= mix(.25, 1., f);
+  ink *= mix(.2, 1., f);
 
   // Scrolling away blows them forward, into the next section.
   float e = smoothstep(s2 * .45, s2 * .45 + .55, uLeave);
   p += vec3(1.7 * e * (.4 + seed), e * (.25 + 1.1 * s3), (s2 - .5) * e);
-  colour *= 1. - e;
+  ink *= 1. - e;
 
   vec3 w = p + uAt;
-  if (uMirror > .5) { colour *= .2 * exp(-w.y * 2.6); w.y = -w.y; }
+  if (uMirror > .5) { ink *= .15 * exp(-w.y * 2.6); w.y = -w.y; }
   vec3 s = project(w);
   vec2 px = part(s.xy, s2);
   if (uGrain.z > 0. && uIsLine < .5) px = (floor(px / uGrain.z) + .5) * uGrain.z;
   gl_Position = clip(px);
   gl_PointSize = max(1., size * uRatio * s.z * clamp(uScale / 205., .72, 1.5));
-  vColour = colour * (uIsLine > .5 ? (i == ${PANEL} ? .85 : .42) * (1. - smoothstep(0., .16, uLeave)) * f * f : 1.);
+  vColour = vec4(colour, clamp(ink, 0., 1.) * (uIsLine > .5 ? (i == ${PANEL} ? .9 : .4) * (1. - smoothstep(0., .16, uLeave)) * f * f : 1.));
   vSquare = uGrain.w;
 }`
 
 const POINT_F = `
 precision highp float;
-varying vec3 vColour;
+varying vec4 vColour;
 varying float vSquare;
 uniform float uIsLine;
 void main() {
   float a = 1.;
   if (uIsLine < .5 && vSquare < .5) a = smoothstep(.5, .28, length(gl_PointCoord - .5));
-  gl_FragColor = vec4(vColour * a, 1.);
+  a *= vColour.a;
+  gl_FragColor = vec4(vColour.rgb * a, a);
 }`
 
 /** Ground, drifting dust, flames, the passing spark and the orbit: one shader, `mode` picks. */
@@ -121,21 +124,25 @@ uniform vec3 uLamps[${COUNT}];
 uniform vec3 uTints[${COUNT}];
 uniform float uPower[${COUNT}];
 uniform vec3 uFrom, uTo, uTint, uTint2;
-varying vec3 vColour;
+varying vec4 vColour;
 varying float vSquare;
 ${PROJECT}
 void main() {
-  vec3 p; vec3 colour; float size = 1.5;
+  vec3 p; vec3 colour; float ink = 1.; float size = 1.5;
   if (uMode < .5) { // ground
     float x = mod(a.x * 12. - uTime * ${SPEED.toFixed(2)}, 12.) - 6. + uCam.x;
     p = vec3(x, 0., (a.y * a.y) * -3.4 + a.z * 1.15);
-    colour = vec3(.012, .02, .045);
+    float age = smoothstep(-2.6, 2.4, x);
+    colour = mix(vec3(.62, .30, .16), vec3(.16, .34, .80), age);
+    ink = .16;
     for (int i = 0; i < ${COUNT}; i++) {
       vec3 d = p - vec3(uLamps[i].x, 0., uLamps[i].z * .3);
       float h = max(uLamps[i].y, .25);
-      colour += uTints[i] * uPower[i] * 1.1 / (1. + dot(d, d) * 5. / h);
+      float near = uPower[i] / (1. + dot(d, d) * 5. / h);
+      colour = mix(colour, uTints[i], clamp(near, 0., .8));
+      ink += near * .5;
     }
-    colour *= (.35 + .9 * a.w) * smoothstep(6., 4.2, abs(x - uCam.x)) * uWake;
+    ink *= (.35 + .9 * a.w) * smoothstep(6., 4.2, abs(x - uCam.x)) * uWake;
     size = 1.2 + .9 * a.w;
   } else if (uMode < 1.5) { // dust carried forward through time
     float speed = .25 + .5 * a.w;
@@ -143,18 +150,19 @@ void main() {
     float wave = sin(x * 1.7 + a.y * 6.28 + uTime * .5);
     p = vec3(x, .15 + a.y * 1.75 + wave * .14, (a.z - .5) * 1.8 + cos(x * 1.3 + a.w * 6.28) * .25);
     float age = smoothstep(-2.9, 2.9, x);
-    colour = mix(vec3(1., .47, .2), mix(vec3(1., .86, .66), vec3(.38, .62, 1.), smoothstep(.45, .9, age)), smoothstep(0., .5, age));
-    colour *= (.1 + .55 * pow(a.w, 4.)) * smoothstep(4.5, 3.4, abs(x)) * uWake;
+    colour = mix(vec3(.93, .38, .12), mix(vec3(.90, .58, .20), vec3(.15, .40, .96), smoothstep(.45, .9, age)), smoothstep(0., .5, age));
+    ink = (.14 + .6 * pow(a.w, 4.)) * smoothstep(4.5, 3.4, abs(x)) * uWake;
     size = 1.3 + 1.5 * pow(a.w, 5.);
   } else if (uMode < 2.5) { // flame
     float life = fract(a.x + uTime * (.75 + .6 * a.y));
     float spread = (1. - life) * .05 + .012;
     p = uFrom + vec3((a.z - .5) * spread * 2., -.06 + life * (.2 + .2 * a.w), (a.y - .5) * spread * 2.);
     p.x += -life * life * .16 + sin(uTime * 7. + life * 6. + a.w * 2.) * .022 * life;
-    colour = mix(vec3(1., .86, .5), vec3(1., .3, .06), smoothstep(.1, .8, life)) * (1. - life) * .3;
+    colour = mix(vec3(1., .78, .20), vec3(.96, .27, .03), smoothstep(.05, .6, life));
+    ink = (1. - life) * .42;
     size = mix(15., 2., life);
-    if (a.w > .9) { p.y += life * .5; p.x -= life * .25; size = 2.; colour *= 5.; }
-    colour *= uWake;
+    if (a.w > .9) { p.y += life * .5; p.x -= life * .25; size = 2.; ink = 1. - life; }
+    ink *= uWake;
   } else if (uMode < 3.5) { // the idea, passed from hand to hand
     float lag = a.x * .34;
     float t = clamp(uTravel * 1.34 - lag, 0., 1.);
@@ -163,7 +171,8 @@ void main() {
     p = mix(mix(uFrom, top, t), mix(top, uTo, t), t);
     p += (vec3(a.y, a.z, a.w) - .5) * (.02 + .16 * a.x);
     float on = smoothstep(0., .06, t) * smoothstep(1., .94, t);
-    colour = mix(mix(uTint, uTint2, t), vec3(1.), .45 * (1. - a.x)) * on * (1. - a.x * .8) * .9;
+    colour = mix(uTint, uTint2, t);
+    ink = on * (1. - a.x * .8);
     size = mix(4.2, 1.3, a.x);
   } else { // the orbit around the last figure
     float q = a.x * 6.28318;
@@ -173,16 +182,17 @@ void main() {
     float lean = .32; 
     p = vec3(p.x * cos(lean) - p.y * sin(lean), p.y * cos(lean) + p.x * sin(lean), p.z) + uTo;
     float head = fract((q / 6.28318) - uTime * .16 - thread * .05);
-    colour = mix(vec3(.18, .36, 1.), vec3(.8, .92, 1.), pow(head, 6.)) * (.34 + .9 * pow(head, 5.) * smoothstep(1., .985, head)) * uTravel;
+    colour = mix(vec3(.20, .46, 1.), vec3(.04, .20, .86), pow(head, 6.));
+    ink = (.3 + .7 * pow(head, 5.) * smoothstep(1., .985, head)) * uTravel;
     size = 1.3 + 1.7 * pow(head, 10.);
   }
   p.x += uLeave * (.5 + 1.6 * a.w);
   p.y += uLeave * .5 * a.z;
-  colour *= 1. - uLeave;
+  ink *= 1. - uLeave;
   vec3 s = project(p);
   gl_Position = clip(part(s.xy, a.w));
   gl_PointSize = max(1., size * uRatio * s.z * clamp(uScale / 205., .72, 1.5));
-  vColour = colour;
+  vColour = vec4(colour, clamp(ink, 0., 1.));
   vSquare = 0.;
 }`
 
@@ -190,37 +200,96 @@ void main() {
 const GLOW_V = `
 attribute vec2 c;
 uniform vec3 uFrom;
-uniform float uSize, uFull;
+uniform float uSize, uFlat, uFull;
 varying vec2 vAt;
 ${PROJECT}
 void main() {
   vAt = c;
   if (uFull > .5) { gl_Position = vec4(c, 0., 1.); return; }
   vec3 s = project(uFrom);
-  gl_Position = clip(s.xy + c * uSize * uScale);
+  gl_Position = clip(s.xy + c * vec2(1., uFlat) * uSize * uScale);
 }`
 const GLOW_F = `
 precision highp float;
 varying vec2 vAt;
 uniform vec3 uTint;
-uniform float uFull, uWarm, uCool, uFloor;
+uniform float uFull, uGlow, uWarm, uCool, uFloor;
 float grain(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   float g = (grain(gl_FragCoord.xy) - .5) / 255. * 1.6;
   if (uFull > .5) {
+    // Sunrise over the past, clear sky over the present, and white where the next section starts.
     vec2 p = vAt * .5 + .5;
-    vec3 c = mix(vec3(.020, .032, .078), vec3(.027, .050, .125), p.y);
-    float low = exp(-pow((p.y - uFloor) * 3.1, 2.));
-    c += vec3(.30, .088, .022) * uWarm * low * exp(-pow((p.x - .10) * 2.3, 2.));
-    c += vec3(.20, .12, .055) * uWarm * low * .55 * exp(-pow((p.x - .52) * 3.2, 2.));
-    c += vec3(.030, .135, .50) * uCool * low * exp(-pow((p.x - .93) * 1.9, 2.));
+    float low = exp(-pow((p.y - uFloor - .08) * 2.7, 2.));
+    vec3 c = mix(vec3(1.), vec3(.875, .935, 1.), smoothstep(uFloor, 1., p.y));
+    c = mix(c, vec3(1., .745, .545), uWarm * low * exp(-pow((p.x - .04) * 1.9, 2.)));
+    c = mix(c, vec3(.545, .765, 1.), uCool * low * exp(-pow((p.x - 1.) * 2., 2.)));
+    c = mix(c, vec3(1., .975, .950), uWarm * low * .95 * exp(-pow((p.x - .42) * 3.2, 2.)));
+    c = mix(vec3(1.), c, smoothstep(0., uFloor * 1.15, p.y));
     gl_FragColor = vec4(c + g, 1.);
     return;
   }
   float r = length(vAt);
-  float f = pow(max(0., 1. - r), 2.6) + .5 * pow(max(0., 1. - r * 3.), 2.);
-  gl_FragColor = vec4(uTint * f + g * step(r, 1.), 1.);
+  float f = (pow(max(0., 1. - r), 2.2) + .4 * pow(max(0., 1. - r * 3.), 2.)) * uGlow;
+  f = clamp(f, 0., 1.);
+  gl_FragColor = vec4(uTint * f, f);
 }`
+
+/** The land behind them, one flat shape per distance, fading into mist at its foot. */
+const LAND_V = `
+attribute vec2 h; // place, height
+uniform float uDeep, uRise, uDrift;
+varying float vAge, vUp;
+${PROJECT}
+void main() {
+  float up = max(h.y, 0.);
+  float rise = clamp(uRise * 1.8 - (h.x + 9.) / 18. * .8, 0., 1.);
+  rise = 1. - pow(1. - rise, 3.);
+  vec3 s = project(vec3(h.x - uDrift, h.y < 0. ? h.y : up * rise, uDeep));
+  vAge = smoothstep(-3.4, 3.2, h.x);
+  vUp = h.y;
+  gl_Position = clip(s.xy);
+}`
+const LAND_F = `
+precision highp float;
+varying float vAge, vUp;
+uniform float uInk;
+void main() {
+  vec3 c = mix(vec3(.91, .47, .29), mix(vec3(.86, .62, .42), vec3(.25, .50, .95), smoothstep(.42, .72, vAge)), smoothstep(.1, .5, vAge));
+  float a = uInk * smoothstep(-.25, 1.15, vUp);
+  gl_FragColor = vec4(c * a, a);
+}`
+
+/** Outline of one layer, left to right: mountains, then roofs, then towers. Pairs of place, height. */
+function land(seed: number, tall: number) {
+  const rnd = (n: number) => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v) }
+  const line: [number, number][] = []
+  // Mountains: sharp peaks with a few smaller shoulders.
+  const ridge = (x: number) => {
+    const t = x * 0.62 + seed * 1.9
+    const peak = 1 - Math.abs((((t % 1) + 1) % 1) * 2 - 1)
+    return (0.34 + 0.62 * peak * (0.6 + 0.4 * rnd(Math.floor(t))) + 0.07 * Math.sin(x * 7 + seed) + 0.035 * Math.sin(x * 17)) * tall
+  }
+  const town = -1.5 + seed * 0.25, city = 0.9 + seed * 0.2
+  for (let x = -11; x < town; x += 0.05) line.push([x, ridge(x) * clamp((town - x) / 1.6, 0.16, 1)])
+  let x = town
+  for (let i = 0; x < city; i++) { // pitched roofs, one chimney in three
+    const w = 0.24 + 0.16 * rnd(i), wall = (0.24 + 0.16 * rnd(i + 20)) * tall, roof = wall + w * 0.42
+    line.push([x, wall], [x + w / 2, roof])
+    if (i % 3 === 1) line.push([x + w * 0.64, roof - w * 0.12], [x + w * 0.64, roof + 0.16], [x + w * 0.78, roof + 0.16], [x + w * 0.78, roof - w * 0.24])
+    line.push([x + w, wall], [x + w, 0.12 * tall], [x + w + 0.05, 0.12 * tall])
+    x += w + 0.05
+  }
+  for (let i = 0; x < 11; i++) { // towers
+    const w = 0.17 + 0.22 * rnd(i + 40), h = (0.45 + 0.85 * Math.pow(rnd(i + 60), 1.5)) * tall * clamp((x - city) / 1.4 + 0.45, 0, 1)
+    line.push([x, h])
+    if (i % 4 === 2) line.push([x + w * 0.2, h], [x + w * 0.2, h + 0.1], [x + w * 0.47, h + 0.1], [x + w * 0.47, h + 0.26], [x + w * 0.53, h + 0.26], [x + w * 0.53, h + 0.1], [x + w * 0.8, h + 0.1], [x + w * 0.8, h])
+    line.push([x + w, h], [x + w, 0.18 * tall], [x + w + 0.04, 0.18 * tall])
+    x += w + 0.04
+  }
+  return new Float32Array(line.flatMap(([px, h]) => [px, -0.5, px, h]))
+}
+const LAND = [{ seed: 1, tall: 1.5, deep: -6, ink: 0.2 }, { seed: 2, tall: 1.05, deep: -3.4, ink: 0.3 }]
 
 /** Phones draw the same walkers with fewer points. */
 const small = Math.min(window.innerWidth, window.innerHeight) < 700
@@ -286,8 +355,9 @@ export async function startMarch({ figures, canvas, still, layout, onStage, onPl
   const figure = program(gl, FIGURE_V, POINT_F)
   const air = program(gl, AIR_V, POINT_F)
   const glow = program(gl, GLOW_V, GLOW_F)
-  if (!figure || !air || !glow) return null
-  const programs = [figure, air, glow]
+  const ground = program(gl, LAND_V, LAND_F)
+  if (!figure || !air || !glow || !ground) return null
+  const programs = [figure, air, glow, ground]
   await compiled(gl, programs.map((p) => p.handle))
   if (!programs.every((p) => p.linked())) { programs.forEach((p) => p.free()); return null }
 
@@ -298,6 +368,7 @@ export async function startMarch({ figures, canvas, still, layout, onStage, onPl
   })
   const noise = new Float32Array(9000 * 4).map(() => Math.random())
   const air4 = store(noise)
+  const layers = LAND.map((l) => { const shape = land(l.seed, l.tall); return { ...l, buffer: store(shape), count: shape.length / 2 } })
   const quad = store(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]))
 
   let view = { w: 1, h: 1, ratio: 1, scale: 200, floor: 600, span: 7 }
@@ -334,6 +405,7 @@ export async function startMarch({ figures, canvas, still, layout, onStage, onPl
   }
   const lampOf = (i: number): Vec => { const w = walkers[i]; return [w.pose.tool[0] + w.stage.x, w.pose.tool[1], w.pose.tool[2]] }
   const LAMP = [0.16, 1, 0.3, 1, 0.62, 0.9]
+  const HALO: Vec[] = [[1, 0.8, 0.62], [1, 0.8, 0.4], [1, 0.91, 0.76], [1, 0.87, 0.6], [1, 1, 1], [1, 1, 1]]
 
   const draw = () => {
     walkers.forEach((w, i) => walk(i, time, w.pose))
@@ -357,15 +429,43 @@ export async function startMarch({ figures, canvas, still, layout, onStage, onPl
     gl.uniform1f(glow.u('uFloor'), 1 - view.floor / view.h + 0.06)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
 
-    gl.blendFunc(gl.ONE, gl.ONE)
+    // Everything from here on is laid over the sky, colour already multiplied by its own cover.
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    ground.use()
+    common(ground)
+    const h = ground.a('h')
+    gl.enableVertexAttribArray(h)
+    gl.uniform1f(ground.u('uRise'), wake)
+    layers.forEach((l) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, l.buffer)
+      gl.vertexAttribPointer(h, 2, gl.FLOAT, false, 0, 0)
+      gl.uniform1f(ground.u('uDeep'), l.deep)
+      gl.uniform1f(ground.u('uDrift'), leave * -l.deep * 0.12)
+      gl.uniform1f(ground.u('uInk'), l.ink * wake)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, l.count)
+    })
+    gl.disableVertexAttribArray(h)
+
+    glow.use()
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad)
+    gl.enableVertexAttribArray(c)
+    gl.vertexAttribPointer(c, 2, gl.FLOAT, false, 0, 0)
     gl.uniform1f(glow.u('uFull'), 0)
     const SIZE = [0.5, 1.15, 0.7, 1.15, 0.75, 1.1]
     walkers.forEach((w, i) => {
       const at = lampOf(i)
-      const p = power[i] * (1 - leave) * 0.55
       gl.uniform3f(glow.u('uFrom'), at[0], at[1], at[2])
       gl.uniform1f(glow.u('uSize'), SIZE[i])
-      gl.uniform3f(glow.u('uTint'), w.stage.light[0] * p, w.stage.light[1] * p, w.stage.light[2] * p)
+      gl.uniform1f(glow.u('uFlat'), 1)
+      gl.uniform3fv(glow.u('uTint'), HALO[i])
+      gl.uniform1f(glow.u('uGlow'), power[i] * (1 - leave) * 1.1)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      // A soft shadow where they stand
+      gl.uniform3f(glow.u('uFrom'), w.stage.x, 0, 0)
+      gl.uniform1f(glow.u('uSize'), 0.62)
+      gl.uniform1f(glow.u('uFlat'), 0.1)
+      gl.uniform3f(glow.u('uTint'), w.stage.cloth[0] * 0.7, w.stage.cloth[1] * 0.7, w.stage.cloth[2] * 0.7)
+      gl.uniform1f(glow.u('uGlow'), 0.34 * w.form * (1 - leave))
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     })
     gl.disableVertexAttribArray(c)
@@ -568,7 +668,8 @@ export async function startMarch({ figures, canvas, still, layout, onStage, onPl
       walkers.forEach((w) => { gl.deleteBuffer(w.points); if (w.lines) gl.deleteBuffer(w.lines) })
       gl.deleteBuffer(air4)
       gl.deleteBuffer(quad)
-      ;[figure, air, glow].forEach((p) => p.free())
+      layers.forEach((l) => gl.deleteBuffer(l.buffer))
+      programs.forEach((p) => p.free())
     },
   }
 }

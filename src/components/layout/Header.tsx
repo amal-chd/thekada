@@ -190,7 +190,7 @@ const blend = (a: string, b: string, share: number) =>
 
 /** The colour at the very top of each page, so a phone's status bar blends into it. */
 function topColour(path: string) {
-  if (path === '') return '#070D20'
+  if (path === '') return '#E4F0FF'
   const look = PRODUCT_LOOKS[path.replace('/products/', '')]
   if (!look) return '#D3E2FF'
   return blend(look.field, look.light ? '#FFFFFF' : '#04102E', 0.88)
@@ -312,7 +312,7 @@ export default function Header() {
   const path = location.pathname.replace(/\/$/, '')
   // At the top of a page the header sits on the page's own colour.
   const solid = scrolled || !!open || mobileOpen
-  const onField = !solid && (path === '' || DARK_FIELD_PATHS.includes(path))
+  const onField = !solid && DARK_FIELD_PATHS.includes(path)
   const colour = solid ? '#FFFFFF' : topColour(path)
   useEffect(() => {
     // Chrome reads the meta tag; Safari tints its bars from the page background.

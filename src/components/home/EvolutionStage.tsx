@@ -13,6 +13,9 @@ const AGES = [
   ['Software', 'Now'],
 ]
 
+/** Where the timeline's fill ends, age by age: ember in the past, blue now. */
+const TIPS = ['#D9480F', '#EA580C', '#D97706', '#8A6A78', '#3B5BDB', '#2563EB']
+
 /**
  * The hero: people walking through time, each carrying the tool of their age, up to
  * someone made of light who is building software. The drawing code loads after the page is
@@ -29,7 +32,9 @@ export default function EvolutionStage({ title, children }: { title: ReactNode; 
   const fill = useRef({ x: [] as number[], now: 0 })
   const drawLine = () => {
     const el = line.current
-    if (el) el.style.transform = `translateX(${(fill.current.x[fill.current.now] ?? 0).toFixed(1)}px)`
+    if (!el) return
+    el.style.transform = `translateX(${(fill.current.x[fill.current.now] ?? 0).toFixed(1)}px)`
+    el.style.setProperty('--tip', TIPS[fill.current.now])
   }
   const [now, setNow] = useState(0)
   const [playing, setPlaying] = useState(true)
@@ -89,7 +94,7 @@ export default function EvolutionStage({ title, children }: { title: ReactNode; 
 
   return (
     <div className="kv-evo" data-state={state} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { from.current = null }}>
-      <canvas ref={canvas} className="kv-evo-canvas" role="img" aria-label="Six people walk in a line through time. The first carries a stone tool, then come a torch, a wheel, a light bulb and a phone. The last is made of points of light and is building software." />
+      <canvas ref={canvas} className="kv-evo-canvas" role="img" aria-label="Six people walk in a line through time. The first carries a stone tool, then come a torch, a wheel, a light bulb and a phone. The last is drawn in blue points and is building software. Behind them, mountains turn into houses and then a city." />
       <div ref={copy} className="kv-evo-copy">
         <h1 className="kv-evo-title">{title}</h1>
         <div className="kv-evo-aside">

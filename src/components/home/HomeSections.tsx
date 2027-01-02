@@ -15,14 +15,14 @@ import { STORE_APPS } from '../../data/storeLinks'
 
 export function Hero() {
   return (
-    <section className="overflow-clip bg-[#070D20]">
+    <section className="overflow-clip bg-white">
       <EvolutionStage title={<><RiseText>Every age had its tool.</RiseText><br /><RiseText delay={260}>Yours is software.</RiseText></>}>
         <p className="kv-enter" style={{ '--d': '420ms' } as CSSProperties}>
           We build web apps, mobile apps and business systems, with a fixed quote before you pay.
         </p>
         <div className="kv-enter kv-evo-actions" style={{ '--d': '500ms' } as CSSProperties}>
-          <Btn to="/start-project" variant="white" size="lg">Start a project</Btn>
-          <Btn to="/work" variant="outline-light" size="lg">See our work</Btn>
+          <Btn to="/start-project" variant="primary" size="lg">Start a project</Btn>
+          <Btn to="/work" variant="outline" size="lg">See our work</Btn>
         </div>
       </EvolutionStage>
     </section>
